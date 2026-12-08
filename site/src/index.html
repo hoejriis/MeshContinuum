@@ -474,10 +474,20 @@
             also be connected by USB cable to the computer running the Reader. The Backend can run
             in the cloud, on a small computer at home, or both: a home Backend can be reached from
             outside through an optional, stateless Proxy, and several Backends can cooperate as
-            equal peers. These are design targets; the packaged Backend is not released. MECON does
+            equal peers. The Backend is designed in four target profiles: <strong>Cloud Only</strong>,
+            <strong>Local Only</strong>, <strong>Local + Proxy</strong> (recommended) and
+            <strong>N × Local + Cloud + Proxy</strong>. A hosted service is an offering built on one of
+            them, not a fifth design. Cloud and Local run the same software, and none is a privileged
+            primary. Coverage is standard in every one. A Reader tries a local Backend first, then the
+            cloud, then the local Backend through the Proxy, and never resends a message it is unsure
+            about. The Proxy terminates HTTPS, so whoever runs it can see that traffic. The public map
+            polls <code>/api/public/v1</code>. None of this has an installer or a supported hosting
+            provider yet, and whether the cheapest hosting tiers can run it has not been measured.
+            These are design targets; the packaged Backend is not released. MECON does
             not change MeshCore's packet formats, radio routing or node identities, and ordinary
             MeshCore apps keep working.
-            <a href="https://github.com/hoejriis/MeshContinuum/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture</a>
+            <a href="https://github.com/hoejriis/MeshContinuum/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture</a> ·
+            <a href="https://github.com/hoejriis/mecon-backend/blob/main/docs/DEPLOYMENTS.md" target="_blank" rel="noopener noreferrer">Backend profiles</a>
           </p>
         </details>
       </section>

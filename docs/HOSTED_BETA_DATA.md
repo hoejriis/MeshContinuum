@@ -4,6 +4,8 @@
 
 **MECON is not an operator-blind service.** When you enrol a Companion private key or a channel key, mecon.cloud uses it to decrypt traffic that its sources captured. The operator of mecon.cloud can technically read whatever the service can decrypt. Application permissions keep users apart: the Instance Owner runs the installation, a Fleet Owner sees their own devices and messages, a Device User sees the Companion assigned to them. They do not hide data from the operator.
 
+The restricted Reader at `reader.mecon.cloud` signs in the same users and reads through this service's Backend, so the rules below apply to it as well. The experimental native app has no release and stores nothing here.
+
 ## Keys
 
 - **Companion private keys** are stored encrypted, with the encryption key held outside the database.

@@ -12,7 +12,7 @@ No MeshCore experience is required. Start with [MeshCore in brief](MESHCORE.md) 
 
 ## 2. Using and deploying MECON
 
-- [Deployment choices](DEPLOYMENT_MODES.md): hosted, a home site, several sites, or the firmware alone.
+- [Deployment choices](DEPLOYMENT_MODES.md): hosted, a home site, several sites, or the firmware alone, and the four Backend profiles behind them.
 - The mecon.cloud beta:
   - [getting started](GETTING_STARTED.md)
   - [boards and firmware](BETA_BOARDS.md)
@@ -24,18 +24,19 @@ No MeshCore experience is required. Start with [MeshCore in brief](MESHCORE.md) 
 - [Limitations](LIMITATIONS.md): what MECON cannot do, or does only under conditions.
 - [Availability](CAPABILITIES.md): what exists today, in detail.
 - [Roadmap](ROADMAP.md): what is planned, and how capabilities are introduced.
-- [The MeshContinuum Reader](P5_READER_MVP.md): the new communication-first Reader, architecture and MVP sequence.
+- [The MeshContinuum Reader and app](P5_READER_MVP.md): the new communication-first Reader, the native app, and the MVP sequence.
 - [Geographical flood scopes and dynamic Repeater load adaptation](GEOGRAPHICAL_FLOOD_SCOPES_PROPOSAL.md): an exploratory idea for MeshCore routing. Not a MECON plan.
 
 ## 4. Public repositories and full application design
 
-- [MeshContinuum](../README.md): the product story, public documentation and visual identity (this repository).
+- [MeshContinuum](../README.md): the product story, public documentation, visual identity and presentation site (this repository).
 - [mecon-backend](https://github.com/hoejriis/mecon-backend): the new Reader's source, and the complete target for Reader, Backend, roles, deployments, components and privacy. Includes the Reader experience and the full application architecture.
 - [mecon-firmware](https://github.com/hoejriis/mecon-firmware): independent device firmware and public contracts.
+- [mecon-app](https://github.com/hoejriis/mecon-app): the experimental native Apple app, in early development.
 
-## 5. Reference
+## 5. Reference and editorial
 
-For contributors and implementers. These pages describe the target design.
+Who reads what: the README, [what MECON adds](WHY_MESHCONTINUUM.md) and [MeshCore in brief](MESHCORE.md) are for newcomers; [getting started](GETTING_STARTED.md) and the beta pages are the hosted beta's operator guidance; [availability](CAPABILITIES.md) is the factual current state and the only page with versions; the pages below are technical target reference or maintainer editorial notes. The flood-scopes proposal in section 3 is exploratory upstream research and not part of the product design.
 
 - [Architecture](ARCHITECTURE.md)
 - [Backend target contract 0.9](BACKEND_TARGET_CONTRACT_0.9.md)

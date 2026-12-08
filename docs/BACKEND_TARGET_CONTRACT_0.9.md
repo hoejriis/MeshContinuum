@@ -12,6 +12,10 @@ A **Deployment** is one administrative and cryptographic trust domain. It has a 
 
 Backend instances are peers. Cloud is a location, not a privileged database role. A local-only Deployment is complete; additional sites and Internet brokers add reachability and resilience.
 
+### 1.1 Profiles
+
+A Deployment takes one of four composable target profiles: **Cloud Only**, **Local Only**, **Local + Proxy** and **N × Local + Cloud + Proxy**. Every full Backend runs the same software, and Backends are peers. A **Proxy** is an optional, stateless cloud broker and tunnel endpoint that holds no application data, so it is never part of a Deployment's authority. A device keeps one active broker; a Reader prefers a direct trusted local endpoint, then the cloud, then a local Backend through the Proxy. None of the profiles is packaged. See [deployment choices](DEPLOYMENT_MODES.md#journeys-and-backend-profiles).
+
 ## 2. Deployment authority
 
 The Deployment has a long-lived trust root used to authorize Backend instances. Each Backend has its own instance signing identity. Devices trust an authenticated, versioned authority set signed by the Deployment authority rather than trusting a broker address or TLS session as proof of administrative authority.
@@ -95,7 +99,7 @@ Broker reachability never grants Deployment authority by itself.
 
 ## 7. Reader relationship
 
-Reader is the user-facing web/direct-device application. In normal connected operation it uses Backend APIs for inbox, history, management, enrollment and administration.
+Reader is the user-facing web/direct-device application. A native app is a separate client of the same Reader API and Backend; it is a target and is not specified by this document. In normal connected operation it uses Backend APIs for inbox, history, management, enrollment and administration.
 
 Where supported, Reader may also communicate directly with a physically attached device. Direct access uses the same logical management contract and authority model rather than inventing a second configuration semantics.
 

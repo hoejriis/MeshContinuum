@@ -13,15 +13,20 @@ MeshCore is a decentralized radio network for exchanging messages without mobile
 
 MECON is an independent, non-commercial project. It is not an official MeshCore app, firmware or service. Radios continue to operate normally if MECON, its Backend or the Internet is unavailable.
 
-> **Today:** [mecon.cloud](https://mecon.cloud) is an invitation-only private beta. Public [mecon-firmware](https://github.com/hoejriis/mecon-firmware) source and signed pre-releases exist. The public [mecon-backend](https://github.com/hoejriis/mecon-backend) repository documents the application target and holds the new Reader's source; a Reader build (v0.9.2) runs restricted to existing mecon.cloud users, separate from the hosted beta's own Reader. A complete, self-hostable public Backend is not released, and there is no cutover. See [availability](docs/CAPABILITIES.md).
+> **Today:** [mecon.cloud](https://mecon.cloud) is an invitation-only private beta. The public [mecon-firmware](https://github.com/hoejriis/mecon-firmware) project publishes source and signed pre-releases. The public [mecon-backend](https://github.com/hoejriis/mecon-backend) repository holds the new web Reader's source and releases, the public contracts and some components; a Reader build runs restricted to existing mecon.cloud users, separate from the hosted beta's own Reader. The public [mecon-app](https://github.com/hoejriis/mecon-app) repository is an experimental native Apple app in early development, with no release. A complete, self-hostable public Backend is not released, and there is no cutover. See [availability](docs/CAPABILITIES.md), which is the only page that carries versions and status.
 
 ## Start with something familiar: a better-connected Reader
 
-The **first public application MVP** is a web Reader for **Device Users**, targeted first at iPhone and iPad in **Bluefy** with direct Bluetooth access to a supported Companion (physical Bluefy support is not yet verified). It follows the layout and workflows of [MeshCore One](https://github.com/Avi0n/MeshCoreOne), a familiar MeshCore client, as closely as practicable—**Chats (with channels), Nodes, Map, Tools and Settings**—so changing between apps should not require learning a new messaging model. Its code and visual identity are MECON's own; no MeshCore One source or artwork is copied. Fleet management is a separate, web-only tool, not part of the Reader.
+MECON's everyday experience is a **Reader** for **Device Users**: your chats and channels, a map, and settings. It follows the layout and workflows of [MeshCore One](https://github.com/Avi0n/MeshCoreOne), a familiar MeshCore client, as closely as practicable, so changing between apps should not require learning a new messaging model. Its code and visual identity are MECON's own; no MeshCore One source or artwork is copied. The target navigation is **Chats (with channels), Map, Fleet and Settings**. Fleet appears only for Fleet Owners and administrators, so an ordinary Device User sees three tabs; there is no separate Nodes or Tools tab in the target.
 
-Where authorized, the Reader can also use a MECON Backend for online history and messaging. Bluetooth and Backend are independent paths; connection and RF delivery are never treated as the same thing. The Reader is a cached Reader, not a standalone one: the Backend stays the authority and first authorization is online. As a design target, cached local USB/BLE operation continues while a time-bounded offline lease is valid, and sending stops once it expires; offline unlock uses a WebAuthn PRF passkey where supported. This is implemented in the restricted deployment but not yet accepted. Bluefy compatibility still requires real-device verification. Its source is public and a build runs in a deployment restricted to existing mecon.cloud users, but it is **not a public release or an available download**.
+There are two ways to carry the Reader, and they are different projects:
 
-[Explore the Reader MVP](docs/P5_READER_MVP.md) · [Read the complete public product target](https://github.com/hoejriis/mecon-backend/blob/main/docs/TARGET_ARCHITECTURE.md)
+- **The web Reader**, in [mecon-backend](https://github.com/hoejriis/mecon-backend), runs in a browser on a phone, tablet or computer. Where a browser supports it, it can attach a supported Companion directly over USB or Bluetooth. Direct Bluetooth in Bluefy on iPhone and iPad is a design target that has not been verified on a physical device. Fleet management is part of the web Reader, shown only to the roles that need it.
+- **The native app**, in [mecon-app](https://github.com/hoejriis/mecon-app), is an experimental iPhone app based on MeshCore One. It aims to keep ordinary MeshCore messaging through a nearby Companion, and to add optional online conversations through a Backend, mobile observation through a connected phone and optional coverage contribution. It is in early development and **not available**. Fleet and Deployment administration stay in the web Reader.
+
+Where authorized, either can also use a MECON Backend for online history and messaging. Bluetooth and Backend are independent paths; connection and RF delivery are never treated as the same thing. The Reader is a cached Reader, not a standalone one: the Backend stays the authority and first authorization is online. As a design target, cached local USB/BLE operation continues while a time-bounded offline lease is valid, and sending stops once it expires. The web Reader's source is public and a build runs in a deployment restricted to existing mecon.cloud users, but it is **not a public release or an available download**.
+
+[Explore the Reader](docs/P5_READER_MVP.md) · [Read the complete public product target](https://github.com/hoejriis/mecon-backend/blob/main/docs/TARGET_ARCHITECTURE.md)
 
 ## The bigger picture
 
@@ -39,21 +44,22 @@ Fleet Owners enroll, assign, configure and maintain their devices. Each device i
 
 ### 4. Run it at home, across sites or as a community
 
-A small installation can run Backend+Reader, an MQTT broker and an optional USB Connector on one machine. Later, trusted Backends in the same Deployment can cooperate across sites. A hosted service is a choice, not a protocol dependency. Administration manages infrastructure and accounts, **not a privileged private-message inbox**.
+The target Backend comes in four composable profiles: Cloud Only, Local Only, Local + Proxy and N × Local + Cloud + Proxy. A small installation can run Backend, Reader, an MQTT broker and an optional USB Connector on one machine, with an optional stateless cloud Proxy for remote access. Later, trusted Backends in the same Deployment can cooperate across sites as equal peers. A hosted service is an offering and a choice, not a protocol dependency, and a device keeps working with the firmware alone. None of the profiles is packaged yet. Administration manages infrastructure and accounts, **not a privileged private-message inbox**.
 
 ### 5. Keep MeshCore itself independent
 
 The optional MECON firmware adds generic device management, telemetry, updates and connected operations. It is designed to be useful to other management systems as well. MECON does not replace native MeshCore radio messaging or require a special cloud to keep the mesh alive.
 
-## Three public repositories, one product story
+## Four public projects, one product story
 
 | Repository | Purpose | What you will find |
 |---|---|---|
-| **[MeshContinuum](https://github.com/hoejriis/MeshContinuum)** · this repository | The public-facing story | Product benefits, visual identity, conceptual architecture, roadmap, limitations, hosted-beta information and website |
-| **[mecon-backend](https://github.com/hoejriis/mecon-backend)** | The application | The new Reader's source, and the full target Backend/Reader architecture, user/Fleet Owner/Admin experiences, deployment and security design. Reader experience, Backend services and future deployment architecture |
+| **[MeshContinuum](https://github.com/hoejriis/MeshContinuum)** · this repository | The public-facing story | Product benefits, visual identity, conceptual architecture, roadmap, limitations, hosted-beta information and the presentation site |
+| **[mecon-backend](https://github.com/hoejriis/mecon-backend)** | The application server side and web Reader | The new web Reader's source, public contracts and components, and the full target Backend/Reader architecture, user/Fleet Owner/Admin experiences, deployment and security design |
 | **[mecon-firmware](https://github.com/hoejriis/mecon-firmware)** | The radios | Independent public firmware, supported hardware, device-facing interfaces, conformance and releases |
+| **[mecon-app](https://github.com/hoejriis/mecon-app)** | The native app | An experimental native Apple client based on MeshCore One, under its own licence. Early development, with no release |
 
-The eventual application has three deployment units: **Backend with its served Reader**, **MQTT broker** and optional **transparent USB Connector**. Device-facing firmware contracts belong to mecon-firmware; application roles, history, sharing and federation belong to mecon-backend; the public explanation and visual brand live here.
+The eventual application has three deployment units: **Backend with its served Reader**, **MQTT broker** and optional **transparent USB Connector**. Device-facing firmware contracts belong to mecon-firmware; application roles, history, sharing and federation belong to mecon-backend; the native app's architecture belongs to mecon-app; the public explanation and visual brand live here.
 
 ## Trust matters
 
@@ -62,8 +68,8 @@ MECON separates the right to **observe traffic**, **read a message** and **manag
 ## Explore
 
 - [What MECON adds](docs/WHY_MESHCONTINUUM.md), [how the pieces work](docs/COMPONENTS.md) and [deployment choices](docs/DEPLOYMENT_MODES.md)
-- [Reader experience](docs/P5_READER_MVP.md), [availability](docs/CAPABILITIES.md) and [roadmap](docs/ROADMAP.md)
-- [Complete public Backend/Reader target](https://github.com/hoejriis/mecon-backend/blob/main/docs/TARGET_ARCHITECTURE.md) and [firmware documentation](https://github.com/hoejriis/mecon-firmware)
+- [Reader and app experience](docs/P5_READER_MVP.md), [availability](docs/CAPABILITIES.md) and [roadmap](docs/ROADMAP.md)
+- [Complete public Backend/Reader target](https://github.com/hoejriis/mecon-backend/blob/main/docs/TARGET_ARCHITECTURE.md), [firmware documentation](https://github.com/hoejriis/mecon-firmware) and [the native app](https://github.com/hoejriis/mecon-app)
 - [Documentation index](docs/README.md) and [contributing](CONTRIBUTING.md)
 
 Never publish private messages, keys, credentials or personal locations.

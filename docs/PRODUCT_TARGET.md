@@ -2,13 +2,17 @@
 
 > **Reference: the detailed target design.** What is available now is on [availability](CAPABILITIES.md). For an introduction, start with [what MECON adds](WHY_MESHCONTINUUM.md).
 
-**MeshContinuum (MECON)** is a hosted or self-hosted companion platform for [MeshCore](https://github.com/meshcore-dev/MeshCore). It adds a web Reader, packet aggregation, history, authorized decryption and remote device management while preserving independent MeshCore operation.
+**MeshContinuum (MECON)** is a hosted or self-hosted companion platform for [MeshCore](https://github.com/meshcore-dev/MeshCore). It adds a web Reader (and, as a separate effort, a native app), packet aggregation, history, authorized decryption and remote device management while preserving independent MeshCore operation.
 
 ## Sister firmware project
 
 [mecon-firmware](https://github.com/hoejriis/mecon-firmware) documents the open target firmware contract. It is deliberately usable without MeshContinuum. MeshContinuum is its reference Backend/Reader architecture, while device-facing contracts remain independently implementable.
 
 Devices retain normal MeshCore operation when MECON infrastructure is unavailable.
+
+## Native app
+
+[mecon-app](https://github.com/hoejriis/mecon-app) is an experimental native Apple client based on MeshCore One. It is a separate project with its own licence, and it is the target for a phone-first experience. Fleet and Deployment administration stay in the web Reader. See [the Reader and app](P5_READER_MVP.md#the-native-app).
 
 ## Cloud service
 
@@ -20,6 +24,7 @@ These have one home each: [what MECON adds](WHY_MESHCONTINUUM.md), [how MECON wo
 
 - A local-only installation is a complete MECON Deployment. Cloud infrastructure is optional.
 - A **Deployment** is one administrator and trust domain, with a permanent cryptographic identity. It grows from one local site to Internet brokers and further Backends without replacing the original installation.
+- The Backend has four composable target profiles, Cloud Only, Local Only, Local + Proxy and N × Local + Cloud + Proxy, none yet packaged; see [deployment choices](DEPLOYMENT_MODES.md#journeys-and-backend-profiles).
 - Broker transport and Backend federation are separate layers. Devices normally use one broker connection at a time, by priority and failover. Backends may connect to all the brokers their site needs at once.
 - Brokers replicate only the operational MECON MQTT namespace needed for transport continuity. Authoritative application state converges separately, between trusted Backends.
 
@@ -56,7 +61,7 @@ Brokers are transport infrastructure, not MECON databases. They do not need Mesh
 
 ## Reader and management
 
-Reader normally uses Backend APIs for inbox, history, enrollment, diagnostics and management. Where supported, it can also operate against a directly attached device according to that device's security posture.
+The Reader normally uses Backend APIs for inbox, history, enrollment, diagnostics and management. Its target navigation is Chats, Map, Fleet (role-gated) and Settings. Where supported, it can also operate against a directly attached device according to that device's security posture.
 
 MeshContinuum treats native MeshCore CLI/configuration semantics as canonical for native settings. MECON adds authorization, correlation, idempotency, auditing and transport adaptation rather than defining unrelated settings models for each transport.
 

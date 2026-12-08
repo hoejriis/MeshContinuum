@@ -2,7 +2,7 @@
 
 This is the practical guide to the [hosted](DEPLOYMENT_MODES.md#hosted-one-companion-on-a-hosted-service) way of using MECON, on the mecon.cloud private beta. For the other ways, see [deployment choices](DEPLOYMENT_MODES.md).
 
-> **Two different Readers.** This guide describes the **hosted beta's own Reader**, with its **Devices** menu. A separate, new **five-tab Device User Reader** (Chats, Nodes, Map, Tools, Settings) is built from the public [mecon-backend](https://github.com/hoejriis/mecon-backend) source and runs at `reader.mecon.cloud`, restricted to existing mecon.cloud users. It is a different application with a different layout; the Devices menu below is not part of it. Fleet and admin functions are web-only. See [availability](CAPABILITIES.md) and [the Reader MVP](P5_READER_MVP.md).
+> **Two different Readers.** This guide describes the **hosted beta's own Reader**, with its **Devices** menu, exactly as the beta works today. A separate, new **Device User Reader** is built from the public [mecon-backend](https://github.com/hoejriis/mecon-backend) source and runs at `reader.mecon.cloud`, restricted to existing mecon.cloud users. It is a different application with a different layout, and the Devices menu below is not part of it. Its **target** navigation is Chats, Map, Fleet (shown only to Fleet Owners and administrators) and Settings, with no standalone Nodes or Tools; what the served build shows is in [availability](CAPABILITIES.md). A native iPhone app is in early development and is not available. See [the Reader and app](P5_READER_MVP.md).
 
 ## Before you are invited
 
@@ -44,7 +44,7 @@ An empty Reader before your sources have heard anything is normal. It means no p
 
 ## Browser and radio
 
-Reading through mecon.cloud works in any modern browser, on a phone or a desktop, and the Reader can be installed on a phone's home screen. Attaching a radio directly over USB or Bluetooth needs desktop Chrome or Edge, where the board supports it. An iPhone or iPad browser can show the Reader but cannot flash or attach a radio.
+Reading through mecon.cloud works in any modern browser, on a phone or a desktop, and the Reader can be installed on a phone's home screen. **In the hosted beta**, setting up, flashing or holding a radio over USB or Bluetooth goes through the Reader in desktop Chrome or Edge, where the board supports it, and an iPhone or iPad browser cannot do it. That is this beta's procedure, not a limit of every MECON setup: the independent USB Connector, a small service that holds a board's cable on a computer you run, is a separate route (see [availability](CAPABILITIES.md)), and passing on what a Companion hears through a connected phone is a future capability of the phone app.
 
 ## Useful feedback
 

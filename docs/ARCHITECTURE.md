@@ -43,7 +43,7 @@ MeshContinuum treats the firmware's **MeshCore CLI/configuration plane as the ca
 
 The backend and Reader therefore operate in terms of logical allowlisted operations with request/job identity, arguments, authority and correlated results. The transport adapter may carry those operations over MQTT, USB, BLE or, through a Companion, MeshCore RF/LoRa. Transport choice does not change the meaning, validation or persistence of a setting.
 
-For native settings/operations, released MeshCore 1.18 remains authoritative. MECON firmware must not mirror native radio/name/location/routing/GPS/etc. into a second authoritative settings database. Structured schema/get/apply APIs remain useful to MeshContinuum for UI generation and atomic multi-field changes, but they orchestrate the canonical CLI/configuration operations rather than replace them.
+For native settings/operations, the released MeshCore that the firmware is built on remains authoritative. MECON firmware must not mirror native radio/name/location/routing/GPS/etc. into a second authoritative settings database. Structured schema/get/apply APIs remain useful to MeshContinuum for UI generation and atomic multi-field changes, but they orchestrate the canonical CLI/configuration operations rather than replace them.
 
 Remote nodes should be managed using released MeshCore authenticated CLI/command mechanisms where available. Conceptually:
 
@@ -63,7 +63,7 @@ MeshContinuum Backend / Reader
 
 MECON adds correlation, authorization policy, replay/idempotency, auditing and compact transport encoding where needed. It does not introduce a proprietary RF settings protocol when upstream CLI can express the operation.
 
-The detailed firmware contract lives in [`hoejriis/mecon-firmware/docs/contract/`](https://github.com/hoejriis/mecon-firmware/blob/main/docs/contract/README.md), built on released MeshCore 1.18.0.
+The detailed firmware contract lives in [`hoejriis/mecon-firmware/docs/contract/`](https://github.com/hoejriis/mecon-firmware/blob/main/docs/contract/README.md), built on released MeshCore (1.19 at the time of writing; each firmware release's notes name its base).
 
 ## Deployment identity and keys
 
@@ -142,11 +142,11 @@ Cold recovery proves Deployment continuity; it does not blindly resume all old o
 
 ## Deployment components
 
-A Deployment may contain one permanent Deployment identity, 1..n Backend instances, 0..n Readers, one primary cloud broker, one secondary cloud broker, 0..n local brokers and enrolled devices. Neither cloud broker is required locally.
+A Deployment may contain one permanent Deployment identity, 1..n Backend instances, 0..n Readers, one primary cloud broker, one secondary cloud broker, 0..n local brokers and enrolled devices. Neither cloud broker is required locally. A Deployment may also use an optional, stateless **Proxy**, a small cloud service that gives a local Backend remote reach through an outbound connection and stores nothing. Backend instances are equal peers.
 
 ## Recommended deployment progression
 
-The same progression, told as user journeys, is in [deployment choices](DEPLOYMENT_MODES.md).
+The same progression, told as user journeys and mapped to the four Backend profiles (Cloud Only, Local Only, Local + Proxy and N × Local + Cloud + Proxy), is in [deployment choices](DEPLOYMENT_MODES.md#journeys-and-backend-profiles). The profiles are a target and none is packaged yet.
 
 ### Small local deployment
 
@@ -164,7 +164,7 @@ Add an independently hosted secondary broker. A recommended pattern is primary o
 
 MQTT over TLS/TCP and MQTT over secure WebSocket are equivalent MECON transports. Topics, authentication, ACL semantics, event identity and application behaviour are independent of socket transport.
 
-IP-capable devices maintain one active session in priority order: authenticated local broker, primary cloud broker, secondary cloud broker. Backends connect concurrently to both configured cloud brokers and additionally to their local broker when applicable.
+IP-capable devices maintain one active session in priority order: authenticated local broker, primary cloud broker, secondary cloud broker, and fail over to the next when the active one is lost. Backends connect concurrently to both configured cloud brokers and additionally to their local broker when applicable.
 
 ## Broker replication boundary
 

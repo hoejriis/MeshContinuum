@@ -1,6 +1,6 @@
 # How MECON works
 
-MECON has three parts that you run, or that a hosted service runs for you, plus optional firmware for your radios.
+MECON has three parts that you run, or that a hosted service runs for you (an optional USB Connector is a fourth), plus optional firmware for your radios and an experimental native app.
 
 ```mermaid
 flowchart TB
@@ -12,13 +12,15 @@ flowchart TB
   O["Community observers"] --> BE
   B <--> BE["Backend"]
   BE <--> RD["Reader, in a browser or on a phone"]
-  RD -. "USB or Bluetooth, desktop browser" .-> C
+  RD -. "USB or Bluetooth, where the browser allows" .-> C
 ```
 
 | Part | What it does |
 |---|---|
 | **Backend** | Takes in what every source heard, recognises one message heard many times, decrypts the traffic you are authorised to read, keeps history, and runs device jobs such as configuration and updates. |
-| **Reader** | The web app you use, in a browser or installed on a phone: messages, channels, reception details, devices and their settings. From a desktop browser it can also attach a radio directly over USB or Bluetooth, and pass it through to the Backend. |
+| **Reader** | The web app you use, in a browser or installed on a phone: messages, channels, reception details, devices and their settings. From a desktop browser it can also attach a radio directly over USB or Bluetooth, and pass it through to the Backend. Its target navigation is Chats, Map, Fleet (for Fleet Owners and administrators only) and Settings. |
+| **USB Connector** (optional) | A small service on a computer you run that relays a USB-attached board to the Backend. What exists today is on [availability](CAPABILITIES.md). |
+| **Native app** (experimental) | An iPhone app, in early development, with no release. It is meant to keep ordinary MeshCore messaging through a nearby Companion, and to add optional online conversations and observation through the Backend, and optional coverage. It is a separate project, [mecon-app](https://github.com/hoejriis/mecon-app). Fleet and Deployment administration stay in the web Reader. |
 | **MQTT broker** | The transport between devices, observers and Backends. It carries messages. It is not where anything is kept. |
 | **[mecon-firmware](https://github.com/hoejriis/mecon-firmware)** (optional) | MeshCore firmware with secure management, telemetry and signed updates added. It is a separate open-source project, and any manager that implements its contracts can use it, not only MECON. |
 
@@ -38,7 +40,7 @@ In the Reader you:
 - set a gateway's Wi-Fi and broker profiles;
 - check health and connectivity, and get alerts.
 
-The Reader always works through its Backend. Attaching a radio over USB or Bluetooth needs desktop Chrome or Edge, where the board supports it. What the Reader offers for a device comes from what that device reports it can do, not from its role or firmware version alone.
+The Reader always works through its Backend. In the hosted beta, attaching a radio over USB or Bluetooth needs desktop Chrome or Edge, where the board supports it; the USB Connector is the independent route. What the Reader offers for a device comes from what that device reports it can do, not from its role or firmware version alone.
 
 ## MQTT broker
 

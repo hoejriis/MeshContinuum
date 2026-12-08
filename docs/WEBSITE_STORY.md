@@ -18,7 +18,7 @@ The wordmark, three links (**Public map**, **How it works**, **Availability**) a
 
 MeshCore radios can pass text messages without mobile service or internet. MeshContinuum adds an optional web app for reading messages, seeing what the network heard and managing supported radios.
 
-Primary action: **Explore the public map** (the map beside the hero; a build without the map offers **Find your starting point** instead). Secondary: **New to MeshCore?** (the in-page primer). Below them, the one availability notice: **Hosted beta by invitation.** with a **See what's available** link.
+A third sentence says a phone app is in development. Primary action: **Explore the public map** (the map beside the hero; a build without the map offers **Find your starting point** instead). Secondary: **New to MeshCore?** (the in-page primer). Below them, the one availability notice: **Hosted beta by invitation.** with a **See what's available** link; it says the web app is a private beta, the open firmware is a pre-release and the phone app is in early development.
 
 On a tablet or desktop the map sits beside the hero. On a phone the headline, the opening copy and both actions come first, then the map.
 
@@ -36,6 +36,10 @@ Then: the map shows reports from participating sources, never message content; a
 
 Three cards answer the practical questions: **How radio messaging works** (to the primer), **What you can do in the Reader** (to the screenshots; qualified as the hosted beta), and **How to build or run it** (to the open projects; packaged self-hosting is planned). Beside the heading: your MeshCore radios work on their own; MeshContinuum is optional.
 
+### Web app, phone app and radio firmware
+
+Three cards, directly after the starting points, say in plain words how the pieces differ. **The web Reader**: read channels and direct messages in a browser, optional authorized history; today the hosted beta by invitation, with a newer Reader built in the open. **The phone app, in development**: experimental, built in the open, no release; the aim is ordinary MeshCore messaging through a nearby Companion, optional online conversations through a Backend even when no Companion is carried (sent through infrastructure the Backend is authorized to use, not only a connected Companion), observations passed on by a connected phone (never message content) and optional coverage. It never claims every message reaches the history. **The radio firmware**: optional, open, adds secure management and signed updates, and ordinary apps keep working. No version number appears on the page; versions live on [availability](CAPABILITIES.md).
+
 ### How radio messaging works
 
 MeshCore is a radio messaging system. A **Companion** is the radio you carry, connected to your phone or computer. A **Repeater** is a radio in a high spot that passes messages on so they reach further than one radio can. Radios communicate without mobile service or the internet. A message may still be missed if a radio is out of range, switched off or disconnected. Link to the upstream MeshCore project and [MeshCore primer](MESHCORE.md).
@@ -48,13 +52,17 @@ MeshCore is a radio messaging system. A **Companion** is the radio you carry, co
 4. **Manage radios responsibly.** Fleet owners configure and maintain devices, but ownership never grants access to other users' private conversations.
 5. **Run it your way.** Self-host on a small machine, extend across sites, or choose a hosted service. MeshCore radios continue to work independently.
 
-### A look at the Reader in the beta
+### What the applications are designed to look like
 
-Screenshots from the beta, labelled as made-up demo data. The phone conversation comes first, with a caption that says only what the screenshot shows and explains its labels. The technical views (devices, receptions, settings) follow under their own subheading. Planned Fleet Owner or Admin views are never shown as available.
+Original mock-ups of the target interface, each labelled **Target interface — illustrative demo data, not a release**, on the page and inside the image. Three lead: the web Reader's Chats on a tablet or desktop, its Fleet screen for a Fleet Owner, and the phone app's Chats. A responsive gallery of thumbnails follows: role-scoped Settings, the phone app's observer and coverage settings, and a synthetic sample map. Each has alt text and a caption, and opens full size. They are light SVG files in `site/src/target/`, drawn for this project in its brand colours with synthetic content; they are never screenshots and never evidence of availability. The [maintainer brief](PRODUCT_MESSAGING.md#screenshots) has the rules and the inventory.
+
+### The hosted beta Reader today
+
+Real screenshots from the beta, dated and labelled as made-up demo data, kept visibly apart from the target mock-ups above. The phone conversation comes first, with a caption that says only what the screenshot shows and explains its labels. The technical views (devices, receptions, settings) follow under their own subheading. Planned Fleet Owner or Admin views are never shown as available here.
 
 ### How it fits together
 
-Use a simple accessible diagram with **Radio network → Companions and Repeaters → optional MECON Backend → Reader and fleet tools**, plus a **direct Reader ↔ Companion Bluetooth** path. The optional broker and USB Connector belong in an expandable technical explanation, not the hero. Describe a Backend as a service that gathers authorized observations, stores permitted history and coordinates management; introduce the term only after explaining the benefit.
+Use a simple accessible diagram with **Radio network → Companions and Repeaters → optional MECON Backend → Reader and fleet tools (web, and the phone app as a target)**, plus a **direct Reader ↔ Companion Bluetooth** path. The optional broker and USB Connector belong in an expandable technical explanation, not the hero, together with the device's one-active-broker failover, the optional stateless Proxy and peer Backends, each marked as a design target where it is not shipped. Describe a Backend as a service that gathers authorized observations, stores permitted history and coordinates management; introduce the term only after explaining the benefit.
 
 ### Independence
 
@@ -64,12 +72,12 @@ A short note that MECON is an independent, non-profit project, built to share wh
 
 - **New to radio messaging?** Read [MeshCore in brief](MESHCORE.md).
 - **Want to understand MECON?** Read [what MECON adds](WHY_MESHCONTINUUM.md) and [architecture](ARCHITECTURE.md).
-- **Want to build or integrate?** Visit [mecon-firmware](https://github.com/hoejriis/mecon-firmware) or [mecon-backend](https://github.com/hoejriis/mecon-backend).
+- **Want to build or integrate?** Visit [mecon-firmware](https://github.com/hoejriis/mecon-firmware), [mecon-backend](https://github.com/hoejriis/mecon-backend) or [mecon-app](https://github.com/hoejriis/mecon-app).
 - **Want to try it?** Check [availability](CAPABILITIES.md) and [getting started](GETTING_STARTED.md).
 
 ### Availability notice
 
-Keep **one short, visibly linked notice**, in the hero: the hosted service is an invitation-only beta, and the public firmware and Reader are pre-releases. Never present target diagrams, sample Reader screenshots or public map fixtures as proven live capability. Link to [availability](CAPABILITIES.md) for exact release and hardware evidence.
+Keep **one short, visibly linked notice**, in the hero: the hosted service is an invitation-only beta, and the public firmware and Reader are pre-releases. Never present target diagrams, target mock-ups, sample Reader screenshots or public map fixtures as proven live capability. Link to [availability](CAPABILITIES.md) for exact release and hardware evidence.
 
 ## Public map presentation
 

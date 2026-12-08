@@ -11,6 +11,19 @@ You can use MECON in four ways, from someone else's server to infrastructure of 
 
 In every case, your radios keep working as ordinary MeshCore radios if MECON goes away.
 
+## Journeys and Backend profiles
+
+The four ways above are **journeys**: what you choose to do. The Backend itself is designed in four composable **profiles**, which are what a Deployment looks like once you have chosen. They do not compete: each journey uses one of them, or none.
+
+| Your journey | Backend profile it uses |
+|---|---|
+| Hosted | **Cloud Only**: one complete Backend, Reader and broker on a cloud host. A hosted service such as mecon.cloud is an offering built on it, not a fifth architecture |
+| A home site | **Local Only**, or **Local + Proxy** (the recommended general case) when you also want remote access |
+| Several sites | **N × Local + Cloud + Proxy**: local Backends at each site, one cloud Backend and a Proxy, all peers |
+| The firmware alone | None. The firmware is an independent path and needs no Backend |
+
+The profiles are a design **target**. None is packaged or installable yet: there is no installer, no supported hosting provider and no cutover from the hosted beta. [Availability](CAPABILITIES.md) says what exists, and the [profile design](https://github.com/hoejriis/mecon-backend/blob/main/docs/DEPLOYMENTS.md) is in mecon-backend.
+
 ## Hosted: one Companion on a hosted service
 
 **What runs where.** The Backend, Reader and broker run on the hosted service, for example [mecon.cloud](https://mecon.cloud). You bring your Companion, and optionally a gateway radio on your home Wi-Fi.
@@ -43,15 +56,27 @@ The mecon.cloud beta's own guide is [getting started](GETTING_STARTED.md), with 
 
 **What you need.** A home site, as above, at each place, and one or two small hosts for the Internet brokers.
 
-**What you are responsible for.** Every site's computer, and the brokers. Brokers only carry traffic. They hold no message keys and no records.
+**What you are responsible for.** Every site's computer, and the brokers. Brokers only carry traffic. They hold no message keys and no records. This is the **N × Local + Cloud + Proxy** profile.
 
 **What success looks like.** A message heard at any site appears in the Reader at every site. When one site or one broker is down, the others carry on.
 
 The details are in the [architecture](ARCHITECTURE.md#recommended-deployment-progression).
 
+## How devices, Readers and Backends find each other
+
+The same few ideas apply in every profile, in plain terms:
+
+- **A device uses one broker at a time.** A radio with Wi-Fi keeps one active broker session and, if it fails, moves to the next in a priority order: a trusted local broker first, then the cloud broker, then a secondary one. Changing broker never changes who the device is.
+- **A Backend can use several brokers at once.** Brokers only carry traffic. They are not where anything is kept.
+- **A Proxy is optional and stateless.** In the Local + Proxy profiles, a small cloud service lets you reach a home Backend from outside. The home Backend opens the connection outward, so no port is opened at home, and the Proxy stores nothing. If it is down, the site keeps working locally.
+- **Backends are equal peers.** Several Backends in one Deployment each hold their own copy and converge by exchanging events. There is no privileged cloud primary, and losing one peer does not end service while another can be reached.
+- **A Reader knows its endpoints.** It prefers a direct trusted local Backend, then the cloud, then the local Backend through the Proxy. It never sends one message to two endpoints, and never resends an uncertain send by itself.
+
+All of this is a design target; see [architecture](ARCHITECTURE.md#deployment-components) for the reference form.
+
 ## The firmware alone, with another manager
 
-**What runs where.** Your radios run [mecon-firmware](https://github.com/hoejriis/mecon-firmware). A manager of your own, or another project's, talks to them using the firmware's open contracts, over USB, Bluetooth, MQTT or LoRa. MeshContinuum is not involved.
+**What runs where.** This is an independent path rather than a Backend profile. Your radios run [mecon-firmware](https://github.com/hoejriis/mecon-firmware). A manager of your own, or another project's, talks to them using the firmware's open contracts, over USB, Bluetooth, MQTT or LoRa. MeshContinuum is not involved.
 
 **What you need.** A supported board and a manager that implements the contracts. Start from the firmware's [getting started](https://github.com/hoejriis/mecon-firmware/blob/main/docs/GETTING_STARTED.md) and [managing](https://github.com/hoejriis/mecon-firmware/blob/main/docs/MANAGING.md) pages.
 

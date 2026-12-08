@@ -34,7 +34,7 @@ Then: the map shows reports from participating sources, never message content; a
 
 ### Find your starting point
 
-Three cards answer the practical questions: **How radio messaging works** (to the primer), **What you can do in the Reader** (to the screenshots; qualified as the hosted beta), and **How to build or run it** (to the open projects; packaged self-hosting is planned). Beside the heading: your MeshCore radios work on their own; MeshContinuum is optional.
+Three cards answer the practical questions: **How radio messaging works** (to the primer), **What you can do in the Reader** (to [availability](CAPABILITIES.md); qualified as the hosted beta), and **How to build or run it** (to the open projects; packaged self-hosting is planned). Beside the heading: your MeshCore radios work on their own; MeshContinuum is optional.
 
 ### Web app, phone app and radio firmware
 
@@ -55,10 +55,6 @@ MeshCore is a radio messaging system. A **Companion** is the radio you carry, co
 ### What the applications are designed to look like
 
 Original mock-ups of the target interface, each labelled **Target interface — illustrative demo data, not a release**, on the page and inside the image. Three lead: the web Reader's Chats on a tablet or desktop, its Fleet screen for a Fleet Owner, and the phone app's Chats. A responsive gallery of thumbnails follows: role-scoped Settings, the phone app's observer and coverage settings, and a synthetic sample map. Each has alt text and a caption, and opens full size. They are light SVG files in `site/src/target/`, drawn for this project in its brand colours with synthetic content; they are never screenshots and never evidence of availability. The [maintainer brief](PRODUCT_MESSAGING.md#screenshots) has the rules and the inventory.
-
-### The hosted beta Reader today
-
-Real screenshots from the beta, dated and labelled as made-up demo data, kept visibly apart from the target mock-ups above. The phone conversation comes first, with a caption that says only what the screenshot shows and explains its labels. The technical views (devices, receptions, settings) follow under their own subheading. Planned Fleet Owner or Admin views are never shown as available here.
 
 ### How it fits together
 

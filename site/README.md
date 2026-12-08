@@ -8,7 +8,6 @@ The public front page for MeshContinuum. It is built into one static, versioned 
 |---|---|
 | `src/index.html` | The page. `{{ASSET}}` and `{{VERSION}}` are filled in at build time |
 | `src/style.css`, `src/site.js` | Styles, and the small script that reads the instance's name and sign-in link |
-| `src/preview/` | Screenshots of the hosted beta Reader, with demo data |
 | `src/target/` | Original SVG mock-ups of the target web Reader and native app, labelled as target interface with demo data |
 | `src/*.png`, `src/*.svg` | Icons, the header mark and the social preview, copied from `brand/` |
 | `src/map/` | The front-page activity map: `map.js`, `feeds.js`, `map.css`, synthetic `fixtures/` for local work, the `basemap.json` outline and a vendored copy of Leaflet. Built only with `--map` |
@@ -53,11 +52,11 @@ A published release is never edited or replaced. A fix is a new version.
 
 ## What belongs here
 
-Only public-safe presentation: copy, styles, icons, screenshots and target mock-ups. Never sign-in or session code, Reader or Backend source, configuration, credentials, or any instance's names and addresses. Copy follows the [maintainer brief](../docs/PRODUCT_MESSAGING.md), and says nothing about availability beyond the one notice that links to [availability](../docs/CAPABILITIES.md).
+Only public-safe presentation: copy, styles, icons and target mock-ups. Never sign-in or session code, Reader or Backend source, configuration, credentials, or any instance's names and addresses. Copy follows the [maintainer brief](../docs/PRODUCT_MESSAGING.md), and says nothing about availability beyond the one notice that links to [availability](../docs/CAPABILITIES.md).
 
 ## Provenance
 
 The map outline in `src/map/basemap.json` is derived from [Natural Earth](https://www.naturalearthdata.com/) 1:10m countries (public domain), release v5.1.2, by `tools/make_basemap.sh`. `src/map/vendor/leaflet/` is [Leaflet](https://leafletjs.com/) 1.9.4 from npm, checked against the registry's sha512 integrity; its BSD-2-Clause licence is alongside it. The map fixtures are synthetic: no name, key or position belongs to a real radio.
 
 
-The page, its styles and its diagram were taken from the hosted service's front page, written by the same author. The icons, the header mark and the social preview are copies of the files in [`brand/`](../brand), described in the [brand guide](../docs/BRAND.md). That page's sign-in panel and its script stayed with the service. The screenshots in `src/preview/` were captured on 9 October 2026 in the real application, on a build whose Reader shows v0.193.0, with synthetic demo data. They are the same files as in `docs/images/`. The mock-ups in `src/target/` are original artwork drawn for this repository in the brand palette and system font, using the mark from `brand/`, with synthetic names, places and messages only; they use no MeshCore One or other third-party artwork, are licensed with the repository, and each says inside the image that it is a target interface with demo data and not a release. Licensed with this repository under [Apache-2.0](../LICENSE).
+The page, its styles and its diagram were taken from the hosted service's front page, written by the same author. The icons, the header mark and the social preview are copies of the files in [`brand/`](../brand), described in the [brand guide](../docs/BRAND.md). That page's sign-in panel and its script stayed with the service. The mock-ups in `src/target/` are original artwork drawn for this repository in the brand palette and system font, using the mark from `brand/`, with synthetic names, places and messages only; they use no MeshCore One or other third-party artwork, are licensed with the repository, and each says inside the image that it is a target interface with demo data and not a release. Licensed with this repository under [Apache-2.0](../LICENSE).

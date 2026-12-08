@@ -7,7 +7,7 @@ Contract version **1.0.0**. A deployment (the *consumer*) serves the MeshContinu
 - Published as a GitHub release `site-vX.Y.Z` in `hoejriis/MeshContinuum`, with two assets: `meshcontinuum-site-X.Y.Z.tar.gz` and `SHA256SUMS`. A published release is never edited or deleted. Site versions are independent of Backend and firmware versions.
 - The tarball contains these, and nothing else:
   - `index.html`, the entry page;
-  - `site/X.Y.Z/…`, every asset (CSS, JS, icons, preview images);
+  - `site/X.Y.Z/…`, every asset (CSS, JS, icons, preview and target-interface images);
   - `site/X.Y.Z/site.json`: `artifact_version`, `contract_version`, `source_commit`, `built_at`, and `files`, a map from each other file's path to its sha256.
 - The build is deterministic: the same commit gives the same tarball bytes.
 - **Tree digest.** sha256 over one line per file in the artifact, `site.json` and `index.html` included. Each line is `"<sha256>  <path>\n"`, with two spaces. Paths are relative, use `/`, and have no leading `./`. Lines are sorted by path in byte order (`LC_ALL=C`). The build prints it, and the release notes carry it. The shell equivalent, run in the extracted tree:

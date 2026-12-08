@@ -11,7 +11,7 @@ What MECON cannot do, or does only under conditions, stated plainly. This page i
 ## The Reader
 
 - **The Reader needs its Backend.** It reads your messages and history through a Backend it can reach. Without one, it shows nothing. A Reader that works fully on its own is not part of the design yet.
-- **Attaching a radio needs a desktop browser.** Flashing, configuring or attaching a radio over USB or Bluetooth needs desktop Chrome or Edge, and a board that supports that connection. An iPhone or iPad can show the Reader, but cannot attach a radio.
+- **In the hosted beta, attaching a radio needs a desktop browser.** Flashing, configuring or holding a radio over USB or Bluetooth through the beta's Reader needs desktop Chrome or Edge, and a board that supports that connection. An iPhone or iPad browser can show the Reader, but cannot attach a radio. This is the beta's procedure: an independent USB Connector service and, later, observation through a connected phone are separate routes (see [availability](CAPABILITIES.md)), and Bluetooth in Bluefy on iPhone and iPad is a design target that has not been verified on a physical device.
 
 ## Devices
 

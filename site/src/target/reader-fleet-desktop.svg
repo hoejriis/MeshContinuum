@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 640" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="t">Web Reader, Fleet for a Fleet Owner (target interface, demo data)</title>
+  <desc id="d">A mock-up of the Reader&#x27;s Fleet screen as a Fleet Owner would see it. A compact sidebar lists four enrolled demo devices. A table shows each device&#x27;s role, status, firmware, battery and last seen. Fleet actions are above it. The selected device shows collapsed Log, Console and Advanced configuration sections. No private message data appears. Target interface, illustrative demo data, not a release.</desc>
+  <rect width="1040" height="640" fill="#0A1230"/>
+  <rect x="0" y="0" width="1040" height="48" rx="0" fill="#131D45"/>
+  <line x1="0" y1="48" x2="1040" y2="48" stroke="#2A3666" stroke-width="1"/>
+  <g transform="translate(14 10) scale(0.4375)"><rect width="64" height="64" rx="14" fill="#0D1736" stroke="#2A3666" stroke-width="2"/><path d="M32 32 C 40 19, 55 19, 55 32 C 55 45, 40 45, 32 32 C 24 19, 9 19, 9 32 C 9 45, 24 45, 32 32 Z" fill="none" stroke="#F5F7FB" stroke-width="3.5" stroke-linejoin="round"/><circle cx="17.5" cy="22.25" r="5.25" fill="#25D6C9"/><circle cx="46.5" cy="22.25" r="5.25" fill="#8B7CFF"/><circle cx="46.5" cy="41.75" r="5.25" fill="#25D6C9"/><circle cx="17.5" cy="41.75" r="5.25" fill="#8B7CFF"/></g>
+  <text x="52" y="30" font-size="15" fill="#F5F7FB" font-weight="600">MeshContinuum</text>
+  <rect x="871" y="11" width="155" height="26" rx="13" fill="#0D1736" stroke="#2A3666" stroke-width="1"/>
+  <circle cx="884" cy="24.0" r="4" fill="#8B7CFF"/>
+  <text x="895" y="28.5" font-size="12" fill="#F5F7FB">Role: Fleet Owner</text>
+  <rect x="708" y="11" width="155" height="26" rx="13" fill="#0D1736" stroke="#2A3666" stroke-width="1"/>
+  <circle cx="721" cy="24.0" r="4" fill="#6EE7A8"/>
+  <text x="732" y="28.5" font-size="12" fill="#F5F7FB">Backend connected</text>
+  <rect x="0" y="49" width="230" height="507" rx="0" fill="#0D1736"/>
+  <line x1="230" y1="49" x2="230" y2="556" stroke="#2A3666" stroke-width="1"/>
+  <text x="16" y="76" font-size="15" fill="#F5F7FB" font-weight="600">Fleets</text>
+  <rect x="12" y="88" width="206" height="32" rx="8" fill="#131D45" stroke="#2A3666" stroke-width="1"/>
+  <text x="24" y="109" font-size="12" fill="#F5F7FB" font-weight="600">Demo Fleet (4)  ▾</text>
+  <rect x="0" y="132" width="230" height="34" rx="0" fill="#131D45"/>
+  <rect x="0" y="132" width="4" height="34" rx="0" fill="#8B7CFF"/>
+  <circle cx="20" cy="149" r="5" fill="#6EE7A8"/>
+  <text x="34" y="154" font-size="13" fill="#F5F7FB" font-weight="600">Hill Repeater</text>
+  <circle cx="20" cy="185" r="5" fill="#6EE7A8"/>
+  <text x="34" y="190" font-size="13" fill="#F5F7FB">Harbour Companion</text>
+  <circle cx="20" cy="221" r="5" fill="#A9B4CF"/>
+  <text x="34" y="226" font-size="13" fill="#F5F7FB">Cabin Room server</text>
+  <circle cx="20" cy="257" r="5" fill="#A9B4CF"/>
+  <text x="34" y="262" font-size="13" fill="#F5F7FB">Spare Companion</text>
+  <text x="16" y="300" font-size="11.5" fill="#A9B4CF">Only devices of fleets you own.</text>
+  <text x="250" y="76" font-size="18" fill="#F5F7FB" font-weight="700">Demo Fleet</text>
+  <text x="250" y="96" font-size="12" fill="#A9B4CF">4 enrolled devices · no message content is shown here</text>
+  <rect x="640" y="62" width="102" height="34" rx="9" fill="#8B7CFF"/>
+  <text x="691.0" y="84" font-size="12.5" fill="#0A1230" font-weight="700" text-anchor="middle">Add device</text>
+  <rect x="750" y="62" width="145" height="34" rx="9" fill="#0D1736" stroke="#2A3666" stroke-width="1"/>
+  <text x="822.5" y="84" font-size="12.5" fill="#F5F7FB" text-anchor="middle">Fleet actions  ▾</text>
+  <rect x="903" y="62" width="130" height="34" rx="9" fill="#0D1736" stroke="#2A3666" stroke-width="1"/>
+  <text x="968.0" y="84" font-size="12.5" fill="#F5F7FB" text-anchor="middle">Fleet settings</text>
+  <rect x="246" y="118" width="780" height="30" rx="8" fill="#131D45" stroke="#2A3666" stroke-width="1"/>
+  <text x="260" y="138" font-size="11.5" fill="#A9B4CF" font-weight="700">Device</text>
+  <text x="460" y="138" font-size="11.5" fill="#A9B4CF" font-weight="700">Role</text>
+  <text x="564" y="138" font-size="11.5" fill="#A9B4CF" font-weight="700">Status</text>
+  <text x="650" y="138" font-size="11.5" fill="#A9B4CF" font-weight="700">Firmware</text>
+  <text x="740" y="138" font-size="11.5" fill="#A9B4CF" font-weight="700">Battery</text>
+  <text x="830" y="138" font-size="11.5" fill="#A9B4CF" font-weight="700">Last seen</text>
+  <rect x="246" y="154" width="780" height="34" rx="8" fill="#1B2760" stroke="#8B7CFF" stroke-width="1"/>
+  <text x="260" y="176" font-size="13" fill="#F5F7FB" font-weight="600">Hill Repeater</text>
+  <text x="460" y="176" font-size="12.5" fill="#F5F7FB">Repeater</text>
+  <circle cx="564" cy="171" r="4.5" fill="#6EE7A8"/>
+  <text x="574" y="176" font-size="12.5" fill="#F5F7FB">Online</text>
+  <text x="650" y="176" font-size="12.5" fill="#F5F7FB">1.2.0</text>
+  <text x="740" y="176" font-size="12.5" fill="#F5F7FB">mains</text>
+  <text x="830" y="176" font-size="12.5" fill="#F5F7FB">2 min ago</text>
+  <text x="260" y="214" font-size="13" fill="#F5F7FB" font-weight="600">Harbour Companion</text>
+  <text x="460" y="214" font-size="12.5" fill="#F5F7FB">Companion</text>
+  <circle cx="564" cy="209" r="4.5" fill="#6EE7A8"/>
+  <text x="574" y="214" font-size="12.5" fill="#F5F7FB">Online</text>
+  <text x="650" y="214" font-size="12.5" fill="#F5F7FB">1.2.0</text>
+  <text x="740" y="214" font-size="12.5" fill="#F5F7FB">87%</text>
+  <text x="830" y="214" font-size="12.5" fill="#F5F7FB">5 min ago</text>
+  <text x="260" y="252" font-size="13" fill="#F5F7FB" font-weight="600">Cabin Room server</text>
+  <text x="460" y="252" font-size="12.5" fill="#F5F7FB">Room server</text>
+  <circle cx="564" cy="247" r="4.5" fill="#A9B4CF"/>
+  <text x="574" y="252" font-size="12.5" fill="#F5F7FB">Offline</text>
+  <text x="650" y="252" font-size="12.5" fill="#F5F7FB">1.1.0</text>
+  <text x="740" y="252" font-size="12.5" fill="#F5F7FB">—</text>
+  <text x="830" y="252" font-size="12.5" fill="#F5F7FB">3 days ago</text>
+  <text x="260" y="290" font-size="13" fill="#F5F7FB" font-weight="600">Spare Companion</text>
+  <text x="460" y="290" font-size="12.5" fill="#F5F7FB">Companion</text>
+  <circle cx="564" cy="285" r="4.5" fill="#A9B4CF"/>
+  <text x="574" y="290" font-size="12.5" fill="#F5F7FB">Offline</text>
+  <text x="650" y="290" font-size="12.5" fill="#F5F7FB">1.1.0</text>
+  <text x="740" y="290" font-size="12.5" fill="#F5F7FB">64%</text>
+  <text x="830" y="290" font-size="12.5" fill="#F5F7FB">11 days ago</text>
+  <rect x="246" y="320" width="780" height="224" rx="12" fill="#131D45" stroke="#2A3666" stroke-width="1"/>
+  <text x="264" y="346" font-size="15" fill="#F5F7FB" font-weight="700">Hill Repeater</text>
+  <text x="264" y="364" font-size="12" fill="#A9B4CF">Repeater · firmware 1.2.0 · enrolled in Demo Fleet</text>
+  <rect x="810" y="334" width="190" height="30" rx="8" fill="#0D1736" stroke="#2A3666" stroke-width="1"/>
+  <text x="905" y="354" font-size="12.5" fill="#F5F7FB" font-weight="600" text-anchor="middle">Preview changes</text>
+  <rect x="264" y="384" width="752" height="40" rx="9" fill="#0D1736" stroke="#2A3666" stroke-width="1"/>
+  <text x="280" y="409" font-size="13" fill="#F5F7FB" font-weight="600">▸  Log</text>
+  <text x="1000" y="409" font-size="11.5" fill="#A9B4CF" text-anchor="end">collapsed</text>
+  <rect x="264" y="432" width="752" height="40" rx="9" fill="#0D1736" stroke="#2A3666" stroke-width="1"/>
+  <text x="280" y="457" font-size="13" fill="#F5F7FB" font-weight="600">▸  Console</text>
+  <text x="1000" y="457" font-size="11.5" fill="#A9B4CF" text-anchor="end">collapsed</text>
+  <rect x="264" y="480" width="752" height="40" rx="9" fill="#0D1736" stroke="#2A3666" stroke-width="1"/>
+  <text x="280" y="505" font-size="13" fill="#F5F7FB" font-weight="600">▸  Advanced configuration</text>
+  <text x="1000" y="505" font-size="11.5" fill="#A9B4CF" text-anchor="end">collapsed</text>
+  <rect x="0" y="556" width="1040" height="48" rx="0" fill="#131D45"/>
+  <line x1="0" y1="556" x2="1040" y2="556" stroke="#2A3666" stroke-width="1"/>
+  <rect x="121.0" y="565" width="18" height="14" rx="4" fill="none" stroke="#A9B4CF" stroke-width="1.2"/>
+  <text x="130.0" y="595" font-size="12" fill="#A9B4CF" text-anchor="middle">Chats</text>
+  <rect x="381.0" y="565" width="18" height="14" rx="4" fill="none" stroke="#A9B4CF" stroke-width="1.2"/>
+  <text x="390.0" y="595" font-size="12" fill="#A9B4CF" text-anchor="middle">Map</text>
+  <rect x="641.0" y="565" width="18" height="14" rx="4" fill="none" stroke="#25D6C9" stroke-width="1.6"/>
+  <text x="650.0" y="595" font-size="12" fill="#25D6C9" font-weight="600" text-anchor="middle">Fleet</text>
+  <rect x="624.0" y="556" width="52" height="3" rx="0" fill="#8B7CFF"/>
+  <rect x="901.0" y="565" width="18" height="14" rx="4" fill="none" stroke="#A9B4CF" stroke-width="1.2"/>
+  <text x="910.0" y="595" font-size="12" fill="#A9B4CF" text-anchor="middle">Settings</text>
+  <rect x="0" y="604" width="1040" height="36" rx="0" fill="#070C22"/>
+  <line x1="0" y1="604" x2="1040" y2="604" stroke="#2A3666" stroke-width="1"/>
+  <text x="520.0" y="626.5" font-size="12" fill="#C9D2E8" font-weight="600" text-anchor="middle">Target interface — illustrative demo data, not a release</text>
+</svg>

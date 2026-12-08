@@ -15,6 +15,20 @@ Before a hosted beta invitation is used, the operator must explain key storage, 
 - Broker connectivity does not by itself grant Deployment authority.
 - A management action is limited by device capability, role, authorization and security posture.
 
+## Observations are not message content
+
+Three different things can pass through a Backend, and each has its own permission:
+
+- **An observation** records that a radio heard a packet: which radio, when, how strongly. It is not the message. Receiving one does not authorize reading the message.
+- **Message content** is readable only to a Backend holding the key you chose to enrol, and only for the identities and channels you are authorized to read. A Fleet Owner or Instance Admin cannot read another user's private messages by role.
+- **A location** is separate again. A radio's position appears on the public map only where that radio publishes it. A phone's position is used only if its owner turns on an optional coverage contribution (a design target of the native app, which is not yet available).
+
+Sharing observations is opt-in and reciprocal, with anonymous participation available. Administrator-added public sources remain separate. A phone that relays what a connected Companion hears (a target of the native app) relays observations, never message content, and uses its own Internet connection.
+
+## Where your keys and history live
+
+Keys you enrol and the history they unlock live with the Backend you choose, which is why a hosted operator is not blind to its own server. A self-hosted Backend moves that custody to you. A Reader or phone app talking to a Companion over Bluetooth or USB without a Backend holds only what that radio holds. How long a hosted service keeps what, and what removal does and does not reach, is for each deployment to state; for the mecon.cloud beta it is on [what is stored](HOSTED_BETA_DATA.md), including backups that outlive removal.
+
 ## The public map
 
 The map on the [mecon.cloud](https://mecon.cloud) front page shows network activity heard by participating receivers. It follows these rules:

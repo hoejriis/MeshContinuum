@@ -45,9 +45,26 @@ Product copy describes the experience as designed. One short notice, and only on
 
 ## Screenshots
 
-Use real screenshots from the application, with synthetic identities, places and messages. Caption every one with the version shown in the Reader at capture, the date, and that the data is made up. Do not publish mockups as product evidence.
+Two kinds of image exist, and they are never mixed.
+
+**Beta screenshots** are real screenshots from the hosted beta, with synthetic identities, places and messages. Caption every one with the version shown in the Reader at capture, the date, and that the data is made up. They sit under "the hosted beta Reader today".
 
 The current set was captured on 9 October 2026, on a build whose Reader showed **v0.193.0**, with synthetic demo data. That build already carried the Reader wording first released in v0.194.0. Captions say v0.193.0, because that is the version the images show.
+
+**Target interface mock-ups** are original SVG artwork that shows where the web Reader and the native app are heading. They are never product evidence. Every one is captioned "Target interface — illustrative demo data, not a release" both on the page and inside the image, uses the official brand colours and mark, and contains only synthetic names, places and messages: no real user, device, key or coordinate, no stock imagery and no MeshCore One or other proprietary artwork. They sit under "what the applications are designed to look like", above the beta screenshots, so a visitor reads target before reality only when the label is unmistakable. They show no fleet administration in the native app, no inferred transmitter position or path on the map, and no private message data in Fleet.
+
+The inventory, in `site/src/target/`:
+
+| File | Shows | Shown |
+|---|---|---|
+| `reader-chats-desktop.svg` | Web Reader Chats: separate scroll areas, newest at the bottom, send line with characters left, region and location controls, identity and connectivity | Primary |
+| `reader-fleet-desktop.svg` | Web Reader Fleet for a Fleet Owner: sidebar, device table, collapsed Log, Console and Advanced configuration | Primary |
+| `app-chats-phone.svg` | Native app Chats: selected identity, Companion and Backend connectivity, next send path | Primary |
+| `reader-settings-desktop.svg` | Web Reader Settings for an ordinary user, role-scoped menu | Gallery |
+| `app-observer-phone.svg` | Native app: mobile observer status and the optional coverage switch, off by default | Gallery |
+| `map-sample-desktop.svg` | Map concept with made-up positions, receivers and one pulse, no paths | Gallery |
+
+A design change that alters one of these is a new asset in the same run as the design decision, never a silent edit.
 
 ## Editorial boundaries
 
@@ -56,12 +73,14 @@ Do not imply:
 - downloads that do not exist;
 - guaranteed reception or delivery;
 - support for every board or browser;
+- that the native app exists as a download, or that any of its features is built (they are targets);
+- that every message reaches the history: only what a source heard and the reader may see;
 - a Reader that works without a Backend;
 - operator-blind hosted decryption;
 - a live map or live counters before a real public feed is deployed;
 - autonomous outage forwarding or the earlier beta firmware's sync channel as planned work (both are retired);
 - a commercial offer, subscription or sales funnel.
 
-"Free and open source" is the release intent. The firmware's source is public. The Backend's is not yet.
+"Free and open source" is the release intent. The firmware's source is public, and so are the web Reader's and the native app's. A packaged Backend is not yet released.
 
 The site and the docs must stay usable on phones and iPads.

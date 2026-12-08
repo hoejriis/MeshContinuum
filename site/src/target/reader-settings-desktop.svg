@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 640" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="t">Web Reader, Settings for an ordinary user (target interface, demo data)</title>
+  <desc id="d">A mock-up of the Reader&#x27;s Settings screen as an ordinary Device User would see it. A role-aware menu on the left lists only User Settings, App Settings and Device Settings. A note says that Fleet Settings, User Admin and System Settings appear only for roles that have them. The right side shows User Settings: the signed-in name, the role and a Sign out button. Target interface, illustrative demo data, not a release.</desc>
+  <rect width="1040" height="640" fill="#0A1230"/>
+  <rect x="0" y="0" width="1040" height="48" rx="0" fill="#131D45"/>
+  <line x1="0" y1="48" x2="1040" y2="48" stroke="#2A3666" stroke-width="1"/>
+  <g transform="translate(14 10) scale(0.4375)"><rect width="64" height="64" rx="14" fill="#0D1736" stroke="#2A3666" stroke-width="2"/><path d="M32 32 C 40 19, 55 19, 55 32 C 55 45, 40 45, 32 32 C 24 19, 9 19, 9 32 C 9 45, 24 45, 32 32 Z" fill="none" stroke="#F5F7FB" stroke-width="3.5" stroke-linejoin="round"/><circle cx="17.5" cy="22.25" r="5.25" fill="#25D6C9"/><circle cx="46.5" cy="22.25" r="5.25" fill="#8B7CFF"/><circle cx="46.5" cy="41.75" r="5.25" fill="#25D6C9"/><circle cx="17.5" cy="41.75" r="5.25" fill="#8B7CFF"/></g>
+  <text x="52" y="30" font-size="15" fill="#F5F7FB" font-weight="600">MeshContinuum</text>
+  <rect x="864" y="11" width="162" height="26" rx="13" fill="#0D1736" stroke="#2A3666" stroke-width="1"/>
+  <circle cx="877" cy="24.0" r="4" fill="#A9B4CF"/>
+  <text x="888" y="28.5" font-size="12" fill="#F5F7FB">USB: not connected</text>
+  <rect x="701" y="11" width="155" height="26" rx="13" fill="#0D1736" stroke="#2A3666" stroke-width="1"/>
+  <circle cx="714" cy="24.0" r="4" fill="#6EE7A8"/>
+  <text x="725" y="28.5" font-size="12" fill="#F5F7FB">Backend connected</text>
+  <rect x="0" y="49" width="290" height="507" rx="0" fill="#0D1736"/>
+  <line x1="290" y1="49" x2="290" y2="556" stroke="#2A3666" stroke-width="1"/>
+  <text x="16" y="76" font-size="15" fill="#F5F7FB" font-weight="600">Settings</text>
+  <rect x="0" y="92" width="290" height="42" rx="0" fill="#131D45"/>
+  <rect x="0" y="92" width="4" height="42" rx="0" fill="#8B7CFF"/>
+  <text x="18" y="118" font-size="13.5" fill="#F5F7FB" font-weight="600">User Settings</text>
+  <text x="18" y="164" font-size="13.5" fill="#F5F7FB">App Settings</text>
+  <text x="18" y="210" font-size="13.5" fill="#F5F7FB">Device Settings</text>
+  <rect x="16" y="248" width="258" height="86" rx="10" fill="#131D45" stroke="#2A3666" stroke-width="1"/>
+  <text x="28" y="272" font-size="12" fill="#F5F7FB" font-weight="700">Role-scoped menu</text>
+  <text x="28" y="291" font-size="11.5" fill="#A9B4CF">Fleet Settings, User Admin and System</text>
+  <text x="28" y="307" font-size="11.5" fill="#A9B4CF">Settings appear only to roles that</text>
+  <text x="28" y="323" font-size="11.5" fill="#A9B4CF">have them.</text>
+  <text x="320" y="82" font-size="18" fill="#F5F7FB" font-weight="700">User Settings</text>
+  <rect x="318" y="104" width="700" height="48" rx="10" fill="#131D45" stroke="#2A3666" stroke-width="1"/>
+  <text x="336" y="133" font-size="13" fill="#A9B4CF">Signed in as</text>
+  <text x="1000" y="133" font-size="13" fill="#F5F7FB" font-weight="600" text-anchor="end">Ana (demo)</text>
+  <rect x="318" y="162" width="700" height="48" rx="10" fill="#131D45" stroke="#2A3666" stroke-width="1"/>
+  <text x="336" y="191" font-size="13" fill="#A9B4CF">Role</text>
+  <text x="1000" y="191" font-size="13" fill="#F5F7FB" font-weight="600" text-anchor="end">Device User</text>
+  <rect x="318" y="220" width="700" height="48" rx="10" fill="#131D45" stroke="#2A3666" stroke-width="1"/>
+  <text x="336" y="249" font-size="13" fill="#A9B4CF">Session capabilities</text>
+  <text x="1000" y="249" font-size="13" fill="#F5F7FB" font-weight="600" text-anchor="end">Chats, Map, own devices</text>
+  <rect x="318" y="278" width="700" height="48" rx="10" fill="#131D45" stroke="#2A3666" stroke-width="1"/>
+  <text x="336" y="307" font-size="13" fill="#A9B4CF">Build</text>
+  <text x="1000" y="307" font-size="13" fill="#F5F7FB" font-weight="600" text-anchor="end">demo build</text>
+  <rect x="318" y="340" width="110" height="38" rx="9" fill="#0D1736" stroke="#2A3666" stroke-width="1"/>
+  <text x="373" y="364" font-size="13" fill="#F5F7FB" font-weight="600" text-anchor="middle">Sign out</text>
+  <text x="320" y="420" font-size="12" fill="#A9B4CF">Individual infrastructure is managed in Fleet, not here.</text>
+  <text x="320" y="440" font-size="12" fill="#A9B4CF">This mock-up shows a layout, not a promise that every section ships.</text>
+  <rect x="0" y="556" width="1040" height="48" rx="0" fill="#131D45"/>
+  <line x1="0" y1="556" x2="1040" y2="556" stroke="#2A3666" stroke-width="1"/>
+  <rect x="164.33333333333334" y="565" width="18" height="14" rx="4" fill="none" stroke="#A9B4CF" stroke-width="1.2"/>
+  <text x="173.33333333333334" y="595" font-size="12" fill="#A9B4CF" text-anchor="middle">Chats</text>
+  <rect x="511.0" y="565" width="18" height="14" rx="4" fill="none" stroke="#A9B4CF" stroke-width="1.2"/>
+  <text x="520.0" y="595" font-size="12" fill="#A9B4CF" text-anchor="middle">Map</text>
+  <rect x="857.6666666666667" y="565" width="18" height="14" rx="4" fill="none" stroke="#25D6C9" stroke-width="1.6"/>
+  <text x="866.6666666666667" y="595" font-size="12" fill="#25D6C9" font-weight="600" text-anchor="middle">Settings</text>
+  <rect x="840.6666666666667" y="556" width="52" height="3" rx="0" fill="#8B7CFF"/>
+  <rect x="0" y="604" width="1040" height="36" rx="0" fill="#070C22"/>
+  <line x1="0" y1="604" x2="1040" y2="604" stroke="#2A3666" stroke-width="1"/>
+  <text x="520.0" y="626.5" font-size="12" fill="#C9D2E8" font-weight="600" text-anchor="middle">Target interface — illustrative demo data, not a release</text>
+</svg>

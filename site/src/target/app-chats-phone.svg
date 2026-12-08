@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 880" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="t">Native iPhone app, Chats (target interface, demo data)</title>
+  <desc id="d">A mock-up of a phone app&#x27;s Chats screen. The header shows the selected identity, Ana (demo). Two status rows say a nearby Companion is connected over Bluetooth and that the Backend is connected, and that the next send goes through the Companion. A list shows four demo conversations. Tabs are Chats, Map and Settings, with no fleet administration. Not a final design. Target interface, illustrative demo data, not a release.</desc>
+  <rect width="390" height="880" fill="#0A1230"/>
+  <rect x="0" y="0" width="390" height="60" rx="0" fill="#131D45"/>
+  <text x="195" y="38" font-size="14" fill="#F5F7FB" font-weight="600" text-anchor="middle">9:41</text>
+  <line x1="0" y1="60" x2="390" y2="60" stroke="#2A3666" stroke-width="1"/>
+  <text x="20" y="98" font-size="24" fill="#F5F7FB" font-weight="700">Chats</text>
+  <rect x="224" y="76" width="146" height="32" rx="16" fill="#0D1736" stroke="#2A3666" stroke-width="1"/>
+  <circle cx="242" cy="92" r="5" fill="#8B7CFF"/>
+  <text x="254" y="97" font-size="12.5" fill="#F5F7FB" font-weight="600">Ana (demo)  ▾</text>
+  <rect x="16" y="122" width="358" height="70" rx="12" fill="#131D45" stroke="#2A3666" stroke-width="1"/>
+  <circle cx="34" cy="144" r="4.5" fill="#25D6C9"/>
+  <text x="46" y="149" font-size="12" fill="#F5F7FB">Companion: Demo Companion, Bluetooth</text>
+  <circle cx="34" cy="166" r="4.5" fill="#6EE7A8"/>
+  <text x="46" y="171" font-size="12" fill="#F5F7FB">Backend: connected</text>
+  <text x="358" y="171" font-size="11" fill="#A9B4CF" text-anchor="end">Next send: via Companion</text>
+  <text x="20" y="236" font-size="15" fill="#F5F7FB" font-weight="600"># demo-channel</text>
+  <text x="370" y="236" font-size="11.5" fill="#A9B4CF" text-anchor="end">09:17</text>
+  <text x="20" y="258" font-size="13" fill="#A9B4CF">Cleo: Can anyone hear the hilltop relay?</text>
+  <rect x="344" y="244" width="26" height="20" rx="10" fill="#8B7CFF"/>
+  <text x="357" y="259" font-size="11.5" fill="#0A1230" font-weight="700" text-anchor="middle">3</text>
+  <line x1="20" y1="278" x2="370" y2="278" stroke="#2A3666" stroke-width="1"/>
+  <text x="20" y="310" font-size="15" fill="#F5F7FB" font-weight="600">Ben (demo)</text>
+  <text x="370" y="310" font-size="11.5" fill="#A9B4CF" text-anchor="end">09:02</text>
+  <text x="20" y="332" font-size="13" fill="#A9B4CF">Thanks, got it</text>
+  <line x1="20" y1="352" x2="370" y2="352" stroke="#2A3666" stroke-width="1"/>
+  <text x="20" y="384" font-size="15" fill="#F5F7FB" font-weight="600"># harbour-watch</text>
+  <text x="370" y="384" font-size="11.5" fill="#A9B4CF" text-anchor="end">08:40</text>
+  <text x="20" y="406" font-size="13" fill="#A9B4CF">Dev: Tide table is posted</text>
+  <line x1="20" y1="426" x2="370" y2="426" stroke="#2A3666" stroke-width="1"/>
+  <text x="20" y="458" font-size="15" fill="#F5F7FB" font-weight="600">Cleo (demo)</text>
+  <text x="370" y="458" font-size="11.5" fill="#A9B4CF" text-anchor="end">Yesterday</text>
+  <text x="20" y="480" font-size="13" fill="#A9B4CF">See you at the demo meetup</text>
+  <rect x="344" y="466" width="26" height="20" rx="10" fill="#8B7CFF"/>
+  <text x="357" y="481" font-size="11.5" fill="#0A1230" font-weight="700" text-anchor="middle">1</text>
+  <line x1="20" y1="500" x2="370" y2="500" stroke="#2A3666" stroke-width="1"/>
+  <text x="195" y="560" font-size="12" fill="#A9B4CF" text-anchor="middle">Online conversations also appear here when</text>
+  <text x="195" y="578" font-size="12" fill="#A9B4CF" text-anchor="middle">no Companion is carried, if the Backend allows it.</text>
+  <rect x="0" y="780" width="390" height="48" rx="0" fill="#131D45"/>
+  <line x1="0" y1="780" x2="390" y2="780" stroke="#2A3666" stroke-width="1"/>
+  <rect x="56.0" y="789" width="18" height="14" rx="4" fill="none" stroke="#25D6C9" stroke-width="1.6"/>
+  <text x="65.0" y="819" font-size="12" fill="#25D6C9" font-weight="600" text-anchor="middle">Chats</text>
+  <rect x="39.0" y="780" width="52" height="3" rx="0" fill="#8B7CFF"/>
+  <rect x="186.0" y="789" width="18" height="14" rx="4" fill="none" stroke="#A9B4CF" stroke-width="1.2"/>
+  <text x="195.0" y="819" font-size="12" fill="#A9B4CF" text-anchor="middle">Map</text>
+  <rect x="316.0" y="789" width="18" height="14" rx="4" fill="none" stroke="#A9B4CF" stroke-width="1.2"/>
+  <text x="325.0" y="819" font-size="12" fill="#A9B4CF" text-anchor="middle">Settings</text>
+  <rect x="0" y="828" width="390" height="52" rx="0" fill="#070C22"/>
+  <line x1="0" y1="828" x2="390" y2="828" stroke="#2A3666" stroke-width="1"/>
+  <text x="195.0" y="858.5" font-size="12" fill="#C9D2E8" font-weight="600" text-anchor="middle">Target interface — illustrative demo data, not a release</text>
+</svg>

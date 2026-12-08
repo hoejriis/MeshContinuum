@@ -24,6 +24,13 @@ The four ways above are **journeys**: what you choose to do. The Backend itself 
 
 The profiles are a design **target**. None is packaged or installable yet: there is no installer, no supported hosting provider and no cutover from the hosted beta. [Availability](CAPABILITIES.md) says what exists, and the [profile design](https://github.com/hoejriis/mecon-backend/blob/main/docs/DEPLOYMENTS.md) is in mecon-backend.
 
+In every profile, as designed:
+
+- **Cloud and Local run the same Backend software.** No copy is a privileged primary.
+- **Coverage is a standard part of every full Backend.** It is not an add-on for some profiles.
+- **The public map feed** is `/api/public/v1`, which the map polls.
+- **Whether the lowest-priced hosting tiers can run a Cloud Backend or a Proxy has not been measured yet.** That includes long-lived connections, idle shutdown, MQTT and request limits. It will be recorded as measured, not assumed.
+
 ## Hosted: one Companion on a hosted service
 
 **What runs where.** The Backend, Reader and broker run on the hosted service, for example [mecon.cloud](https://mecon.cloud). You bring your Companion, and optionally a gateway radio on your home Wi-Fi.
@@ -68,7 +75,7 @@ The same few ideas apply in every profile, in plain terms:
 
 - **A device uses one broker at a time.** A radio with Wi-Fi keeps one active broker session and, if it fails, moves to the next in a priority order: a trusted local broker first, then the cloud broker, then a secondary one. Changing broker never changes who the device is.
 - **A Backend can use several brokers at once.** Brokers only carry traffic. They are not where anything is kept.
-- **A Proxy is optional and stateless.** In the Local + Proxy profiles, a small cloud service lets you reach a home Backend from outside. The home Backend opens the connection outward, so no port is opened at home, and the Proxy stores nothing. If it is down, the site keeps working locally.
+- **A Proxy is optional and stateless.** In the Local + Proxy profiles, a small cloud service lets you reach a home Backend from outside. The home Backend opens the connection outward, so no port is opened at home, and the Proxy stores nothing. If it is down, the site keeps working locally. The Proxy terminates HTTPS for the routes it serves, so whoever operates it can see that traffic.
 - **Backends are equal peers.** Several Backends in one Deployment each hold their own copy and converge by exchanging events. There is no privileged cloud primary, and losing one peer does not end service while another can be reached.
 - **A Reader knows its endpoints.** It prefers a direct trusted local Backend, then the cloud, then the local Backend through the Proxy. It never sends one message to two endpoints, and never resends an uncertain send by itself.
 

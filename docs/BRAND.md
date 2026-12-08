@@ -44,6 +44,10 @@ The site's dark theme uses `#0A1230` for the page and `#131D45` for panels. Its 
 - **Do not** recolour the nodes, add effects, rotate the mark, put it on a busy photo, or set the name in another typeface style. The name is upright and mixed case, never in capitals.
 - **Do not** combine it with MeshCore's logo, or use it in a way that suggests MeshCore endorses MECON. MECON is an independent project built around MeshCore.
 
+## Interface mock-ups
+
+Mock-ups of interfaces that are not built are drawn as original SVG in the palette above, with the mark from `mark.svg` and the system sans-serif font. They carry the caption "Target interface — illustrative demo data, not a release" inside the image, use only synthetic names, places and messages, and reuse no MeshCore One or other proprietary artwork. They live in [`site/src/target/`](../site/src/target) and are described in the [maintainer brief](PRODUCT_MESSAGING.md#screenshots).
+
 ## Licence
 
 The artwork is part of this repository, under [Apache-2.0](../LICENSE). Apache-2.0 grants no right to the project's names or marks: use them to refer to the project, not to present another project as this one.

@@ -5,6 +5,7 @@
 > - Region Scopes are as section 1.2 describes. They have been in MeshCore since v1.10, and are configured per Repeater ([CLI reference](https://github.com/meshcore-dev/MeshCore/blob/main/docs/cli_commands.md#region-management-v110)).
 > - Section 1.1 needs one qualification. A Repeater operator can already limit unscoped floods to a few hops with `flood.max.unscoped`, or drop them with `region denyf *`. Since v1.18.0, a packet with transport code 0 is treated as unscoped.
 > - That regions need operators to agree on names and boundaries is this proposal's own observation. MeshCore does not describe a coordination process either way.
+> - Re-read on 29 November 2026 against MeshCore's source. Section [15.2](#152-interoperability-with-legacy-region-scopes) is how the proposal could coexist with legacy Region Scopes. Section 15.1's 32-bit layout is experimental, not interoperable. The proposal stays theoretical, and its load adaptation and scheduling can be adopted on their own.
 >
 > Background on the terms is in [MeshCore in brief](MESHCORE.md#region-scopes).
 
@@ -217,9 +218,14 @@ Importantly, geographical scope describes **where the message is relevant**, not
 
 A user physically located in Aalborg could send to a channel scoped around Horsens.
 
-The first geographically aware repeater outside the Horsens scope simply declines to propagate the flood further.
+The first geographically aware repeater outside the Horsens scope simply declines to propagate the flood further. That includes repeaters between Aalborg and Horsens, so the sender has two choices, and the Companion makes neither automatically:
 
-A Companion therefore does not need to know its own location in order to send geographically scoped channel traffic.
+- **Use the channel's normal Horsens scope.** Delivery is uncertain: the flood may stop before it reaches Horsens.
+- **Explicitly widen the effective radius around Horsens until it includes the sender.** The flood can now travel the whole way. As a larger scope, it accepts lower priority under congestion (see [Reward Small Scopes](#12-reward-small-scopes)).
+
+So the channel carries a **recommended** scope, and each send has an **effective** scope. They are the same unless the sender chooses otherwise. Nothing widens a scope automatically.
+
+A Companion therefore does not need to know its own location in order to send geographically scoped channel traffic. It needs it only to widen the scope so that the scope includes the sender.
 
 ## 3.5 Other traffic
 
@@ -331,6 +337,8 @@ An unknown-location repeater may relay such a packet once but cannot renew that 
 A subsequent known-location repeater can validate it again.
 
 This allows locationless and nomadic repeaters to bridge RF gaps without allowing an unlimited chain of locationless repeaters to defeat the geographical scope.
+
+**Unresolved:** where the validation state would be carried is not settled. The existing transport codes have no spare bit for it (see [Interoperability with legacy Region Scopes](#152-interoperability-with-legacy-region-scopes)). Legacy repeaters would not enforce this rule in any case, so no claim is made that a mixed network bounds locationless chains.
 
 ---
 
@@ -631,7 +639,66 @@ Thus:
 
 `GEO=1` identifies the geographical interpretation.
 
-Legacy region semantics can continue to use the existing representation.
+**This does not work as a discriminator in today's networks.** A legacy region code is an HMAC-derived 16-bit value. Any value except 0 and FFFF can occur, including ones with the top bit set. A stock repeater therefore cannot tell a `GEO=1` packet from a legacy scoped one. A geographic first code can also equal a configured region's code by accident, and be forwarded as that region.
+
+The 32-bit layout above is an **experimental** encoding for analysis, not an interoperable format. A geographic-only format would need a distinct discriminator or version agreed upstream, and a path of repeaters that understand it. The next section describes what can coexist with stock repeaters now.
+
+## 15.2 Interoperability with legacy Region Scopes
+
+This section comes from reading MeshCore's source on its `main` branch on 29 November 2026, not from tests on hardware or radios. The files read were:
+- [`TransportKeyStore.cpp`](https://github.com/meshcore-dev/MeshCore/blob/main/src/helpers/TransportKeyStore.cpp);
+- [`RegionMap.cpp`](https://github.com/meshcore-dev/MeshCore/blob/main/src/helpers/RegionMap.cpp);
+- the simple repeater's [`MyMesh.cpp`](https://github.com/meshcore-dev/MeshCore/blob/main/examples/simple_repeater/MyMesh.cpp);
+- [`Packet.cpp`](https://github.com/meshcore-dev/MeshCore/blob/main/src/Packet.cpp);
+- the [region CLI](https://github.com/meshcore-dev/MeshCore/blob/main/docs/cli_commands.md#region-management-v110).
+
+What was read:
+- **The first code.** A packet's first transport code is a 16-bit HMAC of its payload type and payload, keyed by the region. The values 0 and FFFF are reserved.
+- **Repeater matching.** A repeater compares the first code against the keys of its configured regions. A zero code matches the wildcard.
+- **Unknown codes.** A repeater rejects a transport flood whose code matches no allowed region. An ordinary unscoped flood is checked against the wildcard's deny setting.
+- **The second code.** A scoped send writes the first code and sets the second to zero.
+- **The packet hash** excludes the four transport bytes, so duplicate detection does not depend on them.
+
+Some things were not established:
+- whether zero-code behaviour is the same across releases;
+- whether a wildcard deny applies to transport code 0.
+
+Neither is claimed here without tests.
+
+**What a compatible design keeps:**
+- **The first code stays a legacy region code**, with its region eligibility unchanged. Named-region forwarding continues on legacy repeaters as it does now.
+- **A geographic hint, if any, goes in the second 16-bit code.** It is only a candidate. Sixteen bits cannot carry the full 32-bit centre and radius above, so the hint needs a compact shared codebook or a coarse encoding, or a separately negotiated extension. Before anyone relies on it:
+  - check how clients, versions, return scopes and forwarding use that field;
+  - do not reserve it unconditionally.
+- **Legacy repeaters ignore the hint** in the matching that was inspected. They keep forwarding by named region and cannot enforce geographic boundaries.
+- **Upgraded repeaters enforce both:** the permitted named region and the geographic eligibility. A geographic match never overrides a deny.
+- **No automatic fallback.** A sender is never switched to an unscoped flood or a duplicate flood. Falling back to a named region is an explicit choice that keeps the operator's policy.
+- **Stock clients and repeaters stay supported.**
+- **Scope is best effort, not a security boundary**, in a mixed network.
+
+**Two modes.**
+- *Pure geographic mode* is the long-term aim: it needs no region registry, only the agreed format above.
+- *Hybrid mode* keeps named-region coordination while networks migrate: a legacy first code plus a hint.
+
+**Expected behaviour in a mixed network:**
+
+| Packet | Stock repeater | Upgraded repeater |
+|---|---|---|
+| Legacy named-region flood | Allowed or denied as today | Unchanged |
+| Hybrid: a valid named code plus a hint | Allowed within the named region's policy | The same, then also filtered geographically |
+| An unknown first code (for example a geographic-only code) | Dropped, unless it matches a configured region by accident | Per the agreed format, if any |
+| Unscoped | Existing policy and hop limits | Existing policy and hop limits |
+| The full 32-bit format | Not guaranteed to pass | Only on a capable path |
+
+**To test before any claim:**
+- **Versions:** v1.10, v1.17.1, v1.18.0 and current source.
+- **Wildcard settings:** allow and deny.
+- **Codes:**
+  - a zero first code;
+  - both transport fields set;
+  - a hint that collides with a region code.
+- **Paths:** mixed stock and upgraded paths, duplicates, and return paths.
+- **Operator policy:** that nothing bypasses it.
 
 ---
 

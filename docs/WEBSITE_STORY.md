@@ -40,6 +40,10 @@ Three cards answer the practical questions: **How radio messaging works** (to th
 
 Three cards, directly after the starting points, say in plain words how the pieces differ. **The web Reader**: read channels and direct messages in a browser, optional authorized history; today the hosted beta by invitation, with a newer Reader built in the open. **The phone app, in development**: experimental, built in the open, no release; the aim is ordinary MeshCore messaging through a nearby Companion, optional online conversations through a Backend even when no Companion is carried (sent through infrastructure the Backend is authorized to use, not only a connected Companion), observations passed on by a connected phone (never message content) and optional coverage. It never claims every message reaches the history. **The radio firmware**: optional, open, adds secure management and signed updates, and ordinary apps keep working. No version number appears on the page; versions live on [availability](CAPABILITIES.md).
 
+### The phone app today
+
+Three screenshots of a development build of the iPhone app, in dark mode to match the page: Chats, a conversation and the Map. A short lede says they use demo data, that there is no release, and that they show radio messaging only. Each has alt text and a one-line caption; the map caption credits its tiles. A line below credits the app as GPL-3.0, based on MeshCore One, and links its source. Rules are in the [maintainer brief](PRODUCT_MESSAGING.md#screenshots).
+
 ### How radio messaging works
 
 MeshCore is a radio messaging system. A **Companion** is the radio you carry, connected to your phone or computer. A **Repeater** is a radio in a high spot that passes messages on so they reach further than one radio can. Radios communicate without mobile service or the internet. A message may still be missed if a radio is out of range, switched off or disconnected. Link to the upstream MeshCore project and [MeshCore primer](MESHCORE.md).

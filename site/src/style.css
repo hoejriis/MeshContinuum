@@ -701,3 +701,52 @@ html {
 .preview-item figcaption a {
   color: var(--accent-strong);
 }
+
+/* The phone app today: three portrait screenshots, in a row on wider
+ * screens and stacked (narrow) on phones. */
+.app-shots {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: 880px;
+  justify-items: center;
+}
+
+@media (min-width: 700px) {
+  .app-shots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.app-shot {
+  margin: 0;
+  max-width: 280px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.app-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-shot figcaption {
+  padding: 0.7rem 0.9rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.app-shot figcaption strong {
+  color: var(--text);
+}
+
+.app-shots-credit {
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}

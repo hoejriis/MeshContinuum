@@ -52,7 +52,7 @@ A published release is never edited or replaced. A fix is a new version.
 
 ## What belongs here
 
-Only public-safe presentation: copy, styles, icons and target mock-ups. Never sign-in or session code, Reader or Backend source, configuration, credentials, or any instance's names and addresses. Copy follows the [maintainer brief](../docs/PRODUCT_MESSAGING.md), and says nothing about availability beyond the one notice that links to [availability](../docs/CAPABILITIES.md).
+Only public-safe presentation: copy, styles, icons, target mock-ups and demo screenshots of the phone app. Never sign-in or session code, Reader or Backend source, configuration, credentials, or any instance's names and addresses. Copy follows the [maintainer brief](../docs/PRODUCT_MESSAGING.md), and says nothing about availability beyond the one notice that links to [availability](../docs/CAPABILITIES.md).
 
 ## Provenance
 
@@ -60,3 +60,5 @@ The map outline in `src/map/basemap.json` is derived from [Natural Earth](https:
 
 
 The page, its styles and its diagram were taken from the hosted service's front page, written by the same author. The icons, the header mark and the social preview are copies of the files in [`brand/`](../brand), described in the [brand guide](../docs/BRAND.md). That page's sign-in panel and its script stayed with the service. The mock-ups in `src/target/` are original artwork drawn for this repository in the brand palette and system font, using the mark from `brand/`, with synthetic names, places and messages only; they use no MeshCore One or other third-party artwork, are licensed with the repository, and each says inside the image that it is a target interface with demo data and not a release. Licensed with this repository under [Apache-2.0](../LICENSE).
+
+The phone app screenshots in `src/app/` come from the app's screenshot mode in [mecon-app](https://github.com/hoejriis/mecon-app) (`docs/screenshots/`), resized to 585 px wide JPEG. They show synthetic demo data only. The app is GPL-3.0, based on [MeshCore One](https://github.com/Avi0n/MeshCoreOne); the map screenshot shows [OpenFreeMap](https://openfreemap.org/) tiles, © OpenMapTiles, data © OpenStreetMap contributors, credited beside it on the page.

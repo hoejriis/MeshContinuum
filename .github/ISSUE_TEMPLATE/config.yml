@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Current capabilities and maturity
-    url: https://github.com/hoejriis/MeshContinuum/blob/main/docs/CAPABILITIES.md
+    url: https://git.deimos.dk/hoejriis/MeshContinuum/src/branch/main/docs/CAPABILITIES.md
     about: See what is available, in beta, planned or experimental.
   - name: Security reporting
-    url: https://github.com/hoejriis/MeshContinuum/blob/main/SECURITY.md
-    about: Read the private reporting instructions before sharing security details.
+    url: https://git.deimos.dk/hoejriis/MeshContinuum/src/branch/main/SECURITY.md
+    about: There is no private reporting channel yet. Read this first, and never post security details in an Issue.

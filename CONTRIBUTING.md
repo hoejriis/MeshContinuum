@@ -1,17 +1,15 @@
 # Contributing to MeshContinuum
 
-Documentation, use cases and contract review are welcome now. This repository holds the public documentation, the visual identity and the source of the [presentation site](site/README.md), but no application source: application code lives in [mecon-backend](https://github.com/hoejriis/mecon-backend) (the web Reader and Backend components), [mecon-firmware](https://github.com/hoejriis/mecon-firmware) and [mecon-app](https://github.com/hoejriis/mecon-app), each with its own contribution rules.
+Documentation, use cases and contract review are welcome now. This repository holds the public documentation, the visual identity and the source of the [presentation site](site/README.md), but no application source: application code lives in [mecon-backend](https://git.deimos.dk/hoejriis/mecon-backend) (the web Reader and Backend components), [mecon-firmware](https://git.deimos.dk/hoejriis/mecon-firmware) and [mecon-app](https://git.deimos.dk/hoejriis/mecon-app), each with its own contribution rules.
 
 ## Choose a useful first contribution
 
 - Clarify an unfamiliar term or a step a new operator cannot follow.
-- [Report a problem or ask a question](https://github.com/hoejriis/MeshContinuum/issues/new?template=feedback.yml).
-- [Describe a use case](https://github.com/hoejriis/MeshContinuum/issues/new?template=use-case.yml).
-- [Express beta interest](https://github.com/hoejriis/MeshContinuum/issues/new?template=beta-interest.yml). Access remains invitation only, with no announced date.
-- Review the public device contract in [mecon-firmware](https://github.com/hoejriis/mecon-firmware).
+- Report a problem, ask a question, describe a use case or express beta interest. There is no public channel for these at the moment, because the project's repositories moved to its own forge, git.deimos.dk, which does not take outside accounts. A channel will be named here when there is one. Beta access remains invitation only, with no announced date.
+- Review the public device contract in [mecon-firmware](https://git.deimos.dk/hoejriis/mecon-firmware).
 - Improve the [presentation site](site/README.md): its copy, styles and mock-ups are plain HTML, CSS and SVG, and it builds with one Python script (see below).
 
-**Issues or Discussions?** Use [Discussions](https://github.com/hoejriis/MeshContinuum/discussions) for questions (Q&A), ideas and general conversation, and Issues for a specific documentation problem, use case or the beta-interest form above. Firmware-specific technical discussion belongs in [mecon-firmware's Discussions](https://github.com/hoejriis/mecon-firmware/discussions). Search first. Never include secrets or private traffic; use [SECURITY.md](SECURITY.md) for vulnerabilities.
+**Where things are.** The project's repositories live on [git.deimos.dk](https://git.deimos.dk/hoejriis), its own forge. Anyone can read them, clone them and follow their releases. Opening an Issue or a pull request there needs an account, and outside accounts are not open at the moment, so the contribution paths below wait for that. Never include secrets or private traffic anywhere. For vulnerabilities, read [SECURITY.md](SECURITY.md) first.
 
 ## Documentation pull requests
 

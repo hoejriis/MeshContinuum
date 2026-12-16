@@ -46,4 +46,4 @@ The design lets an administrator operate their own Backend, Reader and broker. T
 
 ## Sharing feedback
 
-Use test identities and synthetic traffic for public screenshots or demos. Remove secrets, private conversations, personal locations, broker addresses and configuration exports. Report suspected vulnerabilities through the private route described in [SECURITY.md](../SECURITY.md).
+Use test identities and synthetic traffic for public screenshots or demos. Remove secrets, private conversations, personal locations, broker addresses and configuration exports. There is no private route for suspected vulnerabilities yet; [SECURITY.md](../SECURITY.md) says what to do meanwhile.

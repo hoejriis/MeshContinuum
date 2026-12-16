@@ -1,6 +1,6 @@
 # The MeshContinuum Reader and app — messaging across radio and network
 
-The Reader is designed to bring familiar MeshCore conversations together with authorized history and network connectivity. It comes in two forms: the **web Reader** and, separately, an experimental **native iPhone app**. The web Reader's source is public in [mecon-backend](https://github.com/hoejriis/mecon-backend), and a build runs in a deployment restricted to the existing mecon.cloud users; it is not a public release. The native app's source is public in [mecon-app](https://github.com/hoejriis/mecon-app); it is in early development and has no release. For what can be used today, including versions, see [availability](CAPABILITIES.md).
+The Reader is designed to bring familiar MeshCore conversations together with authorized history and network connectivity. It comes in two forms: the **web Reader** and, separately, an experimental **native iPhone app**. The web Reader's source is public in [mecon-backend](https://git.deimos.dk/hoejriis/mecon-backend), and a build runs in a deployment restricted to the existing mecon.cloud users; it is not a public release. The native app's source is public in [mecon-app](https://git.deimos.dk/hoejriis/mecon-app); it is in early development and has no release. For what can be used today, including versions, see [availability](CAPABILITIES.md).
 
 ## What is changing
 
@@ -22,11 +22,11 @@ Use the established [MECON visual identity](BRAND.md), including the original ma
 
 A Fleet Owner may assign one user per device, including themselves; one user may have up to five devices.
 
-**Delegated receive identities are a target, not shipped.** A primary Companion receiving for up to four of the user's other identities depends on work in both the Backend and [mecon-firmware](https://github.com/hoejriis/mecon-firmware), and on proof that stock-app conversation history and acknowledgements work on real phones and boards. It is not part of the first Reader experience, and nothing in the public firmware pre-releases or the hosted beta provides it today.
+**Delegated receive identities are a target, not shipped.** A primary Companion receiving for up to four of the user's other identities depends on work in both the Backend and [mecon-firmware](https://git.deimos.dk/hoejriis/mecon-firmware), and on proof that stock-app conversation history and acknowledgements work on real phones and boards. It is not part of the first Reader experience, and nothing in the public firmware pre-releases or the hosted beta provides it today.
 
 ## The native app
 
-[mecon-app](https://github.com/hoejriis/mecon-app) is an experimental native Apple client, based on MeshCore One, for people who want a phone app rather than a browser. It is **not available**. Its aims, all **targets**:
+[mecon-app](https://git.deimos.dk/hoejriis/mecon-app) is an experimental native Apple client, based on MeshCore One, for people who want a phone app rather than a browser. It is **not available**. Its aims, all **targets**:
 
 - ordinary MeshCore direct and channel messaging through a nearby Companion over Bluetooth, which does not need a MECON account or Backend;
 - optional online conversations and synchronized history through a Backend, even when no Companion is carried, sent through infrastructure the Backend is authorized to use rather than only a connected Companion; not every message will reach the history, only what a source heard and the user may read;
@@ -51,15 +51,15 @@ Fleet Owner and Admin management interfaces; richer diagnostics/observations; de
 
 ## Detailed software documentation
 
-The authoritative working MVP specification is in the public [mecon-backend repository](https://github.com/hoejriis/mecon-backend):
+The authoritative working MVP specification is in the public [mecon-backend repository](https://git.deimos.dk/hoejriis/mecon-backend):
 
-- [Product vision](https://github.com/hoejriis/mecon-backend/blob/main/docs/PRODUCT_VISION.md)
-- [Reader UX](https://github.com/hoejriis/mecon-backend/blob/main/docs/READER_UX.md)
-- [Access model](https://github.com/hoejriis/mecon-backend/blob/main/docs/ACCESS_MODEL.md)
-- [MVP architecture](https://github.com/hoejriis/mecon-backend/blob/main/docs/MVP1_ARCHITECTURE.md)
-- [Reader availability and acceptance](https://github.com/hoejriis/mecon-backend/blob/main/docs/MVP1_PLAN.md)
-- [Implementation design](https://github.com/hoejriis/mecon-backend/blob/main/docs/MVP1_IMPLEMENTATION_DESIGN.md)
-- [Accepted architecture decisions](https://github.com/hoejriis/mecon-backend/blob/main/docs/ARCHITECTURE_DECISIONS.md)
-- [Implementation work and its acceptance evidence](https://github.com/hoejriis/mecon-backend/issues), tracked in the public repository
+- [Product vision](https://git.deimos.dk/hoejriis/mecon-backend/src/branch/main/docs/PRODUCT_VISION.md)
+- [Reader UX](https://git.deimos.dk/hoejriis/mecon-backend/src/branch/main/docs/READER_UX.md)
+- [Access model](https://git.deimos.dk/hoejriis/mecon-backend/src/branch/main/docs/ACCESS_MODEL.md)
+- [MVP architecture](https://git.deimos.dk/hoejriis/mecon-backend/src/branch/main/docs/MVP1_ARCHITECTURE.md)
+- [Reader availability and acceptance](https://git.deimos.dk/hoejriis/mecon-backend/src/branch/main/docs/MVP1_PLAN.md)
+- [Implementation design](https://git.deimos.dk/hoejriis/mecon-backend/src/branch/main/docs/MVP1_IMPLEMENTATION_DESIGN.md)
+- [Accepted architecture decisions](https://git.deimos.dk/hoejriis/mecon-backend/src/branch/main/docs/ARCHITECTURE_DECISIONS.md)
+- [Implementation work and its acceptance evidence](https://git.deimos.dk/hoejriis/mecon-backend/issues), tracked in the public repository
 
 Current product availability is documented in [Availability](CAPABILITIES.md).

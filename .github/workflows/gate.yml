@@ -1,0 +1,31 @@
+name: gate
+
+# The one check branch protection on main requires. No path filter: every pull request and every push to main gets a
+# verdict. The site is built both ways a release can ship (with and without the demonstration map), and each build's
+# links are checked, together with the repository's Markdown links. No secrets, no network beyond the checkout.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build without the map, check links
+        run: |
+          python3 site/build.py
+          python3 site/tools/check_links.py
+      - name: Build with the map, check links
+        run: |
+          python3 site/build.py --map
+          python3 site/tools/check_links.py

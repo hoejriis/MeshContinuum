@@ -2,15 +2,15 @@
 
 This is the practical guide to the [hosted](DEPLOYMENT_MODES.md#hosted-one-companion-on-a-hosted-service) way of using MECON, on the mecon.cloud private beta. For the other ways, see [deployment choices](DEPLOYMENT_MODES.md).
 
-> **Two different Readers.** This guide describes the **hosted beta's own Reader**, with its **Devices** menu, exactly as the beta works today. A separate, new **Device User Reader** is built from the public [mecon-backend](https://github.com/hoejriis/mecon-backend) source and runs at `reader.mecon.cloud`, restricted to existing mecon.cloud users. It is a different application with a different layout, and the Devices menu below is not part of it. Its **target** navigation is Chats, Map, Fleet (shown only to Fleet Owners and administrators) and Settings, with no standalone Nodes or Tools; what the served build shows is in [availability](CAPABILITIES.md). A native iPhone app is in early development and is not available. See [the Reader and app](P5_READER_MVP.md).
+> **Two different Readers.** This guide describes the **hosted beta's own Reader**, with its **Devices** menu, exactly as the beta works today. A separate, new **Device User Reader** is built from the public [mecon-backend](https://git.deimos.dk/hoejriis/mecon-backend) source and runs at `reader.mecon.cloud`, restricted to existing mecon.cloud users. It is a different application with a different layout, and the Devices menu below is not part of it. Its **target** navigation is Chats, Map, Fleet (shown only to Fleet Owners and administrators) and Settings, with no standalone Nodes or Tools; what the served build shows is in [availability](CAPABILITIES.md). A native iPhone app is in early development and is not available. See [the Reader and app](P5_READER_MVP.md).
 
 ## Before you are invited
 
 [mecon.cloud](https://mecon.cloud) is invitation only, and no opening date is announced.
 
 1. Read [what MECON adds](WHY_MESHCONTINUUM.md) and [trust and privacy](TRUST_AND_PRIVACY.md).
-2. [Express interest in testing](https://github.com/hoejriis/MeshContinuum/issues/new?template=beta-interest.yml). Describe the problem you want to solve, your hardware and role, and your browser or operating system. An interest issue is a public conversation. It does not create an account, guarantee an invitation, or hold a place in a queue.
-3. Watch the repository to follow progress.
+2. Express interest in testing. There is no public channel for this at the moment, because the project's repositories moved to its own forge, git.deimos.dk, which does not take outside accounts. A channel will be named here when there is one.
+3. Follow progress through the [availability page](CAPABILITIES.md) and the [releases](https://git.deimos.dk/hoejriis/MeshContinuum/releases).
 
 ## When you are invited
 
@@ -25,7 +25,7 @@ Reading your messages and managing a radio are separate steps. In the Reader, op
 | **Add Standalone Companion** | Adds a Companion's private key, so the Reader can decrypt its messages. No USB, and no device management. |
 | **Add Standalone Repeater** | Follows an ordinary MeshCore Repeater heard on air, by its name and public key. Monitoring only. |
 | **Configure** | Connects to a MECON device on USB, configures it and enrols it. |
-| **Set up public-firmware device** | Enrols a device running the public [mecon-firmware](https://github.com/hoejriis/mecon-firmware), over USB. Its **Board** choice is Companion, Repeater or Room server; a Repeater or Room server is set up over its USB console. A Heltec gets its Wi-Fi and broker login. A Wio Tracker L1 or SenseCAP T1000-E Companion has no Wi-Fi: tick **No Wi-Fi: this Reader holds the link**. |
+| **Set up public-firmware device** | Enrols a device running the public [mecon-firmware](https://git.deimos.dk/hoejriis/mecon-firmware), over USB. Its **Board** choice is Companion, Repeater or Room server; a Repeater or Room server is set up over its USB console. A Heltec gets its Wi-Fi and broker login. A Wio Tracker L1 or SenseCAP T1000-E Companion has no Wi-Fi: tick **No Wi-Fi: this Reader holds the link**. |
 | **Flash** | Installs or upgrades MECON firmware on a supported Heltec board, over USB. |
 
 A board set up with **No Wi-Fi** has no link of its own. It is online while a Reader holds its cable (**Devices**, **Connect USB**), and offline otherwise; the Backend manages it through that Reader. A Repeater or Room server needs Wi-Fi, so on the Wio and the T1000-E only the Companion is set up this way. A public-firmware Repeater or Room server held over USB also takes a firmware update over its console.

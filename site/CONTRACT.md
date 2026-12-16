@@ -4,7 +4,7 @@ Contract version **1.0.0**. A deployment (the *consumer*) serves the MeshContinu
 
 ## 1. Artifact
 
-- Published as a GitHub release `site-vX.Y.Z` in `hoejriis/MeshContinuum`, with two assets: `meshcontinuum-site-X.Y.Z.tar.gz` and `SHA256SUMS`. A published release is never edited or deleted. Site versions are independent of Backend and firmware versions.
+- Published as a release `site-vX.Y.Z` of `hoejriis/MeshContinuum` on the project's forge, [git.deimos.dk](https://git.deimos.dk/hoejriis/MeshContinuum/releases), with two assets: `meshcontinuum-site-X.Y.Z.tar.gz` and `SHA256SUMS`. A published release is never edited or deleted. Site versions are independent of Backend and firmware versions.
 - The tarball contains these, and nothing else:
   - `index.html`, the entry page;
   - `site/X.Y.Z/…`, every asset (CSS, JS, icons and target-interface images);
@@ -45,13 +45,13 @@ The artifact is instance-neutral. The consumer may serve `GET /site-instance.jso
 
 ## 5. Headers the page works under
 
-`default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'`. The page has no inline script or style and no third-party origin. External links (GitHub, MeshCore) are ordinary navigations.
+`default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'`. The page has no inline script or style and no third-party origin. External links (the project's forge, MeshCore) are ordinary navigations.
 
 ## 6. Version pin and rollback
 
 A consumer serves the artifact in one of two ways. Both meet the same guarantees:
 
-- only a release published as in section 1 is served, never a build from `main`, and nothing is fetched from GitHub at request time;
+- only a release published as in section 1 is served, never a build from `main`, and nothing is fetched from the forge at request time;
 - the tarball is checked against the sha256 published in `SHA256SUMS`, and the extracted tree against `site.json` and the tree digest, before it is served;
 - the tree digest is re-checked while the release is live, and on a mismatch the consumer stops serving the artifact and serves its own built-in page;
 - earlier releases stay available, so rollback is pinning an earlier version.

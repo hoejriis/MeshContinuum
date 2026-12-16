@@ -20,12 +20,12 @@ What MECON cannot do, or does only under conditions, stated plainly. This page i
 - **A board with no Wi-Fi is online only while a Reader holds it.** A Wio Tracker L1 or SenseCAP T1000-E Companion running the public firmware reaches its Backend through a Reader holding its USB cable, and shows offline whenever none does.
 - **Some boards update only over USB.** In the beta, the SenseCAP T1000-E and the Wio Tracker L1 cannot be updated over the air.
 - **A gateway's Wi-Fi companion port is unprotected.** It is off by default. When it is on, anyone on that network can use it, so switch it on only on a network you trust.
-- **Only tested boards are offered.** A board that only builds is not offered, and other boards and revisions, such as the Heltec V4 R8, are not supported. See the [beta boards](BETA_BOARDS.md) and the firmware's [supported hardware](https://github.com/hoejriis/mecon-firmware/blob/main/docs/SUPPORTED_HARDWARE.md).
+- **Only tested boards are offered.** A board that only builds is not offered, and other boards and revisions, such as the Heltec V4 R8, are not supported. See the [beta boards](BETA_BOARDS.md) and the firmware's [supported hardware](https://git.deimos.dk/hoejriis/mecon-firmware/src/branch/main/docs/SUPPORTED_HARDWARE.md).
 
 ## Updates and recovery
 
 - **A failed remote update undoes itself.** The gateway returns to its previous firmware. A step-by-step recovery guide for the beta is not written yet. Until then, [beta support](BETA_SUPPORT.md) says what to do.
-- **The beta and the public firmware are separate lines.** The beta runs private firmware, numbered separately, and what works on one says nothing about the other. The public firmware's pre-releases are not supported releases. The firmware's own [limits](https://github.com/hoejriis/mecon-firmware/blob/main/docs/AVAILABILITY.md) are kept with it.
+- **The beta and the public firmware are separate lines.** The beta runs private firmware, numbered separately, and what works on one says nothing about the other. The public firmware publishes its own signed releases, and what each covers is in its release notes. The firmware's own [limits](https://git.deimos.dk/hoejriis/mecon-firmware/src/branch/main/docs/AVAILABILITY.md) are kept with it.
 
 ## Privacy
 

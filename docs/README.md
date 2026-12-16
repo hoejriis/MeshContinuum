@@ -30,9 +30,9 @@ No MeshCore experience is required. Start with [MeshCore in brief](MESHCORE.md) 
 ## 4. Public repositories and full application design
 
 - [MeshContinuum](../README.md): the product story, public documentation, visual identity and presentation site (this repository).
-- [mecon-backend](https://github.com/hoejriis/mecon-backend): the new Reader's source, and the complete target for Reader, Backend, roles, deployments, components and privacy. Includes the Reader experience and the full application architecture.
-- [mecon-firmware](https://github.com/hoejriis/mecon-firmware): independent device firmware and public contracts.
-- [mecon-app](https://github.com/hoejriis/mecon-app): the experimental native Apple app, in early development.
+- [mecon-backend](https://git.deimos.dk/hoejriis/mecon-backend): the new Reader's source, and the complete target for Reader, Backend, roles, deployments, components and privacy. Includes the Reader experience and the full application architecture.
+- [mecon-firmware](https://git.deimos.dk/hoejriis/mecon-firmware): independent device firmware and public contracts.
+- [mecon-app](https://git.deimos.dk/hoejriis/mecon-app): the experimental native Apple app, in early development.
 
 ## 5. Reference and editorial
 
@@ -48,7 +48,7 @@ Who reads what: the README, [what MECON adds](WHY_MESHCONTINUUM.md) and [MeshCor
 - [Website product story and copy](WEBSITE_STORY.md)
 - [Presentation site](../site/README.md) and its [integration contract](../site/CONTRACT.md)
 
-The device contract belongs to the sister [mecon-firmware](https://github.com/hoejriis/mecon-firmware) project.
+The device contract belongs to the sister [mecon-firmware](https://git.deimos.dk/hoejriis/mecon-firmware) project.
 
 ## Naming
 
@@ -57,4 +57,4 @@ The device contract belongs to the sister [mecon-firmware](https://github.com/ho
 
 ## Architecture decisions
 
-Before proposing changes to roles, fleets, devices, trust, messaging or federation, consult the [Architecture decisions](https://github.com/hoejriis/mecon-backend/blob/main/docs/ARCHITECTURE_DECISIONS.md). Accepted decisions should not be reopened without a documented change; unresolved matters are listed separately.
+Before proposing changes to roles, fleets, devices, trust, messaging or federation, consult the [Architecture decisions](https://git.deimos.dk/hoejriis/mecon-backend/src/branch/main/docs/ARCHITECTURE_DECISIONS.md). Accepted decisions should not be reopened without a documented change; unresolved matters are listed separately.

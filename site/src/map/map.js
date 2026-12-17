@@ -22,6 +22,13 @@
 //   once with its pulse and every line touching it;
 // - when the feed is not live, every pulse and line is cleared;
 // - with reduced motion, pulses and lines are still, with the same expiry.
+//
+// A node's page is the panel under the map, at `#/nodes/<public_node_id>`:
+// a click on a dot opens it, and the link can be shared. It is a fragment,
+// so the page claims no route beyond the contract's `/` and `/site/**`, and
+// the key never reaches a server. It shows only what the map itself shows:
+// name, type, position as published, last heard, the key, and the pulses
+// seen for that node while the page is open. Nothing is fetched for it.
 
 import { fixtureFeed, pollFeed, streamFeed } from "./feeds.js";
 
@@ -34,6 +41,16 @@ const TYPE_WORDS = { companion: "Companion", repeater: "Repeater", room: "Room s
 
 const root = document.getElementById("live-map");
 const statusEl = document.getElementById("map-status");
+const panel = document.getElementById("node-panel");
+// A node id: the feed gives 64 hex characters, the fixtures 64 letters and
+// digits. Up to 128 letters and digits are accepted; anything else in the
+// fragment is not a node page. The id is only ever a map key and text.
+const NODE_FRAGMENT = /^#\/nodes\/([0-9A-Za-z]{1,128})$/;
+
+export function nodeIdFromHash(hash) {
+  const match = NODE_FRAGMENT.exec(hash || "");
+  return match ? match[1] : null;
+}
 
 function reducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -82,6 +99,82 @@ function tooltipContent(node) {
   heard.textContent = `Last heard ${relativeTime(node.last_heard, Date.now())}`;
   box.append(name, type, heard);
   return box;
+}
+
+function utcTime(iso) {
+  const ms = Date.parse(iso);
+  if (!Number.isFinite(ms)) return "";
+  return `${new Date(ms).toISOString().slice(0, 16).replace("T", " ")} UTC`;
+}
+
+function activityText(activity) {
+  if (activity.count === 0) return "No activity seen since the page opened";
+  const last = relativeTime(new Date(activity.last).toISOString(), Date.now());
+  return `${activity.count} ${activity.count === 1 ? "pulse" : "pulses"} since the page opened, the last one ${last}`;
+}
+
+function element(tag, text, className) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  if (className) el.className = className;
+  return el;
+}
+
+// Builds the panel with text nodes only: a public name or key is never
+// parsed as HTML.
+function panelContent(id, entry, state, activity, onClose) {
+  const head = element("div", undefined, "node-panel-head");
+  const title = element("h3");
+  title.id = "node-panel-title";
+  title.tabIndex = -1;
+  const close = element("button", "Close", "node-panel-close");
+  close.type = "button";
+  close.addEventListener("click", onClose);
+  head.append(title, close);
+  const parts = [head];
+
+  if (!entry) {
+    title.textContent = state === "waiting" ? "Looking for this radio" : "Not on the public map now";
+    if (state !== "waiting") {
+      parts.push(
+        element(
+          "p",
+          "No radio with this key is on the public map now. A radio is shown only while a participating receiver hears it and it publishes its own position.",
+        ),
+      );
+    }
+    const facts = element("dl", undefined, "node-facts");
+    const key = element("dd");
+    key.append(element("code", id));
+    facts.append(element("dt", "Key"), key);
+    parts.push(facts);
+    return parts;
+  }
+
+  const node = entry.node;
+  title.textContent = node.name || id.slice(0, 8);
+  const facts = element("dl", undefined, "node-facts");
+  const add = (term, value) => {
+    const dd = element("dd");
+    if (value instanceof Node) dd.append(value);
+    else dd.textContent = value;
+    facts.append(element("dt", term), dd);
+    return dd;
+  };
+  add("Type", TYPE_WORDS[node.type] || "Node");
+  add("Position", `${node.location.lat}, ${node.location.lon} (as the radio publishes it)`);
+  const heard = utcTime(node.last_heard);
+  add("Last heard", heard ? `${relativeTime(node.last_heard, Date.now())} (${heard})` : "unknown");
+  add("Key", element("code", node.public_node_id));
+  // Updated in place on each pulse, so focus and a text selection survive.
+  add("On this page", activityText(activity)).id = "node-panel-activity";
+  parts.push(facts);
+  const link = element("a", "Link to this radio");
+  link.href = `#/nodes/${node.public_node_id}`;
+  const linkLine = element("p");
+  linkLine.append(link);
+  parts.push(linkLine);
+  return parts;
 }
 
 function sameSpot(a, lat, lon) {
@@ -138,6 +231,51 @@ async function main() {
   const seen = new Set();
   let live = false;
   let label = "";
+  let haveCatalogue = false;
+  // The node whose page is open, and what this page has seen of it.
+  let selected = { id: null, count: 0, last: 0, centred: false, marked: null };
+
+  function findEntry(id) {
+    return id ? markers.get(id) || markers.get(id.toLowerCase()) || null : null;
+  }
+
+  function closePanel() {
+    // Back to the plain page address, without adding a history step.
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    renderPanel();
+  }
+
+  function renderPanel({ focus = false } = {}) {
+    if (!panel) return;
+    const id = nodeIdFromHash(window.location.hash);
+    if (id !== selected.id) selected = { id, count: 0, last: 0, centred: false, marked: selected.marked };
+    const entry = findEntry(id);
+    const dot = entry && entry.marker.getElement && entry.marker.getElement();
+    if (selected.marked && selected.marked !== dot) selected.marked.classList.remove("map-node-selected");
+    selected.marked = null;
+    if (!id) {
+      panel.hidden = true;
+      panel.replaceChildren();
+      return;
+    }
+    if (dot) {
+      dot.classList.add("map-node-selected");
+      selected.marked = dot;
+    }
+    const state = haveCatalogue ? "loaded" : "waiting";
+    panel.replaceChildren(...panelContent(id, entry, state, selected, closePanel));
+    panel.hidden = false;
+    if (entry && !selected.centred) {
+      selected.centred = true;
+      map.setView(entry.marker.getLatLng(), Math.max(map.getZoom(), 8));
+    }
+    if (focus) {
+      // On a phone the panel is under the map: bring it into view, as little
+      // as needed. Over the map on wider screens it already is.
+      panel.scrollIntoView({ block: "nearest" });
+      document.getElementById("node-panel-title")?.focus({ preventScroll: true });
+    }
+  }
 
   function dropPulse(id) {
     const pulse = pulses.get(id);
@@ -200,16 +338,27 @@ async function main() {
       const entry = { node, marker: null };
       entry.marker = L.circleMarker(latlng, { radius: 4.5, className: "map-node" })
         .bindTooltip(() => tooltipContent(entry.node), { direction: "top", offset: [0, -4] })
+        .on("click", () => {
+          const target = `#/nodes/${entry.node.public_node_id}`;
+          if (window.location.hash === target) renderPanel({ focus: true });
+          else {
+            window.history.pushState(null, "", target);
+            renderPanel({ focus: true });
+          }
+        })
         .addTo(map);
       markers.set(node.public_node_id, entry);
     }
     for (const id of [...markers.keys()]) if (!fresh.has(id)) removeNode(id);
+    haveCatalogue = true;
     report();
+    renderPanel();
   }
 
   function onRevoked(id) {
     if (removeNode(id)) counts.revoked += 1;
     report();
+    renderPanel();
   }
 
   function onObservation(event) {
@@ -227,6 +376,13 @@ async function main() {
     }
     const entry = markers.get(event.public_node_id);
     if (!entry) return; // unknown, unlocated or revoked: nothing to draw
+    if (selected.id && findEntry(selected.id) === entry) {
+      selected.count += 1;
+      selected.last = Date.now();
+      const line = document.getElementById("node-panel-activity");
+      if (line) line.textContent = activityText(selected);
+      else renderPanel();
+    }
     const from = entry.marker.getLatLng();
     const still = reducedMotion();
 
@@ -266,6 +422,14 @@ async function main() {
     }
     core.bringToFront(); // the core sits over its own lines
     report();
+  }
+
+  // Back and forward move between node pages; a link to one opens it.
+  window.addEventListener("popstate", () => renderPanel());
+  window.addEventListener("hashchange", () => renderPanel({ focus: true }));
+  if (nodeIdFromHash(window.location.hash)) {
+    renderPanel();
+    root.closest(".map-section")?.scrollIntoView({ block: "start" });
   }
 
   const handlers = { onStatus: setStatus, onCatalogue, onObservation, onRevoked };

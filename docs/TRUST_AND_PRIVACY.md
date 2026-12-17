@@ -38,6 +38,7 @@ The map on the [mecon.cloud](https://mecon.cloud) front page shows network activ
 - **No private positions.** A radio is placed only where it advertises its own position publicly. Where it was heard from is not where it is, and no position is inferred.
 - **No receiver details.** The lines carry no receiver identity, signal strength or packet identifier; their references are short-lived.
 - **Coverage is partial.** Some areas look quiet only because nobody is listening there.
+- **A radio's page adds nothing.** Opening a radio on the map shows its name, type, published position, when it was last heard and its key: the facts the map already has. It is read from the same public catalogue, and its address is a page fragment that is never sent to the server.
 - **Sources with publication rights only.** Activity comes from MECON's own receivers and from the receivers that feed [Meshat.se](https://meshat.se/).
 
 ## Self-hosting

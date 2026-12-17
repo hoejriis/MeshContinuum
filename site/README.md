@@ -40,6 +40,8 @@ Both refetch the catalogue at least every 15 minutes, and remove a node that a f
 
 On touch screens one finger scrolls the page and two fingers zoom; the mouse wheel scrolls the page.
 
+**A radio's page.** A click or tap on a dot opens that radio's page in a panel (over the map's lower left corner from 740 px, under the map on phones), at `/#/nodes/<public_node_id>`. The address can be shared: opening it scrolls to the map, centres the radio and opens the panel once the catalogue has loaded. The panel shows only what the map already shows: the name, the type, the position as the radio publishes it, when it was last heard (relative and in UTC), the key, and how many pulses the page has seen for it since it opened. Nothing extra is fetched. A key that is not on the map, or no longer is, gets "Not on the public map now". Close, Back and a link to another part of the page close the panel. The page is a fragment, so it claims no route beyond the contract's (section 2) and the key is never sent to a server.
+
 ## Releasing
 
 1. Bump `VERSION`, and merge the change.

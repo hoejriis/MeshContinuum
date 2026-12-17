@@ -20,7 +20,7 @@ Contract version **1.0.0**. A deployment (the *consumer*) serves the MeshContinu
 
 - `GET /` and `HEAD /` serve `index.html`.
 - `GET /site/**` serves files from the artifact's `site/` directory.
-- Nothing else. Every other path belongs to the consumer. The artifact never ships a file outside `index.html` and `site/`, so it cannot shadow the consumer's application, sign-in, health, firmware or documentation routes.
+- Nothing else. Every other path belongs to the consumer. A radio's page on the map is the fragment `/#/nodes/<key>` of `/`, not a path of its own. The artifact never ships a file outside `index.html` and `site/`, so it cannot shadow the consumer's application, sign-in, health, firmware or documentation routes.
 - `index.html` references its assets only by absolute paths under `/site/X.Y.Z/`. A cached page never mixes assets from two versions.
 - Caching: `/site/X.Y.Z/**` may be served as immutable. `/` should be `no-cache`.
 

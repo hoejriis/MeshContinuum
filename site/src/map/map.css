@@ -48,6 +48,90 @@
   stroke-width: 1;
 }
 
+.live-map .map-node {
+  cursor: pointer;
+}
+
+.live-map .map-node-selected {
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+
+/* A node's own page: a panel under the map on phones (over it from 740 px), opened by a click on a dot or by
+ * a link to #/nodes/<key>. It shows only the map's own facts. */
+.node-panel {
+  padding: 1rem 1.5rem 1.25rem;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.node-panel[hidden] {
+  display: none;
+}
+
+.node-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.node-panel h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+.node-panel h3:focus {
+  outline: none;
+}
+
+.node-panel-close {
+  flex: none;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.node-panel-close:hover,
+.node-panel-close:focus-visible {
+  border-color: var(--accent-strong);
+}
+
+.node-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1rem;
+  margin: 0 0 0.6rem;
+}
+
+.node-facts dt {
+  color: var(--text-muted);
+}
+
+.node-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.node-facts code {
+  font-size: 0.8rem;
+}
+
+.node-panel p {
+  margin: 0 0 0.5rem;
+  color: var(--text-muted);
+}
+
+.node-panel a {
+  color: var(--accent-strong);
+}
+
 /* A live pulse: a solid violet core on the node and a violet ring that
  * ripples outward, so a single event stands out among the dots. Both, and
  * the lines, stay strong for most of the event's remaining life and fade
@@ -292,6 +376,21 @@
 
   .lead-split .map-legend {
     padding: 1rem 1rem 1.25rem;
+  }
+
+  /* The map fills its frame here, so a radio's page sits over its lower
+   * left corner, clear of the status badge and the attribution line. */
+  .lead-split .node-panel {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 1.9rem;
+    z-index: 1000;
+    width: min(24rem, calc(100% - 1.5rem));
+    max-height: calc(100% - 4.5rem);
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+    box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.45);
   }
 }
 

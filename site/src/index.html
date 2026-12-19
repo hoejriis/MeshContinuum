@@ -59,7 +59,7 @@
           </p>
           <p class="lede">
             MeshContinuum adds an optional web app for reading messages, seeing what the network
-            heard and managing supported radios. A phone app is in development.
+            heard and managing supported radios. A phone app is in restricted TestFlight testing.
           </p>
           <div class="cta-row">
             <!-- MAP:BEGIN -->
@@ -73,7 +73,7 @@
           <p class="status-line" data-testid="availability-notice">
             <strong>Hosted beta by invitation.</strong>
             The web app is a private beta, the open firmware is in early releases and the phone app is
-            in early development.
+            in restricted TestFlight testing.
             <a href="https://git.deimos.dk/hoejriis/MeshContinuum/src/branch/main/docs/CAPABILITIES.md" target="_blank" rel="noopener noreferrer">See what’s available</a>
           </p>
         </section>
@@ -114,6 +114,12 @@
               <p class="legend-note">
                 The map shows reports from participating sources, never message content. An empty
                 area can still have radio activity. Activity appears some seconds after it happens.
+              </p>
+              <p class="legend-note">
+                Select a radio to open its own page beside or under the map. It shows only what the
+                map already knows: the name, the type, the position the radio publishes, when it was
+                last heard and its key. The page has an address you can share, and that address is
+                never sent to a server.
               </p>
               <p class="legend-note">
                 The badge on the map says <strong>Live</strong> while reports arrive,
@@ -179,15 +185,15 @@
             <p class="card-link"><a href="#target-heading">How it is designed to look</a></p>
           </article>
           <article class="benefit-card">
-            <h3>The phone app, in development</h3>
+            <h3>The phone app, in TestFlight testing</h3>
             <p>
-              An experimental iPhone app, built in the open, with no release yet. The aim: ordinary
-              MeshCore messaging through a nearby Companion, and optional online conversations
-              through a Backend, even when you carry no Companion. Online messages are sent through
+              An iPhone app, built in the open and distributed through a restricted TestFlight, not
+              the App Store. It offers ordinary MeshCore messaging through a nearby Companion, and
+              can sign in to a Backend for online conversations, even when you carry no Companion. Online messages are sent through
               infrastructure the Backend is authorized to use, such as an enrolled gateway radio,
               so a message only reaches your history if a source heard it and you may read it. The
-              phone can also pass on what a connected Companion hears, observations and never
-              message content, and can optionally contribute coverage.
+              phone can also keep what a connected Companion hears, observations and never message
+              content, and can optionally contribute coverage; nothing has been uploaded yet.
             </p>
             <p class="card-link"><a href="https://git.deimos.dk/hoejriis/mecon-app" target="_blank" rel="noopener noreferrer">mecon-app source</a></p>
           </article>
@@ -207,7 +213,7 @@
         <h2 id="app-shots-heading">The phone app today</h2>
         <p class="section-lede">
           Screenshots of a development build of the iPhone app, with demo data: made-up names,
-          messages and nodes. There is no release yet. These screens show ordinary MeshCore radio
+          messages and nodes. The app is not on the App Store. These screens show ordinary MeshCore radio
           messaging; conversations through a Backend are not shown yet.
         </p>
         <div class="app-shots">

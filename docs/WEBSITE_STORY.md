@@ -18,7 +18,7 @@ The wordmark, three links (**Public map**, **How it works**, **Availability**) a
 
 MeshCore radios can pass text messages without mobile service or internet. MeshContinuum adds an optional web app for reading messages, seeing what the network heard and managing supported radios.
 
-A third sentence says a phone app is in development. Primary action: **Explore the public map** (the map beside the hero; a build without the map offers **Find your starting point** instead). Secondary: **New to MeshCore?** (the in-page primer). Below them, the one availability notice: **Hosted beta by invitation.** with a **See what's available** link; it says the web app is a private beta, the open firmware is a pre-release and the phone app is in early development.
+A third sentence says a phone app is in development. Primary action: **Explore the public map** (the map beside the hero; a build without the map offers **Find your starting point** instead). Secondary: **New to MeshCore?** (the in-page primer). Below them, the one availability notice: **Hosted beta by invitation.** with a **See what's available** link; it says the web app is a private beta, the open firmware is a pre-release and the phone app is in restricted TestFlight testing.
 
 On a tablet or desktop the map sits beside the hero. On a phone the headline, the opening copy and both actions come first, then the map.
 
@@ -30,7 +30,7 @@ The map has a legend, **How to read the map**, directly with it: beside it on wi
 - **Recent activity** (pulse): a radio was heard, or a repeater passed a transmission on.
 - **Heard by / passed to** (line): a line to a radio that heard it, or to the next identified repeater, depending on the event. A line shows a reported link.
 
-Then: the map shows reports from participating sources, never message content; an empty area can still have radio activity; activity appears some seconds after it happens. The legend names the status badge's states (Live, Connecting or Reconnecting, Offline) and credits the activity sources and the map data.
+Then: the map shows reports from participating sources, never message content; an empty area can still have radio activity; activity appears some seconds after it happens. A radio can be selected: its dot opens that radio's own page in a panel beside or under the map, at the shareable address `/#/nodes/<public node id>` (a page fragment, never sent to a server). The panel shows only what the map already has: the name, the type, the position as the radio publishes it, when it was last heard, its key and the pulses seen since the page opened. A key not on the map reads "Not on the public map now". The legend names the status badge's states (Live, Connecting or Reconnecting, Offline) and credits the activity sources and the map data.
 
 ### Find your starting point
 
@@ -38,11 +38,11 @@ Three cards answer the practical questions: **How radio messaging works** (to th
 
 ### Web app, phone app and radio firmware
 
-Three cards, directly after the starting points, say in plain words how the pieces differ. **The web Reader**: read channels and direct messages in a browser, optional authorized history; today the hosted beta by invitation, with a newer Reader built in the open. **The phone app, in development**: experimental, built in the open, no release; the aim is ordinary MeshCore messaging through a nearby Companion, optional online conversations through a Backend even when no Companion is carried (sent through infrastructure the Backend is authorized to use, not only a connected Companion), observations passed on by a connected phone (never message content) and optional coverage. It never claims every message reaches the history. **The radio firmware**: optional, open, adds secure management and signed updates, and ordinary apps keep working. No version number appears on the page; versions live on [availability](CAPABILITIES.md).
+Three cards, directly after the starting points, say in plain words how the pieces differ. **The web Reader**: read channels and direct messages in a browser, optional authorized history; today the hosted beta by invitation, with a newer Reader built in the open. **The phone app, in TestFlight testing**: built in the open, distributed through a restricted TestFlight and not on the App Store; the aim is ordinary MeshCore messaging through a nearby Companion, optional online conversations through a Backend even when no Companion is carried (sent through infrastructure the Backend is authorized to use, not only a connected Companion), observations passed on by a connected phone (never message content) and optional coverage. It never claims every message reaches the history. **The radio firmware**: optional, open, adds secure management and signed updates, and ordinary apps keep working. No version number appears on the page; versions live on [availability](CAPABILITIES.md).
 
 ### The phone app today
 
-Three screenshots of a development build of the iPhone app, in dark mode to match the page: Chats, a conversation and the Map. A short lede says they use demo data, that there is no release, and that they show radio messaging only. Each has alt text and a one-line caption; the map caption credits its tiles. A line below credits the app as GPL-3.0, based on MeshCore One, and links its source. Rules are in the [maintainer brief](PRODUCT_MESSAGING.md#screenshots).
+Three screenshots of a development build of the iPhone app, in dark mode to match the page: Chats, a conversation and the Map. A short lede says they use demo data, that the app is not on the App Store, and that they show radio messaging only. Each has alt text and a one-line caption; the map caption credits its tiles. A line below credits the app as GPL-3.0, based on MeshCore One, and links its source. Rules are in the [maintainer brief](PRODUCT_MESSAGING.md#screenshots).
 
 ### How radio messaging works
 

@@ -2,7 +2,7 @@
 
 > **Reference: the detailed target design.** What is available now is on [availability](CAPABILITIES.md). For an introduction, start with [what MECON adds](WHY_MESHCONTINUUM.md).
 
-**MeshContinuum (MECON)** is a hosted or self-hosted companion platform for [MeshCore](https://github.com/meshcore-dev/MeshCore). It adds a web Reader (and, as a separate effort, a native app), packet aggregation, history, authorized decryption and remote device management while preserving independent MeshCore operation.
+**MeshContinuum (MECON)** is a hosted or self-hosted companion platform for [MeshCore](https://github.com/meshcore-dev/MeshCore). It adds a web Reader (and, as a separate project, a native app), packet aggregation, history, authorized decryption and remote device management while preserving independent MeshCore operation.
 
 ## Sister firmware project
 
@@ -12,7 +12,7 @@ Devices retain normal MeshCore operation when MECON infrastructure is unavailabl
 
 ## Native app
 
-[mecon-app](https://git.deimos.dk/hoejriis/mecon-app) is an experimental native Apple client based on MeshCore One. It is a separate project with its own licence, and it is the target for a phone-first experience. Fleet and Deployment administration stay in the web Reader. See [the Reader and app](P5_READER_MVP.md#the-native-app).
+[mecon-app](https://git.deimos.dk/hoejriis/mecon-app) is a native Apple client based on MeshCore One. It is a separate project with its own licence, distributed through a restricted TestFlight, and it is the phone-first experience. It signs in to a Backend like the web Reader, shows the account's conversations and history, sends and works offline within a time-limited lease; what is verified is stated on [availability](CAPABILITIES.md). Fleet and Deployment administration stay in the web Reader. See [the Reader and app](P5_READER_MVP.md#the-native-app).
 
 ## Cloud service
 

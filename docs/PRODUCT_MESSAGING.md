@@ -51,7 +51,7 @@ Three kinds of image exist, and they are never mixed.
 
 The current set was captured on 9 October 2026, on a build whose Reader showed **v0.193.0**, with synthetic demo data. That build already carried the Reader wording first released in v0.194.0. Captions say v0.193.0, because that is the version the images show.
 
-**Phone app screenshots** are real screenshots of a development build of the iPhone app ([mecon-app](https://git.deimos.dk/hoejriis/mecon-app)), taken in its screenshot mode with synthetic demo data only: made-up names, messages, `example.com` links and demo nodes. They appear on the presentation site under "The phone app today", in `site/src/app/`, with dark-mode shots to match the page. The section says the app has no release, and that the screens show radio messaging only, not conversations through a Backend. Every set credits the app as GPL-3.0, based on MeshCore One, and a map shot credits its tiles (OpenFreeMap, © OpenMapTiles, data © OpenStreetMap contributors). They are replaced when the app's screenshot mode can show a demo Backend.
+**Phone app screenshots** are real screenshots of a development build of the iPhone app ([mecon-app](https://git.deimos.dk/hoejriis/mecon-app)), taken in its screenshot mode with synthetic demo data only: made-up names, messages, `example.com` links and demo nodes. They appear on the presentation site under "The phone app today", in `site/src/app/`, with dark-mode shots to match the page. The section says the app is not on the App Store, and that the screens show radio messaging only, not conversations through a Backend. Every set credits the app as GPL-3.0, based on MeshCore One, and a map shot credits its tiles (OpenFreeMap, © OpenMapTiles, data © OpenStreetMap contributors). They are replaced when the app's screenshot mode can show a demo Backend.
 
 **Target interface mock-ups** are original SVG artwork that shows where the web Reader and the native app are heading. They are never product evidence. Every one is captioned "Target interface — illustrative demo data, not a release" both on the page and inside the image, uses the official brand colours and mark, and contains only synthetic names, places and messages: no real user, device, key or coordinate, no stock imagery and no MeshCore One or other proprietary artwork. They sit under "what the applications are designed to look like", and the label is unmistakable on every one. They show no fleet administration in the native app, no inferred transmitter position or path on the map, and no private message data in Fleet.
 
@@ -75,7 +75,7 @@ Do not imply:
 - downloads that do not exist;
 - guaranteed reception or delivery;
 - support for every board or browser;
-- that the native app exists as a download, or that any of its features is built (they are targets);
+- that the native app is on the App Store or publicly downloadable (it is in a restricted TestFlight), or that a feature the app does not yet have is built (native push, a coverage map), or that coverage has been uploaded;
 - that every message reaches the history: only what a source heard and the reader may see;
 - a Reader that works without a Backend;
 - operator-blind hosted decryption;

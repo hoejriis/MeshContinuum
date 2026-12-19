@@ -1,6 +1,6 @@
 # The MeshContinuum Reader and app — messaging across radio and network
 
-The Reader is designed to bring familiar MeshCore conversations together with authorized history and network connectivity. It comes in two forms: the **web Reader** and, separately, an experimental **native iPhone app**. The web Reader's source is public in [mecon-backend](https://git.deimos.dk/hoejriis/mecon-backend), and a build runs in a deployment restricted to the existing mecon.cloud users; it is not a public release. The native app's source is public in [mecon-app](https://git.deimos.dk/hoejriis/mecon-app); it is in early development and has no release. For what can be used today, including versions, see [availability](CAPABILITIES.md).
+The Reader is designed to bring familiar MeshCore conversations together with authorized history and network connectivity. It comes in two forms: the **web Reader** and, separately, a **native iPhone app**. The web Reader's source is public in [mecon-backend](https://git.deimos.dk/hoejriis/mecon-backend), and a build runs in a deployment restricted to the existing mecon.cloud users; it is not a public release. The native app's source is public in [mecon-app](https://git.deimos.dk/hoejriis/mecon-app); it is distributed through a restricted TestFlight and is not on the App Store. For what can be used today, including versions, see [availability](CAPABILITIES.md).
 
 ## What is changing
 
@@ -26,15 +26,24 @@ A Fleet Owner may assign one user per device, including themselves; one user may
 
 ## The native app
 
-[mecon-app](https://git.deimos.dk/hoejriis/mecon-app) is an experimental native Apple client, based on MeshCore One, for people who want a phone app rather than a browser. It is **not available**. Its aims, all **targets**:
+[mecon-app](https://git.deimos.dk/hoejriis/mecon-app) is a native Apple client, based on MeshCore One, for people who want a phone app rather than a browser. It is distributed through a **restricted TestFlight** only: there is no App Store release and no public build.
+
+**Implemented** (tested in CI against mocks and a synthetic Backend, and in TestFlight testing):
 
 - ordinary MeshCore direct and channel messaging through a nearby Companion over Bluetooth, which does not need a MECON account or Backend;
-- optional online conversations and synchronized history through a Backend, even when no Companion is carried, sent through infrastructure the Backend is authorized to use rather than only a connected Companion; not every message will reach the history, only what a source heard and the user may read;
-- mobile packet observation: a connected phone relays eligible receptions to the Backend over its Internet connection, as observations and never message content;
-- optional coverage contribution and simple active coverage tests, complementing rather than replacing dedicated mapping apps;
-- clear identity, connectivity and send-path status.
+- sign-in to a Backend the same way as the web Reader (an e-mailed link and a confirmation code), with the session kept in the Keychain;
+- the account's Backend conversations and history, read-only and kept current from the event stream, listed beside, never merged with, the radio's own;
+- sending as an authorized identity, through the Backend or through a connected Companion that holds the identity, with an honest state for every send (an unconfirmed send is never resent by itself);
+- contact and channel changes through the Backend, where it offers them;
+- an encrypted on-device store and an offline mode bounded by a time-limited lease, unlocked with Face ID, Touch ID or the passcode;
+- opt-in local capture of what the Companion receives, and opt-in coverage contribution (Off, Passive or Active, each with its own consent) with a durable upload outbox; nothing has been uploaded, because no deployed Backend offers coverage yet;
+- endpoint discovery and failover between the endpoints of a joined Deployment.
 
-Design decisions for the app, **not yet built**: it will sign in the same way as the web Reader, with no separate kind of credential, and a Backend will be able to send it a minimal push notification, naming a conversation and a count and carrying no message text. Fleet and Deployment administration remain in the web Reader. The app's own architecture and roadmap are in its repository, and its screens are illustrative until built.
+**Not built:** native push notifications and a coverage map. Fleet and Deployment administration stay in the web Reader and are not in the app.
+
+**Verification.** Nothing is yet verified on real Companion hardware or against a deployed Backend, and native sign-in to a real Backend has not been accepted. A message is sent through infrastructure the Backend is authorized to use, so not every message reaches the history, only what a source heard and the user may read. Mobile observation relays observations, never message content.
+
+Native push is decided and **not yet built**: a Backend will push to the app through the platform's push service, and the notification will carry minimal content, a conversation reference and an unread count, never message text, sender, identity or keys; the app then reads the message from the Backend. The app's own architecture and roadmap are in its repository.
 
 ## What the first Reader is not
 

@@ -32,7 +32,7 @@ No MeshCore experience is required. Start with [MeshCore in brief](MESHCORE.md) 
 - [MeshContinuum](../README.md): the product story, public documentation, visual identity and presentation site (this repository).
 - [mecon-backend](https://git.deimos.dk/hoejriis/mecon-backend): the new Reader's source, and the complete target for Reader, Backend, roles, deployments, components and privacy. Includes the Reader experience and the full application architecture.
 - [mecon-firmware](https://git.deimos.dk/hoejriis/mecon-firmware): independent device firmware and public contracts.
-- [mecon-app](https://git.deimos.dk/hoejriis/mecon-app): the experimental native Apple app, in early development.
+- [mecon-app](https://git.deimos.dk/hoejriis/mecon-app): the native Apple app, distributed through a restricted TestFlight.
 
 ## 5. Reference and editorial
 

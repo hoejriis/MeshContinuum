@@ -9,8 +9,8 @@
 
 ## Reporting
 
-There is no public reporting channel at the moment: the project's repositories moved to its own forge, which does not take outside accounts. A channel will be named here when there is one. There is no private channel for security reports yet either; read [SECURITY.md](../SECURITY.md) and publish no details.
+Report a problem or ask a question in a [GitHub Issue on the MeshContinuum mirror](https://github.com/hoejriis/MeshContinuum/issues). The maintainers refile anything actionable on the project's forge and close the GitHub Issue with a link to it. Report a security problem privately instead, as [SECURITY.md](../SECURITY.md) describes, never in an Issue.
 
-When you can report, include the Reader version (shown at the foot of the sidebar) and what you expected to happen. **Never paste keys, passwords or private messages.**
+Include the Reader version (shown at the foot of the sidebar) and what you expected to happen. **Never paste keys, passwords or private messages.**
 
 What is stored, and for how long: [Hosted beta data](HOSTED_BETA_DATA.md).

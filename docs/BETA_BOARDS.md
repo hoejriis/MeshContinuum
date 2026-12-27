@@ -1,6 +1,6 @@
 # Hosted beta: boards and firmware
 
-The hosted beta runs a private beta firmware (the 0.9x reference line), not the public [mecon-firmware](https://git.deimos.dk/hoejriis/mecon-firmware) builds. The two lines are numbered separately, and their numbers do not order against each other. A board is offered for the beta only once it has passed hardware tests. A board that only compiles is not offered, and being listed here is not a promise of future support.
+The hosted beta runs a private beta firmware (the 0.9x reference line), not the public [mecon-firmware](https://github.com/hoejriis/mecon-firmware) builds. The two lines are numbered separately, and their numbers do not order against each other. A board is offered for the beta only once it has passed hardware tests. A board that only compiles is not offered, and being listed here is not a promise of future support.
 
 ## Boards and roles in the beta firmware
 

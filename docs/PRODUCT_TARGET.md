@@ -6,13 +6,13 @@
 
 ## Sister firmware project
 
-[mecon-firmware](https://git.deimos.dk/hoejriis/mecon-firmware) documents the open target firmware contract. It is deliberately usable without MeshContinuum. MeshContinuum is its reference Backend/Reader architecture, while device-facing contracts remain independently implementable.
+[mecon-firmware](https://github.com/hoejriis/mecon-firmware) documents the open target firmware contract. It is deliberately usable without MeshContinuum. MeshContinuum is its reference Backend/Reader architecture, while device-facing contracts remain independently implementable.
 
 Devices retain normal MeshCore operation when MECON infrastructure is unavailable.
 
 ## Native app
 
-[mecon-app](https://git.deimos.dk/hoejriis/mecon-app) is a native Apple client based on MeshCore One. It is a separate project with its own licence, distributed through a restricted TestFlight, and it is the phone-first experience. It signs in to a Backend like the web Reader, shows the account's conversations and history, sends and works offline within a time-limited lease; what is verified is stated on [availability](CAPABILITIES.md). Fleet and Deployment administration stay in the web Reader. See [the Reader and app](P5_READER_MVP.md#the-native-app).
+[mecon-app](https://github.com/hoejriis/mecon-app) is a native Apple client based on MeshCore One. It is a separate project with its own licence, distributed through a restricted TestFlight, and it is the phone-first experience. It signs in to a Backend like the web Reader, shows the account's conversations and history, sends and works offline within a time-limited lease; what is verified is stated on [availability](CAPABILITIES.md). Fleet and Deployment administration stay in the web Reader. See [the Reader and app](P5_READER_MVP.md#the-native-app).
 
 ## Cloud service
 

@@ -5,7 +5,7 @@
 > - Region Scopes are as section 1.2 describes. They have been in MeshCore since v1.10, and are configured per Repeater ([CLI reference](https://github.com/meshcore-dev/MeshCore/blob/main/docs/cli_commands.md#region-management-v110)).
 > - Section 1.1 needs one qualification. A Repeater operator can already limit unscoped floods to a few hops with `flood.max.unscoped`, or drop them with `region denyf *`. Since v1.18.0, a packet with transport code 0 is treated as unscoped.
 > - That regions need operators to agree on names and boundaries is this proposal's own observation. MeshCore does not describe a coordination process either way.
-> - Re-read on 29 November 2026 against MeshCore's source. Section [15.2](#15-2-interoperability-with-legacy-region-scopes) is how the proposal could coexist with legacy Region Scopes. Section 15.1's 32-bit layout is experimental, not interoperable. The proposal stays theoretical, and its load adaptation and scheduling can be adopted on their own.
+> - Re-read on 29 November 2026 against MeshCore's source. Section [15.2](#152-interoperability-with-legacy-region-scopes) is how the proposal could coexist with legacy Region Scopes. Section 15.1's 32-bit layout is experimental, not interoperable. The proposal stays theoretical, and its load adaptation and scheduling can be adopted on their own.
 >
 > Background on the terms is in [MeshCore in brief](MESHCORE.md#region-scopes).
 
@@ -338,7 +338,7 @@ A subsequent known-location repeater can validate it again.
 
 This allows locationless and nomadic repeaters to bridge RF gaps without allowing an unlimited chain of locationless repeaters to defeat the geographical scope.
 
-**Unresolved:** where the validation state would be carried is not settled. The existing transport codes have no spare bit for it (see [Interoperability with legacy Region Scopes](#15-2-interoperability-with-legacy-region-scopes)). Legacy repeaters would not enforce this rule in any case, so no claim is made that a mixed network bounds locationless chains.
+**Unresolved:** where the validation state would be carried is not settled. The existing transport codes have no spare bit for it (see [Interoperability with legacy Region Scopes](#152-interoperability-with-legacy-region-scopes)). Legacy repeaters would not enforce this rule in any case, so no claim is made that a mixed network bounds locationless chains.
 
 ---
 

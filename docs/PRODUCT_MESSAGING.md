@@ -27,8 +27,8 @@ Your mesh stays independent. MECON makes it more useful when connected.
 Bring messages captured by your Companions and configured observer sources into one web Reader. Keep history, understand reception and manage supported devices, while normal MeshCore radio operation stays independent of the Internet.
 
 Actions:
-- **Explore the project** → https://git.deimos.dk/hoejriis/MeshContinuum
-- **Express beta interest** → no public channel at the moment; offer none until one exists, and say access is by invitation.
+- **Explore the project** → https://github.com/hoejriis/MeshContinuum
+- **Express beta interest** → a GitHub Issue on the MeshContinuum mirror, https://github.com/hoejriis/MeshContinuum/issues; say access is by invitation.
 - **Sign in**, for existing users → the deployment's own sign-in route. The site links to it and holds no sign-in logic.
 
 ## Benefit cards
@@ -51,7 +51,7 @@ Three kinds of image exist, and they are never mixed.
 
 The current set was captured on 9 October 2026, on a build whose Reader showed **v0.193.0**, with synthetic demo data. That build already carried the Reader wording first released in v0.194.0. Captions say v0.193.0, because that is the version the images show.
 
-**Phone app screenshots** are real screenshots of a development build of the iPhone app ([mecon-app](https://git.deimos.dk/hoejriis/mecon-app)), taken in its screenshot mode with synthetic demo data only: made-up names, messages, `example.com` links and demo nodes. They appear on the presentation site under "The phone app today", in `site/src/app/`, with dark-mode shots to match the page. The section says the app is not on the App Store, and that the screens show radio messaging only, not conversations through a Backend. Every set credits the app as GPL-3.0, based on MeshCore One, and a map shot credits its tiles (OpenFreeMap, © OpenMapTiles, data © OpenStreetMap contributors). They are replaced when the app's screenshot mode can show a demo Backend.
+**Phone app screenshots** are real screenshots of a development build of the iPhone app ([mecon-app](https://github.com/hoejriis/mecon-app)), taken in its screenshot mode with synthetic demo data only: made-up names, messages, `example.com` links and demo nodes. They appear on the presentation site under "The phone app today", in `site/src/app/`, with dark-mode shots to match the page. The section says the app is not on the App Store, and that the screens show radio messaging only, not conversations through a Backend. Every set credits the app as GPL-3.0, based on MeshCore One, and a map shot credits its tiles (OpenFreeMap, © OpenMapTiles, data © OpenStreetMap contributors). They are replaced when the app's screenshot mode can show a demo Backend.
 
 **Target interface mock-ups** are original SVG artwork that shows where the web Reader and the native app are heading. They are never product evidence. Every one is captioned "Target interface — illustrative demo data, not a release" both on the page and inside the image, uses the official brand colours and mark, and contains only synthetic names, places and messages: no real user, device, key or coordinate, no stock imagery and no MeshCore One or other proprietary artwork. They sit under "what the applications are designed to look like", and the label is unmistakable on every one. They show no fleet administration in the native app, no inferred transmitter position or path on the map, and no private message data in Fleet.
 

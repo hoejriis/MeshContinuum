@@ -72,7 +72,7 @@ A short note that MECON is an independent, non-profit project, built to share wh
 
 - **New to radio messaging?** Read [MeshCore in brief](MESHCORE.md).
 - **Want to understand MECON?** Read [what MECON adds](WHY_MESHCONTINUUM.md) and [architecture](ARCHITECTURE.md).
-- **Want to build or integrate?** Visit [mecon-firmware](https://git.deimos.dk/hoejriis/mecon-firmware), [mecon-backend](https://git.deimos.dk/hoejriis/mecon-backend) or [mecon-app](https://git.deimos.dk/hoejriis/mecon-app).
+- **Want to build or integrate?** Visit [mecon-firmware](https://github.com/hoejriis/mecon-firmware), [mecon-backend](https://github.com/hoejriis/mecon-backend) or [mecon-app](https://github.com/hoejriis/mecon-app).
 - **Want to try it?** Check [availability](CAPABILITIES.md) and [getting started](GETTING_STARTED.md).
 
 ### Availability notice

@@ -22,7 +22,7 @@ The four ways above are **journeys**: what you choose to do. The Backend itself 
 | Several sites | **N × Local + Cloud + Proxy**: local Backends at each site, one cloud Backend and a Proxy, all peers |
 | The firmware alone | None. The firmware is an independent path and needs no Backend |
 
-The profiles are a design **target**. None is packaged or installable yet: there is no installer, no supported hosting provider and no cutover from the hosted beta. [Availability](CAPABILITIES.md) says what exists, and the [profile design](https://git.deimos.dk/hoejriis/mecon-backend/src/branch/main/docs/DEPLOYMENTS.md) is in mecon-backend.
+The profiles are a design **target**. None is packaged or installable yet: there is no installer, no supported hosting provider and no cutover from the hosted beta. [Availability](CAPABILITIES.md) says what exists, and the [profile design](https://github.com/hoejriis/mecon-backend/blob/main/docs/DEPLOYMENTS.md) is in mecon-backend.
 
 In every profile, as designed:
 
@@ -83,9 +83,9 @@ All of this is a design target; see [architecture](ARCHITECTURE.md#deployment-co
 
 ## The firmware alone, with another manager
 
-**What runs where.** This is an independent path rather than a Backend profile. Your radios run [mecon-firmware](https://git.deimos.dk/hoejriis/mecon-firmware). A manager of your own, or another project's, talks to them using the firmware's open contracts, over USB, Bluetooth, MQTT or LoRa. MeshContinuum is not involved.
+**What runs where.** This is an independent path rather than a Backend profile. Your radios run [mecon-firmware](https://github.com/hoejriis/mecon-firmware). A manager of your own, or another project's, talks to them using the firmware's open contracts, over USB, Bluetooth, MQTT or LoRa. MeshContinuum is not involved.
 
-**What you need.** A supported board and a manager that implements the contracts. Start from the firmware's [getting started](https://git.deimos.dk/hoejriis/mecon-firmware/src/branch/main/docs/GETTING_STARTED.md) and [managing](https://git.deimos.dk/hoejriis/mecon-firmware/src/branch/main/docs/MANAGING.md) pages.
+**What you need.** A supported board and a manager that implements the contracts. Start from the firmware's [getting started](https://github.com/hoejriis/mecon-firmware/blob/main/docs/GETTING_STARTED.md) and [managing](https://github.com/hoejriis/mecon-firmware/blob/main/docs/MANAGING.md) pages.
 
 **What success looks like.** Your manager reads the device's health, changes its settings and updates its firmware with signed images, and the radio is still an ordinary MeshCore radio.
 
@@ -95,4 +95,4 @@ Ordinary MeshCore radio use never depends on MECON. A home site serves its own u
 
 **Design target.** A Device User who has signed in and unlocked the local cache can keep using a Companion attached over USB or Bluetooth while the Backend is unreachable, for as long as a time-bounded, Backend-signed offline lease is valid. The lease lasts at most 7 days and is renewed silently whenever the Reader is online, so a disabled or revoked user's offline sending ends at most 7 days after the last renewal. Once the lease expires, nothing is sent: private data is read-only and outbound actions stop. Local unlock is a passkey through the WebAuthn PRF extension, where the browser and platform support it; a browser without PRF gets no offline cache and works online only. On reconnect, drafts are kept and uncertain sends are not resent automatically.
 
-**What is tested.** The cache and leases are implemented and served in the restricted Reader deployment but are not yet accepted. They have been checked with a virtual authenticator only; a real passkey on a phone and physical Bluefy support are not verified. See [availability](CAPABILITIES.md). The decision is recorded in the public [architecture decisions](https://git.deimos.dk/hoejriis/mecon-backend/src/branch/main/docs/ARCHITECTURE_DECISIONS.md).
+**What is tested.** The cache and leases are implemented and served in the restricted Reader deployment but are not yet accepted. They have been checked with a virtual authenticator only; a real passkey on a phone and physical Bluefy support are not verified. See [availability](CAPABILITIES.md). The decision is recorded in the public [architecture decisions](https://github.com/hoejriis/mecon-backend/blob/main/docs/ARCHITECTURE_DECISIONS.md).

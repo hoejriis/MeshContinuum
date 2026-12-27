@@ -9,16 +9,18 @@ Built site (site/dist/):
   - every relative reference resolves to a file in the build
   - every #fragment in index.html names an id in index.html
   - the only other same-origin path is the consumer's sign-in route (CONTRACT.md section 4)
-  - every link to this repository's files on git.deimos.dk names a file that exists here
-  - no link points at the project's old GitHub home (github.com/hoejriis)
+  - every link to this repository's files on GitHub (github.com/hoejriis/MeshContinuum/blob|tree/main/)
+    names a file that exists here, and its #fragment a heading of it
+  - no documentation link points at the forge (git.deimos.dk): documentation is read on GitHub;
+    the forge keeps releases, Issues, pull requests and CI, and links to those stay there
   Third-party files under vendor/ are not checked: they are kept as upstream ships them.
 
 Markdown (every tracked-looking *.md outside site/dist/):
   - every relative link, reference definition and HTML href/src/srcset names a file or
     directory that exists
   - a #fragment on a link to a Markdown file names one of its headings (the anchors
-    git.deimos.dk gives them) or an explicit id in it
-  - no link points at the project's old GitHub home (github.com/hoejriis)
+    GitHub gives them) or an explicit id in it
+  - no documentation link points at the forge (git.deimos.dk), as for the built site
 
 External links are not fetched: the check stays deterministic and needs no network.
 Exit status 1 and one line per broken link when anything fails.
@@ -33,11 +35,14 @@ ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / "site" / "dist"
 # Same-origin routes the page links to that the consumer serves, not the artifact.
 CONSUMER_ROUTES = {"/sign-in"}
-REPO_BLOB = re.compile(r"^https://git\.deimos\.dk/hoejriis/MeshContinuum/src/branch/main/([^#?]*)(?:#(.*))?")
-# The project moved off GitHub; a link there is stale. Third-party GitHub projects are fine.
-OLD_HOME = re.compile(
-    r"^(?:https?:)?//(?:(?:www\.)?github\.com/hoejriis(?:/|$)|raw\.githubusercontent\.com/hoejriis/|hoejriis\.github\.io)", re.I
+REPO_BLOB = re.compile(r"^https://github\.com/hoejriis/MeshContinuum/(?:blob|tree)/main/([^#?]*)(?:#(.*))?")
+# Documentation is read on GitHub; the forge keeps releases, Issues, pull requests and CI. A link to
+# the forge is allowed only to those (and to the forge's account page); any other is documentation.
+FORGE = re.compile(r"^(?:https?:)?//git\.deimos\.dk(?:/|$)", re.I)
+FORGE_KEPT = re.compile(
+    r"^https://git\.deimos\.dk/hoejriis(?:/?$|/[^/]+/(?:releases|issues|pulls|actions)(?:[/?#]|$))"
 )
+FORGE_DOC = "a documentation link on the forge; link to github.com/hoejriis/<repo> (blob/main/<path>) instead"
 # An issue-form link names its template by path; that file must exist here.
 REPO_TEMPLATE = re.compile(r"^https://git\.deimos\.dk/hoejriis/MeshContinuum/issues/new\?(?:.*&)?template=([^&#]+)")
 SKIP_DIRS = {".git", "dist", "node_modules", ".claude"}
@@ -94,8 +99,8 @@ def check_site(errors: list[str]) -> int:
 def site_ref_problem(ref: str, source: Path, ids: set[str]) -> str | None:
     parts = urlsplit(ref)
     if parts.scheme in ("http", "https"):
-        if OLD_HOME.match(ref):
-            return "points at the old GitHub home; use git.deimos.dk"
+        if FORGE.match(ref) and not FORGE_KEPT.match(ref):
+            return FORGE_DOC
         m = REPO_BLOB.match(ref)
         if m:
             return repo_target_problem(ROOT / unquote(m.group(1)), m.group(2))
@@ -119,12 +124,12 @@ def site_ref_problem(ref: str, source: Path, ids: set[str]) -> str | None:
 
 
 def heading_anchor(heading: str) -> str:
-    """The anchor git.deimos.dk (Forgejo) gives a Markdown heading: lower case, each run of
-    characters other than letters, digits and _ becomes one -, none at either end. Checked
-    against every heading of this repository as rendered there."""
+    """The anchor GitHub gives a Markdown heading: lower case, every character other than a
+    letter, a digit, _, - or a space removed, then each space becomes one - (so "A — B" is
+    "a--b" and "1.2 Text" is "12-text")."""
     text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", heading)  # links keep their text
     text = re.sub(r"<[^>]+>", "", text).replace("`", "")
-    return re.sub(r"[^\w]+", "-", text.lower()).strip("-")
+    return re.sub(r"[^\w\- ]", "", text.strip().lower()).replace(" ", "-")
 
 
 _anchor_cache: dict[Path, set[str]] = {}
@@ -185,8 +190,8 @@ def check_markdown(errors: list[str]) -> int:
             for ref in refs:
                 parts = urlsplit(ref)
                 if parts.scheme in ("http", "https"):
-                    if OLD_HOME.match(ref):
-                        errors.append(f"{path.relative_to(ROOT).as_posix()}:{n}: {ref}: points at the old GitHub home; use git.deimos.dk")
+                    if FORGE.match(ref) and not FORGE_KEPT.match(ref):
+                        errors.append(f"{path.relative_to(ROOT).as_posix()}:{n}: {ref}: {FORGE_DOC}")
                         continue
                     t = REPO_TEMPLATE.match(ref)
                     if t:

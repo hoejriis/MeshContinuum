@@ -20,9 +20,9 @@ flowchart TB
 | **Backend** | Takes in what every source heard, recognises one message heard many times, decrypts the traffic you are authorised to read, keeps history, and runs device jobs such as configuration and updates. |
 | **Reader** | The web app you use, in a browser or installed on a phone: messages, channels, reception details, devices and their settings. From a desktop browser it can also attach a radio directly over USB or Bluetooth, and pass it through to the Backend. Its target navigation is Chats, Map, Fleet (for Fleet Owners and administrators only) and Settings. |
 | **USB Connector** (optional) | A small service on a computer you run that relays a USB-attached board to the Backend. What exists today is on [availability](CAPABILITIES.md). |
-| **Native app** | An iPhone app, distributed through a restricted TestFlight and not on the App Store. It keeps ordinary MeshCore messaging through a nearby Companion, signs in to a Backend for its conversations and history, sends, and works offline within a time-limited lease. Reception capture is opt-in and stays on the phone; opt-in coverage contribution and its upload are implemented, with nothing uploaded yet because no deployed Backend offers coverage. It is a separate project, [mecon-app](https://git.deimos.dk/hoejriis/mecon-app). Fleet and Deployment administration stay in the web Reader. |
+| **Native app** | An iPhone app, distributed through a restricted TestFlight and not on the App Store. It keeps ordinary MeshCore messaging through a nearby Companion, signs in to a Backend for its conversations and history, sends, and works offline within a time-limited lease. Reception capture is opt-in and stays on the phone; opt-in coverage contribution and its upload are implemented, with nothing uploaded yet because no deployed Backend offers coverage. It is a separate project, [mecon-app](https://github.com/hoejriis/mecon-app). Fleet and Deployment administration stay in the web Reader. |
 | **MQTT broker** | The transport between devices, observers and Backends. It carries messages. It is not where anything is kept. |
-| **[mecon-firmware](https://git.deimos.dk/hoejriis/mecon-firmware)** (optional) | MeshCore firmware with secure management, telemetry and signed updates added. It is a separate open-source project, and any manager that implements its contracts can use it, not only MECON. |
+| **[mecon-firmware](https://github.com/hoejriis/mecon-firmware)** (optional) | MeshCore firmware with secure management, telemetry and signed updates added. It is a separate open-source project, and any manager that implements its contracts can use it, not only MECON. |
 
 ## Backend
 
@@ -44,13 +44,13 @@ The Reader always works through its Backend. In the hosted beta, attaching a rad
 
 ## MQTT broker
 
-MQTT is transport, not the record. A device keeps one broker session at a time and fails over between its broker profiles in priority order. The public firmware holds up to six profiles (see its [MQTT page](https://git.deimos.dk/hoejriis/mecon-firmware/src/branch/main/docs/MQTT.md)). Each profile has its own credentials, so being allowed to publish observations does not mean being allowed to send messages or manage devices.
+MQTT is transport, not the record. A device keeps one broker session at a time and fails over between its broker profiles in priority order. The public firmware holds up to six profiles (see its [MQTT page](https://github.com/hoejriis/mecon-firmware/blob/main/docs/MQTT.md)). Each profile has its own credentials, so being allowed to publish observations does not mean being allowed to send messages or manage devices.
 
 An installation can run its own broker or use any compatible MQTT service. mecon.cloud is one hosted deployment, not part of the protocol.
 
 ## mecon-firmware
 
-The public firmware keeps native MeshCore working and adds structured management, telemetry and signed updates. On the Heltec boards it also adds Wi-Fi and MQTT. It is verified on real hardware on four boards: Heltec V3, Heltec V4, Seeed Wio Tracker L1 and SenseCAP T1000-E. Other boards get software verification only. What each board and role can do is in the firmware's [supported hardware](https://git.deimos.dk/hoejriis/mecon-firmware/src/branch/main/docs/SUPPORTED_HARDWARE.md). Repeaters and Room servers have no Bluetooth, by design: they are managed over USB locally.
+The public firmware keeps native MeshCore working and adds structured management, telemetry and signed updates. On the Heltec boards it also adds Wi-Fi and MQTT. It is verified on real hardware on four boards: Heltec V3, Heltec V4, Seeed Wio Tracker L1 and SenseCAP T1000-E. Other boards get software verification only. What each board and role can do is in the firmware's [supported hardware](https://github.com/hoejriis/mecon-firmware/blob/main/docs/SUPPORTED_HARDWARE.md). Repeaters and Room servers have no Bluetooth, by design: they are managed over USB locally.
 
 The firmware's contracts live in its own repository, so other projects can build compatible managers without MeshContinuum.
 

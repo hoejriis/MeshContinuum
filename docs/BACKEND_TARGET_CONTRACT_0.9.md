@@ -6,6 +6,8 @@ Status: **public pre-1.0 target architecture**.
 
 This document describes the intended Backend behaviour of MeshContinuum. It is a target capability contract, not a claim that every item is implemented in the current public repository.
 
+**Its relation to the mecon-backend contracts.** This page is the product-level summary of what the Backend is meant to do. The interfaces themselves are specified by the versioned contracts in mecon-backend, under [`contracts/<name>/v1`](https://github.com/hoejriis/mecon-backend/tree/main/contracts), and an implementation is checked against those. Where the two differ, the mecon-backend contract is the one that holds. This page is not updated contract by contract.
+
 ## 1. Deployment model
 
 A **Deployment** is one administrative and cryptographic trust domain. It has a permanent Deployment identity and may contain multiple Backend instances, Readers, MQTT brokers and enrolled devices.

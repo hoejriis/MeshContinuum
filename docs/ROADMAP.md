@@ -24,6 +24,12 @@ A small self-hosted installation can operate locally with a Backend, Reader, bro
 
 Explore [deployment choices](DEPLOYMENT_MODES.md), [architecture](ARCHITECTURE.md), [trust and privacy](TRUST_AND_PRIVACY.md) and [availability](CAPABILITIES.md).
 
+## Go-live: the public Backend serves production
+
+The current programme brings the public Backend into production. The public core from mecon-backend takes over serving the hosted service's Device Users behind the Reader API facade, which already carries the production Reader's traffic. Messaging through the core comes first, then the core behind the facade, and the cutover then retires the hosted Backend it replaces.
+
+The public contracts reach 1.0 by freezing on that day, not on a calendar date: 1.0 is the day the public core serves production. Until then the three contracts the deployed Reader uses (the Reader API, session lookup and the Reader core) change in weekly batched drafts. No date is announced. What runs now is on [availability](CAPABILITIES.md).
+
 ## Availability and release evidence
 
 The roadmap is a description of intended capabilities, not a release announcement. Hardware support, software maturity and the invitation-only hosted beta are documented separately in [availability](CAPABILITIES.md) and the firmware's [hardware verification record](https://github.com/hoejriis/mecon-firmware/blob/main/docs/HARDWARE_VERIFIED.md).

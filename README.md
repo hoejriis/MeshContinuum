@@ -59,9 +59,11 @@ The optional MECON firmware adds generic device management, telemetry, updates a
 | **[mecon-firmware](https://github.com/hoejriis/mecon-firmware)** | The radios | Independent public firmware, supported hardware, device-facing interfaces, conformance and releases |
 | **[mecon-app](https://github.com/hoejriis/mecon-app)** | The native app | A native Apple client based on MeshCore One, under its own licence. Restricted TestFlight, no App Store release |
 
-**Where to read and where to follow development.** Read the documentation and source of each repository on GitHub, linked above. Issues, pull requests, CI and releases with their downloads are on the project's forge, [git.deimos.dk](https://git.deimos.dk/hoejriis).
+## Where the project lives
 
-The eventual application has three deployment units: **Backend with its served Reader**, **MQTT broker** and optional **transparent USB Connector**. Device-facing firmware contracts belong to mecon-firmware; application roles, history, sharing and federation belong to mecon-backend; the native app's architecture belongs to mecon-app; the public explanation and visual brand live here.
+Read the documentation and source of each repository on GitHub, linked above: each is a mirror that follows every change within minutes. Development happens on the project's forge, [git.deimos.dk](https://git.deimos.dk/hoejriis): Issues, pull requests, CI and releases with their downloads. Without a forge account, use [GitHub Issues on the MeshContinuum mirror](https://github.com/hoejriis/MeshContinuum/issues) for problems, questions and beta interest, and [private vulnerability reporting](SECURITY.md) for security.
+
+**Components and what runs today.** The Backend is eight components in mecon-backend (the core, the Reader API facade, the web Reader, the USB Connector, capture, processing, coverage and the deployment files), joined by versioned public contracts. In production, the hosted service's Reader goes through the Reader API facade, and capture, processing and the public-map feed run as their own block. The hosted Backend MECON started with still serves every user, and a public core runs only as a rehearsal for test devices. **Go-live**, the current programme, is the day the public core serves the hosted service's Device Users behind the facade, followed by the cutover that retires the hosted Backend. The contracts reach 1.0 on that day. [The components and contracts](docs/COMPONENTS.md#the-backends-components-and-contracts) has the detail. Device-facing firmware contracts belong to mecon-firmware; application roles, history, sharing and federation belong to mecon-backend; the native app's architecture belongs to mecon-app; the public explanation and visual brand live here.
 
 ## Trust matters
 

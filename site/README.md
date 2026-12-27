@@ -44,6 +44,8 @@ On touch screens one finger scrolls the page and two fingers zoom; the mouse whe
 
 ## Releasing
 
+There is no release workflow: a maintainer runs each step by hand.
+
 1. Bump `VERSION`, and merge the change.
 2. Once the `gate` check on that commit of `main` is green, run `python3 site/build.py --map` (the live page carries the map; without `--map` the build has the planned-map wording instead). Note the tarball sha256 and the tree digest it prints.
 3. Create the release `site-vX.Y.Z` from that commit, with `dist/meshcontinuum-site-X.Y.Z.tar.gz` and `dist/SHA256SUMS` attached. Put the source commit, the tarball sha256 and the tree digest in the notes.

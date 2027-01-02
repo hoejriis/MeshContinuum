@@ -2,11 +2,11 @@
 //
 // Draws the public nodes of the anonymous observation projection, a short
 // violet pulse each time one is heard, and a thin line to each radio that
-// heard it. The data comes from a feed (feeds.js). Every build uses the
-// synthetic fixture feed, labelled as a demonstration, so no request leaves
-// this origin. A live adapter is selected only by `data-feed="poll"` or
-// `data-feed="stream"` on the map element, which nothing sets until the
-// public feed exists and its use on the live page is approved.
+// heard it. The data comes from a feed (feeds.js). The live page sets
+// `data-feed="poll"` on the map element and reads the public feed on its own
+// origin; `data-feed="stream"` selects the stream adapter, and without either
+// the synthetic fixture feed runs, labelled as a demonstration, so no request
+// leaves this origin.
 //
 // Rules carried from the approved specification and the draft feed:
 // - only nodes with an approved location are drawn; unlocated nodes are
@@ -29,6 +29,12 @@
 // the key never reaches a server. It shows only what the map itself shows:
 // name, type, position as published, last heard, the key, and the pulses
 // seen for that node while the page is open. Nothing is fetched for it.
+//
+// Keyboard and touch: "Find a radio by name" beside the map opens a node's
+// page without a pointer, and on a coarse pointer each dot gets a larger,
+// invisible hit circle (radius 12 px, a 24 px target) in a pane below the
+// dots, so a tap right on a dot still opens that dot and the circle takes
+// only a near miss.
 
 import { fixtureFeed, pollFeed, streamFeed } from "./feeds.js";
 
@@ -42,6 +48,10 @@ const TYPE_WORDS = { companion: "Companion", repeater: "Repeater", room: "Room s
 const root = document.getElementById("live-map");
 const statusEl = document.getElementById("map-status");
 const panel = document.getElementById("node-panel");
+const findForm = document.getElementById("map-find");
+const findInput = document.getElementById("map-find-input");
+const findList = document.getElementById("map-find-names");
+const findStatus = document.getElementById("map-find-status");
 // A node id: the feed gives 64 hex characters, the fixtures 64 letters and
 // digits. Up to 128 letters and digits are accepted; anything else in the
 // fragment is not a node page. The id is only ever a map key and text.
@@ -139,7 +149,7 @@ function panelContent(id, entry, state, activity, onClose) {
       parts.push(
         element(
           "p",
-          "No radio with this key is on the public map now. A radio is shown only while a participating receiver hears it and it publishes its own position.",
+          "No radio with this key is on the public map now. A radio is shown once a participating receiver has heard it, and only while it publishes its own position.",
         ),
       );
     }
@@ -225,7 +235,11 @@ async function main() {
     }).addTo(map);
   }
 
-  const markers = new Map(); // public_node_id -> {marker, node}
+  const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  // The hit circles' own pane sits below the overlay pane (map.css), so a
+  // dot drawn later never loses a direct tap to a neighbour's circle.
+  const hitRenderer = coarsePointer ? (map.createPane("nodeHits"), L.svg({ pane: "nodeHits" })) : null;
+  const markers = new Map(); // public_node_id -> {marker, hit, node}
   const pulses = new Map(); // public_node_id -> {layer, timer}
   const lines = new Map(); // ref -> {layer, timer, from}
   const seen = new Set();
@@ -235,6 +249,97 @@ async function main() {
   // The node whose page is open, and what this page has seen of it.
   let selected = { id: null, count: 0, last: 0, centred: false, marked: null };
 
+  // The option a name search offers for a node: its name, type and the
+  // first characters of its key, so two radios with one name stay apart.
+  function displayName(node) {
+    return (node.name || "").trim() || node.public_node_id.slice(0, 8);
+  }
+
+  function findLabel(node) {
+    const name = displayName(node);
+    return `${name} · ${TYPE_WORDS[node.type] || "Node"} · ${node.public_node_id.slice(0, 8)}`;
+  }
+
+  function openNode(id) {
+    const target = `#/nodes/${id}`;
+    if (window.location.hash === target) renderPanel({ focus: true });
+    else {
+      window.history.pushState(null, "", target);
+      renderPanel({ focus: true });
+    }
+  }
+
+  // Several revocations in one poll batch rebuild the list once.
+  let findQueued = false;
+  function queueFindRefresh() {
+    if (findQueued) return;
+    findQueued = true;
+    queueMicrotask(() => {
+      findQueued = false;
+      refreshFind();
+    });
+  }
+
+  function refreshFind() {
+    if (!findForm || !findList) return;
+    const options = [];
+    for (const { node } of markers.values()) options.push(findLabel(node));
+    options.sort((a, b) => a.localeCompare(b));
+    findList.replaceChildren(
+      ...options.map((label) => {
+        const option = document.createElement("option");
+        option.value = label;
+        return option;
+      }),
+    );
+    findForm.hidden = false;
+  }
+
+  function onFind(event) {
+    event.preventDefault();
+    const wanted = (findInput.value || "").trim();
+    if (!wanted) return;
+    const lower = wanted.toLowerCase();
+    let hits = [];
+    for (const { node } of markers.values()) {
+      if (findLabel(node) === wanted) {
+        hits = [node];
+        break;
+      }
+      if (displayName(node).toLowerCase() === lower) hits.push(node);
+    }
+    if (hits.length === 1) {
+      findStatus.textContent = "";
+      openNode(hits[0].public_node_id);
+    } else if (hits.length > 1) {
+      findStatus.textContent = `${hits.length} radios are called ${wanted}. Pick one from the list.`;
+    } else {
+      findStatus.textContent = `No radio on the map is called ${wanted}.`;
+    }
+  }
+  if (findForm) findForm.addEventListener("submit", onFind);
+
+  // A tap that lands in one or more hit circles opens the radio whose dot is
+  // nearest to it, not the circle drawn last. The point is read from the DOM
+  // event where it has one.
+  function openNearest(event) {
+    const dom = event.originalEvent;
+    const at =
+      dom && Number.isFinite(dom.clientX)
+        ? map.mouseEventToContainerPoint(dom)
+        : map.latLngToContainerPoint(event.latlng);
+    let best = null;
+    let bestDistance = Infinity;
+    for (const entry of markers.values()) {
+      const distance = at.distanceTo(map.latLngToContainerPoint(entry.marker.getLatLng()));
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = entry;
+      }
+    }
+    if (best) openNode(best.node.public_node_id);
+  }
+
   function findEntry(id) {
     return id ? markers.get(id) || markers.get(id.toLowerCase()) || null : null;
   }
@@ -243,6 +348,12 @@ async function main() {
     // Back to the plain page address, without adding a history step.
     window.history.replaceState(null, "", window.location.pathname + window.location.search);
     renderPanel();
+    // The focused Close button has just gone: give focus back to the map's
+    // keyboard entry, the name search when it is shown, else the map. On a
+    // touch screen the map, so Close does not open the on-screen keyboard.
+    // Without scrolling: the page stays where the reader left it.
+    if (!coarsePointer && findForm && !findForm.hidden) findInput.focus({ preventScroll: true });
+    else root.focus({ preventScroll: true });
   }
 
   function renderPanel({ focus = false } = {}) {
@@ -305,6 +416,7 @@ async function main() {
     if (!entry) return false;
     const at = entry.marker.getLatLng();
     entry.marker.remove();
+    if (entry.hit) entry.hit.remove();
     markers.delete(id);
     dropPulse(id);
     for (const [ref, line] of lines) {
@@ -335,28 +447,40 @@ async function main() {
           removeNode(node.public_node_id);
         } else continue;
       }
-      const entry = { node, marker: null };
+      const entry = { node, marker: null, hit: null };
+      const open = () => openNode(entry.node.public_node_id);
       entry.marker = L.circleMarker(latlng, { radius: 4.5, className: "map-node" })
         .bindTooltip(() => tooltipContent(entry.node), { direction: "top", offset: [0, -4] })
-        .on("click", () => {
-          const target = `#/nodes/${entry.node.public_node_id}`;
-          if (window.location.hash === target) renderPanel({ focus: true });
-          else {
-            window.history.pushState(null, "", target);
-            renderPanel({ focus: true });
-          }
-        })
+        .on("click", open)
         .addTo(map);
+      if (coarsePointer) {
+        // A finger needs a bigger target than a 9 px dot: an invisible circle
+        // around it, below the dots, takes a near miss.
+        entry.hit = L.circleMarker(latlng, {
+          radius: 12,
+          stroke: false,
+          fillOpacity: 0,
+          className: "map-node-hit",
+          pane: "nodeHits",
+          renderer: hitRenderer,
+        })
+          .on("click", openNearest)
+          .addTo(map);
+      }
       markers.set(node.public_node_id, entry);
     }
     for (const id of [...markers.keys()]) if (!fresh.has(id)) removeNode(id);
     haveCatalogue = true;
+    refreshFind();
     report();
     renderPanel();
   }
 
   function onRevoked(id) {
-    if (removeNode(id)) counts.revoked += 1;
+    if (removeNode(id)) {
+      counts.revoked += 1;
+      queueFindRefresh();
+    }
     report();
     renderPanel();
   }

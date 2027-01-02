@@ -10,7 +10,7 @@ This is the practical guide to the [hosted](DEPLOYMENT_MODES.md#hosted-one-compa
 
 1. Read [what MECON adds](WHY_MESHCONTINUUM.md) and [trust and privacy](TRUST_AND_PRIVACY.md).
 2. Express interest in testing. Open a [GitHub Issue on the MeshContinuum mirror](https://github.com/hoejriis/MeshContinuum/issues) and say which boards you have; access is by invitation.
-3. Follow progress through the [availability page](CAPABILITIES.md) and the [firmware releases](https://git.deimos.dk/hoejriis/mecon-firmware/releases) and [Backend and Reader releases](https://git.deimos.dk/hoejriis/mecon-backend/releases) on the project's forge.
+3. Follow progress through the [availability page](CAPABILITIES.md), and the releases of the [firmware](https://git.deimos.dk/hoejriis/mecon-firmware/releases) and of the [Backend and Reader](https://git.deimos.dk/hoejriis/mecon-backend/releases), on the project's forge.
 
 ## When you are invited
 

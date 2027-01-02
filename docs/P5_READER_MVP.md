@@ -43,7 +43,7 @@ A Fleet Owner may assign one user per device, including themselves; one user may
 
 **Verification.** Nothing is yet verified on real Companion hardware or against a deployed Backend, and native sign-in to a real Backend has not been accepted. A message is sent through infrastructure the Backend is authorized to use, so not every message reaches the history, only what a source heard and the user may read. Mobile observation relays observations, never message content.
 
-Native push is decided, and its two ends are built but have not yet met: the app registers for push, and the public core has a push sender that is off by default; no push has been received on a device. A Backend pushes to the app through the platform's push service, and the notification will carry minimal content, a conversation reference and an unread count, never message text, sender, identity or keys; the app then reads the message from the Backend. The app's own architecture and roadmap are in its repository.
+Native push is decided, and its two ends are built but have not yet met: the app registers for push, and the public core has a push sender that is off by default; no push has been received on a device. A Backend will push to the app through the platform's push service, and the notification will carry minimal content, a conversation reference and an unread count, never message text, sender, identity or keys; the app then reads the message from the Backend. The app's own architecture and roadmap are in its repository.
 
 ## What the first Reader is not
 

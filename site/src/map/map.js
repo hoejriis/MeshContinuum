@@ -32,7 +32,9 @@
 //
 // Keyboard and touch: "Find a radio by name" beside the map opens a node's
 // page without a pointer, and on a coarse pointer each dot gets a larger,
-// invisible hit circle (radius 12 px, a 24 px target) over it.
+// invisible hit circle (radius 12 px, a 24 px target) in a pane below the
+// dots, so a tap right on a dot still opens that dot and the circle takes
+// only a near miss.
 
 import { fixtureFeed, pollFeed, streamFeed } from "./feeds.js";
 
@@ -234,6 +236,9 @@ async function main() {
   }
 
   const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  // The hit circles' own pane sits below the overlay pane (map.css), so a
+  // dot drawn later never loses a direct tap to a neighbour's circle.
+  const hitRenderer = coarsePointer ? (map.createPane("nodeHits"), L.svg({ pane: "nodeHits" })) : null;
   const markers = new Map(); // public_node_id -> {marker, hit, node}
   const pulses = new Map(); // public_node_id -> {layer, timer}
   const lines = new Map(); // ref -> {layer, timer, from}
@@ -246,8 +251,12 @@ async function main() {
 
   // The option a name search offers for a node: its name, type and the
   // first characters of its key, so two radios with one name stay apart.
+  function displayName(node) {
+    return (node.name || "").trim() || node.public_node_id.slice(0, 8);
+  }
+
   function findLabel(node) {
-    const name = node.name || node.public_node_id.slice(0, 8);
+    const name = displayName(node);
     return `${name} · ${TYPE_WORDS[node.type] || "Node"} · ${node.public_node_id.slice(0, 8)}`;
   }
 
@@ -258,6 +267,17 @@ async function main() {
       window.history.pushState(null, "", target);
       renderPanel({ focus: true });
     }
+  }
+
+  // Several revocations in one poll batch rebuild the list once.
+  let findQueued = false;
+  function queueFindRefresh() {
+    if (findQueued) return;
+    findQueued = true;
+    queueMicrotask(() => {
+      findQueued = false;
+      refreshFind();
+    });
   }
 
   function refreshFind() {
@@ -286,8 +306,7 @@ async function main() {
         hits = [node];
         break;
       }
-      const name = (node.name || node.public_node_id.slice(0, 8)).toLowerCase();
-      if (name === lower) hits.push(node);
+      if (displayName(node).toLowerCase() === lower) hits.push(node);
     }
     if (hits.length === 1) {
       findStatus.textContent = "";
@@ -300,6 +319,22 @@ async function main() {
   }
   if (findForm) findForm.addEventListener("submit", onFind);
 
+  // A tap that lands in one or more hit circles opens the radio whose dot is
+  // nearest to it, not the circle drawn last.
+  function openNearest(event) {
+    const at = map.latLngToContainerPoint(event.latlng);
+    let best = null;
+    let bestDistance = Infinity;
+    for (const entry of markers.values()) {
+      const distance = at.distanceTo(map.latLngToContainerPoint(entry.marker.getLatLng()));
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = entry;
+      }
+    }
+    if (best) openNode(best.node.public_node_id);
+  }
+
   function findEntry(id) {
     return id ? markers.get(id) || markers.get(id.toLowerCase()) || null : null;
   }
@@ -308,6 +343,11 @@ async function main() {
     // Back to the plain page address, without adding a history step.
     window.history.replaceState(null, "", window.location.pathname + window.location.search);
     renderPanel();
+    // The focused Close button has just gone: give focus back to the map's
+    // keyboard entry, the name search when it is shown, else the map.
+    // Without scrolling: the page stays where the reader left it.
+    if (findForm && !findForm.hidden) findInput.focus({ preventScroll: true });
+    else root.focus({ preventScroll: true });
   }
 
   function renderPanel({ focus = false } = {}) {
@@ -409,9 +449,16 @@ async function main() {
         .addTo(map);
       if (coarsePointer) {
         // A finger needs a bigger target than a 9 px dot: an invisible circle
-        // over it takes the tap.
-        entry.hit = L.circleMarker(latlng, { radius: 12, stroke: false, fillOpacity: 0, className: "map-node-hit" })
-          .on("click", open)
+        // around it, below the dots, takes a near miss.
+        entry.hit = L.circleMarker(latlng, {
+          radius: 12,
+          stroke: false,
+          fillOpacity: 0,
+          className: "map-node-hit",
+          pane: "nodeHits",
+          renderer: hitRenderer,
+        })
+          .on("click", openNearest)
           .addTo(map);
       }
       markers.set(node.public_node_id, entry);
@@ -426,7 +473,7 @@ async function main() {
   function onRevoked(id) {
     if (removeNode(id)) {
       counts.revoked += 1;
-      refreshFind();
+      queueFindRefresh();
     }
     report();
     renderPanel();

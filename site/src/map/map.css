@@ -56,6 +56,11 @@
   cursor: pointer;
 }
 
+/* The hit circles' pane sits just below the overlay pane (400), so dots win a direct tap. */
+.live-map .leaflet-nodeHits-pane {
+  z-index: 390;
+}
+
 .live-map .map-node-selected {
   stroke: var(--text);
   stroke-width: 2.5;

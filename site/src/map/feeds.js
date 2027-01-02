@@ -11,10 +11,10 @@
 // and report the stream's state as "live", "reconnecting" or "offline".
 // The map never learns which feed it is drawing.
 //
-// `fixtureFeed` is synthetic, served with the page, and is what every build
-// uses today. `pollFeed` (polled events) and `streamFeed` (server-sent
-// events) read the public feed on the same origin; nothing selects either
-// until the feed exists and its use on the live page is approved.
+// `fixtureFeed` is synthetic, served with the page, and runs only when the
+// map element names no feed (local work; never released). `pollFeed`
+// (polled events, what the live page sets) and `streamFeed` (server-sent
+// events) read the public feed on the same origin.
 
 const HERE = new URL(".", import.meta.url);
 const PULSE_MS = 15000;

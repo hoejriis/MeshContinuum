@@ -18,7 +18,7 @@ The wordmark, three links (**Public map**, **How it works**, **Availability**) a
 
 MeshCore radios can pass text messages without mobile service or internet. MeshContinuum adds an optional web app for reading messages, seeing what the network heard and managing supported radios.
 
-A third sentence says a phone app is in development. Primary action: **Explore the public map** (the map beside the hero; a build without the map offers **Find your starting point** instead). Secondary: **New to MeshCore?** (the in-page primer). Below them, the one availability notice: **Hosted beta by invitation.** with a **See what's available** link; it says the web app is a private beta, the open firmware is a pre-release and the phone app is in restricted TestFlight testing.
+A third sentence says the phone app is in restricted TestFlight testing. Primary action: **Explore the public map** (the map beside the hero; a build without the map offers **Find your starting point** instead). Secondary: **New to MeshCore?** (the in-page primer). Below them, the one availability notice: **Hosted beta by invitation.** with a **See what's available** link; it says the web app is a private beta, the open firmware has public releases and the phone app is in restricted TestFlight testing.
 
 On a tablet or desktop the map sits beside the hero. On a phone the headline, the opening copy and both actions come first, then the map.
 
@@ -77,11 +77,11 @@ A short note that MECON is an independent, non-profit project, built to share wh
 
 ### Availability notice
 
-Keep **one short, visibly linked notice**, in the hero: the hosted service is an invitation-only beta, and the public firmware and Reader are early, openly published releases. Never present target diagrams, target mock-ups, sample Reader screenshots or public map fixtures as proven live capability. Link to [availability](CAPABILITIES.md) for exact release and hardware evidence.
+Keep **one short, visibly linked notice**, in the hero: the hosted service is an invitation-only beta; the public firmware has full releases, and the public Reader is published as releases that are not yet a supported release. Never present target diagrams, target mock-ups, sample Reader screenshots or public map fixtures as proven live capability. Link to [availability](CAPABILITIES.md) for exact release and hardware evidence.
 
 ## Public map presentation
 
-The map may show only the approved **anonymous public projection** from the versioned observation contract. Until that contract is available, use clearly marked **synthetic demonstration data** or a static explanatory preview. Never render raw packets, private node IDs, precise private coordinates, source credentials, or unapproved observation feeds. Provide a useful empty/error state.
+The map may show only the approved **anonymous public projection** from the versioned public-map contract, which the live feed serves. A build without the feed (a development build, or a deployment with the feed off) uses clearly marked **synthetic demonstration data** or a static explanatory preview. Never render raw packets, private node IDs, precise private coordinates, source credentials, or unapproved observation feeds. Provide a useful empty/error state.
 
 ## Presentation and accessibility
 

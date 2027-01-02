@@ -6,7 +6,7 @@ The Reader is designed to bring familiar MeshCore conversations together with au
 
 The Reader is a communication-first application for everyday MeshCore users. It is a web app that can use Web Bluetooth to communicate with an authorized Companion where the browser supports it; Bluefy on iPhone and iPad is one design target. Physical Bluefy support is not yet verified; Bluetooth is tested in simulation only. The restricted deployment is Backend-connected, for existing mecon.cloud users. It is a different application from the hosted beta's own Reader. An authorized MECON Backend provides account/session authority, online messaging, history, MQTT and USB-agent services. The Reader and Backend communicate through a versioned application interface.
 
-The Reader should feel familiar to anyone using the stock MeshCore app: chats, channels, contacts, Companion connection, composing and honest delivery status. **Familiar layout and workflows, original MECON code and branding.** The Reader follows [MeshCore One](https://github.com/Avi0n/MeshCoreOne) as closely as practicable in layout, navigation and workflows. Do not copy its source, screenshots, graphics or logo.
+The Reader should feel familiar to anyone using the stock MeshCore app: chats, channels, contacts, Companion connection, composing and honest delivery status. **Familiar layout and workflows, original MECON code and branding.** The Reader follows [MeshCore One](https://github.com/MeshCore-One/MeshCoreOne) as closely as practicable in layout, navigation and workflows. Do not copy its source, screenshots, graphics or logo.
 
 Use the established [MECON visual identity](BRAND.md), including the original mark, navy `#0D1736`, violet `#8B7CFF`, turquoise `#25D6C9` and light surface `#F5F7FB`, with documented contrast constraints.
 
@@ -39,11 +39,11 @@ A Fleet Owner may assign one user per device, including themselves; one user may
 - opt-in local capture of what the Companion receives, and opt-in coverage contribution (Off, Passive or Active, each with its own consent) with a durable upload outbox; nothing has been uploaded, because no deployed Backend offers coverage yet;
 - endpoint discovery and failover between the endpoints of a joined Deployment.
 
-**Not built:** native push notifications and a coverage map. Fleet and Deployment administration stay in the web Reader and are not in the app.
+**Built, not yet working end to end:** registration for push notifications; no push has been received on a device. **Not built:** a coverage map. Fleet and Deployment administration stay in the web Reader and are not in the app.
 
 **Verification.** Nothing is yet verified on real Companion hardware or against a deployed Backend, and native sign-in to a real Backend has not been accepted. A message is sent through infrastructure the Backend is authorized to use, so not every message reaches the history, only what a source heard and the user may read. Mobile observation relays observations, never message content.
 
-Native push is decided and **not yet built**: a Backend will push to the app through the platform's push service, and the notification will carry minimal content, a conversation reference and an unread count, never message text, sender, identity or keys; the app then reads the message from the Backend. The app's own architecture and roadmap are in its repository.
+Native push is decided, and its two ends are built but have not yet met: the app registers for push, and the public core has a push sender that is off by default; no push has been received on a device. A Backend pushes to the app through the platform's push service, and the notification will carry minimal content, a conversation reference and an unread count, never message text, sender, identity or keys; the app then reads the message from the Backend. The app's own architecture and roadmap are in its repository.
 
 ## What the first Reader is not
 
@@ -66,7 +66,7 @@ The authoritative working MVP specification is in the public [mecon-backend repo
 - [Reader UX](https://github.com/hoejriis/mecon-backend/blob/main/docs/READER_UX.md)
 - [Access model](https://github.com/hoejriis/mecon-backend/blob/main/docs/ACCESS_MODEL.md)
 - [MVP architecture](https://github.com/hoejriis/mecon-backend/blob/main/docs/MVP1_ARCHITECTURE.md)
-- [Reader availability and acceptance](https://github.com/hoejriis/mecon-backend/blob/main/docs/MVP1_PLAN.md)
+- [Reader availability and acceptance](https://github.com/hoejriis/mecon-backend/blob/main/docs/DEPLOYMENTS.md#restricted-reader-deployment-and-availability)
 - [Implementation design](https://github.com/hoejriis/mecon-backend/blob/main/docs/MVP1_IMPLEMENTATION_DESIGN.md)
 - [Accepted architecture decisions](https://github.com/hoejriis/mecon-backend/blob/main/docs/ARCHITECTURE_DECISIONS.md)
 - [Implementation work and its acceptance evidence](https://git.deimos.dk/hoejriis/mecon-backend/issues), tracked in the public repository

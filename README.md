@@ -5,7 +5,7 @@
 
 # MeshContinuum
 
-## A stronger mesh network, without giving up control.
+## Text over radio. See your mesh online.
 
 MeshCore is a decentralized radio network for exchanging messages without mobile coverage or the Internet. A Companion is the radio you use to send and receive those messages; Repeaters help them travel farther. Your Companion works when the Internet does not. But one radio only knows what it hears, while it is awake and in range. What if your home Companion, the radio in your car, a Repeater on a hill and a community observation feed could each contribute to the bigger picture—**without changing how MeshCore works**?
 
@@ -17,7 +17,7 @@ MECON is an independent, non-commercial project. It is not an official MeshCore 
 
 ## Start with something familiar: a better-connected Reader
 
-MECON's everyday experience is a **Reader** for **Device Users**: your chats and channels, a map, and settings. It follows the layout and workflows of [MeshCore One](https://github.com/Avi0n/MeshCoreOne), a familiar MeshCore client, as closely as practicable, so changing between apps should not require learning a new messaging model. Its code and visual identity are MECON's own; no MeshCore One source or artwork is copied. The target navigation is **Chats (with channels), Map, Fleet and Settings**. Fleet appears only for Fleet Owners and administrators, so an ordinary Device User sees three tabs; there is no separate Nodes or Tools tab in the target.
+MECON's everyday experience is a **Reader** for **Device Users**: your chats and channels, a map, and settings. It follows the layout and workflows of [MeshCore One](https://github.com/MeshCore-One/MeshCoreOne), a familiar MeshCore client, as closely as practicable, so changing between apps should not require learning a new messaging model. Its code and visual identity are MECON's own; no MeshCore One source or artwork is copied. The target navigation is **Chats (with channels), Map, Fleet and Settings**. Fleet appears only for Fleet Owners and administrators, so an ordinary Device User sees three tabs; there is no separate Nodes or Tools tab in the target.
 
 There are two ways to carry the Reader, and they are different projects:
 
@@ -61,7 +61,7 @@ The optional MECON firmware adds generic device management, telemetry, updates a
 
 ## Where the project lives
 
-Read the documentation and source of each repository on GitHub, linked above: each is a mirror that follows every change within minutes. Development happens on the project's forge, [git.deimos.dk](https://git.deimos.dk/hoejriis): Issues, pull requests, CI and releases with their downloads. Without a forge account, use [GitHub Issues on the MeshContinuum mirror](https://github.com/hoejriis/MeshContinuum/issues) for problems, questions and beta interest, and [private vulnerability reporting](SECURITY.md) for security.
+Read the documentation and source of each repository on GitHub, linked above: each is a mirror that follows every change within minutes. Development happens on the project's forge, [git.deimos.dk](https://git.deimos.dk/hoejriis): Issues, pull requests, CI and releases with their downloads. Download releases from the forge ([firmware](https://git.deimos.dk/hoejriis/mecon-firmware/releases), [Backend and Reader](https://git.deimos.dk/hoejriis/mecon-backend/releases)): the releases shown on the GitHub mirrors may lag behind. Without a forge account, use [GitHub Issues on the MeshContinuum mirror](https://github.com/hoejriis/MeshContinuum/issues) for problems, questions and beta interest, and [private vulnerability reporting](SECURITY.md) for security.
 
 **Components and what runs today.** The Backend is eight components in mecon-backend (the core, the Reader API facade, the web Reader, the USB Connector, capture, processing, coverage and the deployment files), joined by versioned public contracts. In production, the hosted service's Reader goes through the Reader API facade, and capture, processing and the public-map feed run as their own block. The hosted Backend MECON started with still serves every user, and a public core runs only as a rehearsal for test devices. **Go-live**, the current programme, is the day the public core serves the hosted service's Device Users behind the facade, followed by the cutover that retires the hosted Backend. The contracts reach 1.0 on that day. [The components and contracts](docs/COMPONENTS.md#the-backends-components-and-contracts) has the detail. Device-facing firmware contracts belong to mecon-firmware; application roles, history, sharing and federation belong to mecon-backend; the native app's architecture belongs to mecon-app; the public explanation and visual brand live here.
 

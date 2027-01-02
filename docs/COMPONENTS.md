@@ -1,6 +1,6 @@
 # How MECON works
 
-MECON has three parts that you run, or that a hosted service runs for you (an optional USB Connector is a fourth), plus optional firmware for your radios and an experimental native app.
+MECON has three parts that you run, or that a hosted service runs for you (an optional USB Connector is a fourth), plus optional firmware for your radios and a native iPhone app in restricted TestFlight testing.
 
 ```mermaid
 flowchart TB

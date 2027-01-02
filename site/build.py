@@ -42,9 +42,8 @@ def sha256(data: bytes) -> str:
 
 def main() -> int:
     dev = "--dev" in sys.argv[1:]
-    # The activity map stays out of the artifact unless asked for. It shows
-    # synthetic data until the public feed exists and its cutover is
-    # approved, so a release build leaves it out by default.
+    # The activity map is included only when asked for (--map); without it
+    # the artifact carries no map.
     with_map = "--map" in sys.argv[1:]
     version = (HERE / "VERSION").read_text().strip()
     commit = git("rev-parse", "HEAD")

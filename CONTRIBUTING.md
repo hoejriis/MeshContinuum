@@ -28,8 +28,8 @@ Then open `http://127.0.0.1:8800/`. `--dev` allows uncommitted changes and does 
 
 ## Design boundaries
 
-Preserve ordinary offline MeshCore operation, instance-neutral product configuration and backend-neutral firmware contracts. V3/V4 Companion/Repeater are intended hardware targets subject to individual acceptance. Device actions are explicit, authorized and capability-aware. Federation uses versioned application events.
+Preserve ordinary offline MeshCore operation, instance-neutral product configuration and backend-neutral firmware contracts. What hardware each firmware release covers, and what has been verified on it, is stated in [availability](docs/CAPABILITIES.md) and the firmware's own records. Device actions are explicit, authorized and capability-aware. Federation uses versioned application events.
 
-Discuss changes to wire protocols, persisted data, trust or device management before implementation. Later code PRs will need proportionate tests, compatibility/migration notes and real hardware evidence where applicable.
+Discuss changes to wire protocols, persisted data, trust or device management before implementation. This repository holds documentation and the presentation site; code lives in [mecon-firmware](https://github.com/hoejriis/mecon-firmware), [mecon-backend](https://github.com/hoejriis/mecon-backend) and [mecon-app](https://github.com/hoejriis/mecon-app), whose own contributing guides set their test and evidence rules.
 
 Contributions to this repository use its [Apache-2.0 licence](LICENSE). Firmware is licensed separately.

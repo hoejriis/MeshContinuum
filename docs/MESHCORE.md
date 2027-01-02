@@ -53,4 +53,4 @@ Setting up a Repeater or Room server is a later step, done over USB with MeshCor
 
 Next: [what MECON adds](WHY_MESHCONTINUUM.md).
 
-*Checked against MeshCore's own documentation and its v1.18.0 releases on 8 November 2026.*
+*Checked against MeshCore's own documentation on 8 November 2026, and against the v1.19.0 release notes on 2 January 2027; nothing described here changed in v1.19.0.*

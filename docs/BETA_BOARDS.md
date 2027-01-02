@@ -33,4 +33,4 @@ If a remote update fails, the gateway returns to its previous firmware by itself
 
 ## See it in use
 
-The [beta screenshots](images/devices-desktop.png) show the Reader with two Heltec gateways (V3 and V4). They use synthetic demo data, were taken on an earlier beta firmware, and show those two boards only; they say nothing about any other board or role.
+The [beta screenshots](images/devices-desktop.png) show the Reader with two Heltec gateways (V3 and V4). They were taken on 9 October 2026, on a build whose Reader showed v0.193.0, use synthetic demo data, were taken on an earlier beta firmware, and show those two boards only; they say nothing about any other board or role.

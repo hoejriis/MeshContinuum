@@ -2,7 +2,7 @@
 
 This is the practical guide to the [hosted](DEPLOYMENT_MODES.md#hosted-one-companion-on-a-hosted-service) way of using MECON, on the mecon.cloud private beta. For the other ways, see [deployment choices](DEPLOYMENT_MODES.md).
 
-> **Two different Readers.** This guide describes the **hosted beta's own Reader**, with its **Devices** menu, exactly as the beta works today. A separate, new **Device User Reader** is built from the public [mecon-backend](https://github.com/hoejriis/mecon-backend) source and runs at `reader.mecon.cloud`, restricted to existing mecon.cloud users. It is a different application with a different layout, and the Devices menu below is not part of it. Its **target** navigation is Chats, Map, Fleet (shown only to Fleet Owners and administrators) and Settings, with no standalone Nodes or Tools; what the served build shows is in [availability](CAPABILITIES.md). A native iPhone app is in early development and is not available. See [the Reader and app](P5_READER_MVP.md).
+> **Two different Readers.** This guide describes the **hosted beta's own Reader**, with its **Devices** menu, exactly as the beta works today. A separate, new **Device User Reader** is built from the public [mecon-backend](https://github.com/hoejriis/mecon-backend) source and runs at `reader.mecon.cloud`, restricted to existing mecon.cloud users. It is a different application with a different layout, and the Devices menu below is not part of it. Its **target** navigation is Chats, Map, Fleet (shown only to Fleet Owners and administrators) and Settings, with no standalone Nodes or Tools; what the served build shows is in [availability](CAPABILITIES.md). A native iPhone app is distributed through a restricted TestFlight only; there is no public build. See [the Reader and app](P5_READER_MVP.md).
 
 ## Before you are invited
 
@@ -10,7 +10,7 @@ This is the practical guide to the [hosted](DEPLOYMENT_MODES.md#hosted-one-compa
 
 1. Read [what MECON adds](WHY_MESHCONTINUUM.md) and [trust and privacy](TRUST_AND_PRIVACY.md).
 2. Express interest in testing. Open a [GitHub Issue on the MeshContinuum mirror](https://github.com/hoejriis/MeshContinuum/issues) and say which boards you have; access is by invitation.
-3. Follow progress through the [availability page](CAPABILITIES.md) and the [releases](https://git.deimos.dk/hoejriis/MeshContinuum/releases).
+3. Follow progress through the [availability page](CAPABILITIES.md) and the [firmware releases](https://git.deimos.dk/hoejriis/mecon-firmware/releases) and [Backend and Reader releases](https://git.deimos.dk/hoejriis/mecon-backend/releases) on the project's forge.
 
 ## When you are invited
 
@@ -38,7 +38,7 @@ Before you add a private key, read [what mecon.cloud stores and who can read it]
 
 Once signed in, the Reader shows the channels the installation reads, and the direct messages of the Companions you enrolled. Each message is kept once, with every reception that heard it. Much of what you see is heard by public observer feeds the installation subscribes to, not only by your own radio. A message's reception details say which observers heard it. If you manage devices, the Devices list shows each one's connection and health.
 
-The screenshots of the [packet view](images/reader-reception-desktop.png), [device list](images/devices-desktop.png) and [phone Reader](images/reader-reception-phone.png) show what this looks like, with made-up data. Your own Reader shows live traffic, and its sidebar shows the version it runs.
+The screenshots of the [packet view](images/reader-reception-desktop.png), [device list](images/devices-desktop.png) and [phone Reader](images/reader-reception-phone.png) show what this looks like: they were taken on 9 October 2026 on a build whose Reader showed v0.193.0, with made-up data. Your own Reader shows live traffic, and its sidebar shows the version it runs.
 
 An empty Reader before your sources have heard anything is normal. It means no packet has been received yet, not that something failed.
 

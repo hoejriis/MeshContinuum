@@ -52,6 +52,10 @@
   cursor: pointer;
 }
 
+.live-map .map-node-hit {
+  cursor: pointer;
+}
+
 .live-map .map-node-selected {
   stroke: var(--text);
   stroke-width: 2.5;

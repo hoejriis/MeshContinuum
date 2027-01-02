@@ -43,7 +43,8 @@
             <!-- MAP:BEGIN -->
             <li><a href="#public-map">Public map</a></li>
             <!-- MAP:END -->
-            <li><a href="#meshcore-heading">How it works</a></li>
+            <li><a href="#meshcore-heading">New to MeshCore?</a></li>
+            <li><a href="#architecture-heading">How it works</a></li>
             <li><a href="https://github.com/hoejriis/MeshContinuum/blob/main/docs/CAPABILITIES.md" target="_blank" rel="noopener noreferrer">Availability</a></li>
           </ul>
           <a class="sign-in-link" id="sign-in" href="/sign-in">Sign in</a>
@@ -62,18 +63,13 @@
             heard and managing supported radios. A phone app is in restricted TestFlight testing.
           </p>
           <div class="cta-row">
-            <!-- MAP:BEGIN -->
-            <a class="cta cta-primary" href="#public-map">Explore the public map</a>
-            <!-- MAP:END -->
-            <!-- NOMAP:BEGIN -->
-            <a class="cta cta-primary" href="#start-heading">Find your starting point</a>
-            <!-- NOMAP:END -->
+            <a class="cta cta-primary" href="#entry-heading">Try it or follow along</a>
             <a class="cta cta-secondary" href="#meshcore-heading">New to MeshCore?</a>
           </div>
           <p class="status-line" data-testid="availability-notice">
             <strong>Hosted beta by invitation.</strong>
-            The web app is a private beta, the open firmware is in early releases and the phone app is
-            in restricted TestFlight testing.
+            The web app is a private beta, the open firmware has public releases for four boards and
+            the phone app is in restricted TestFlight testing.
             <a href="https://github.com/hoejriis/MeshContinuum/blob/main/docs/CAPABILITIES.md" target="_blank" rel="noopener noreferrer">See what’s available</a>
           </p>
         </section>
@@ -87,6 +83,15 @@
               <aside class="node-panel" id="node-panel" aria-label="Selected radio" hidden></aside>
             </div>
             <div class="map-legend">
+              <form class="map-find" id="map-find" hidden>
+                <label for="map-find-input">Find a radio by name</label>
+                <div class="map-find-row">
+                  <input id="map-find-input" list="map-find-names" autocomplete="off" spellcheck="false" />
+                  <button type="submit">Open</button>
+                </div>
+                <datalist id="map-find-names"></datalist>
+                <p class="map-find-status" id="map-find-status" role="status" aria-live="polite"></p>
+              </form>
               <h3 id="legend-heading">How to read the map</h3>
               <dl class="legend-list">
                 <div class="legend-item">
@@ -94,7 +99,7 @@
                     <svg class="legend-glyph" viewBox="0 0 32 20" aria-hidden="true" focusable="false"><circle class="glyph-node" cx="16" cy="10" r="5" /></svg>
                     Public radio
                   </dt>
-                  <dd>A radio whose location is included on the public map.</dd>
+                  <dd>A radio that publishes its position and has been heard. A dot can stay for days or weeks after it was last heard; open it to see when.</dd>
                 </div>
                 <div class="legend-item">
                   <dt>
@@ -139,40 +144,11 @@
         <!-- MAP:END -->
       </div>
 
-      <section class="wide-section start-section" aria-labelledby="start-heading">
-        <div class="section-head">
-          <h2 id="start-heading">Find your starting point</h2>
-          <p class="section-aside">Your MeshCore radios work on their own. MeshContinuum is optional.</p>
-        </div>
-        <div class="benefit-grid start-grid">
-          <article class="benefit-card">
-            <h3>How radio messaging works</h3>
-            <p>Small radios pass text messages from one to the next, with no phone network in between.</p>
-            <p class="card-link"><a href="#meshcore-heading">MeshCore basics</a></p>
-          </article>
-          <article class="benefit-card">
-            <h3>What you can do in the Reader today</h3>
-            <p>
-              In the hosted beta: read channels and direct messages in a browser, see how many
-              receivers heard each message, and send through a connected radio.
-            </p>
-            <p class="card-link"><a href="https://github.com/hoejriis/MeshContinuum/blob/main/docs/CAPABILITIES.md" target="_blank" rel="noopener noreferrer">See what’s available</a></p>
-          </article>
-          <article class="benefit-card">
-            <h3>How to build or run it</h3>
-            <p>
-              The radio firmware and the web Reader are open source, with early releases. A packaged way
-              to run your own is planned.
-            </p>
-            <p class="card-link"><a href="#entry-heading">Open projects</a></p>
-          </article>
-        </div>
-      </section>
-
       <section class="wide-section ways-section" aria-labelledby="ways-heading">
         <h2 id="ways-heading">Web app, phone app and radio firmware</h2>
         <p class="section-lede">
           Three separate pieces, each optional. Your MeshCore radios keep working without any of them.
+          <a href="#meshcore-heading">New to MeshCore?</a> Start with how radio messaging works.
         </p>
         <div class="benefit-grid">
           <article class="benefit-card">
@@ -180,7 +156,8 @@
             <p>
               Read channels and direct messages in a browser, with optional authorized history
               online. It works with a Backend, a service that gathers what your radios and other
-              sources heard. Today that is the hosted beta, by invitation. A newer Reader is built in the open.
+              sources heard. Today that is the hosted beta, by invitation. A newer Reader is built in the open,
+              and existing users can also try it at reader.mecon.cloud (restricted).
             </p>
             <p class="card-link"><a href="#target-heading">How it is designed to look</a></p>
           </article>
@@ -204,7 +181,7 @@
               signed updates to MeshCore, and works with other managers too. Ordinary MeshCore
               apps keep working with it.
             </p>
-            <p class="card-link"><a href="https://github.com/hoejriis/mecon-firmware" target="_blank" rel="noopener noreferrer">mecon-firmware source</a></p>
+            <p class="card-link"><a href="https://git.deimos.dk/hoejriis/mecon-firmware/releases" target="_blank" rel="noopener noreferrer">Download releases</a> · <a href="https://github.com/hoejriis/mecon-firmware" target="_blank" rel="noopener noreferrer">Source</a></p>
           </article>
         </div>
       </section>
@@ -213,8 +190,8 @@
         <h2 id="app-shots-heading">The phone app today</h2>
         <p class="section-lede">
           Screenshots of a development build of the iPhone app, with demo data: made-up names,
-          messages and nodes. The app is not on the App Store. These screens show ordinary MeshCore radio
-          messaging; conversations through a Backend are not shown yet.
+          messages and nodes. The app is not on the App Store. Two screens show ordinary MeshCore radio
+          messaging, and one shows online conversations from a demo Backend.
         </p>
         <div class="app-shots">
           <figure class="app-shot">
@@ -226,8 +203,8 @@
             <figcaption><strong>A conversation.</strong> Direct messages show the hop count, reactions and whether a message was delivered.</figcaption>
           </figure>
           <figure class="app-shot">
-            <img src="{{ASSET}}/app/map-dark.jpg" alt="Screenshot of the phone app's Map in dark mode, showing the San Francisco Bay Area. Two demo repeaters, North Ridge and Oakland, are turquoise pins, and two blue clusters group further demo nodes." loading="lazy" width="585" height="1266" />
-            <figcaption><strong>Map.</strong> Demo nodes and repeaters. Map tiles: OpenFreeMap, © OpenMapTiles, data © OpenStreetMap contributors.</figcaption>
+            <img src="{{ASSET}}/app/backend-dark.jpg" alt="Screenshot of the phone app's MECON Backend page in dark mode. A single self-hosted endpoint at example.org, signed in as alice.chen@example.org, and a Backend Conversations list that is up to date, with a demo conversation from Maya Okafor showing two unread messages." loading="lazy" width="585" height="1266" />
+            <figcaption><strong>Online conversations.</strong> Demo data; tested against a synthetic Backend, not a deployed one.</figcaption>
           </figure>
         </div>
         <p class="app-shots-credit">
@@ -351,7 +328,8 @@
             </figcaption>
           </figure>
         </div>
-        <h3 class="preview-subhead">More target views</h3>
+        <details class="more-targets">
+          <summary><h3 class="preview-subhead">More target views</h3></summary>
         <div class="target-gallery">
           <figure class="preview-item target-thumb">
             <a href="{{ASSET}}/target/reader-settings-desktop.svg" target="_blank" rel="noopener noreferrer">
@@ -374,17 +352,8 @@
               <span class="target-tag">Target interface — illustrative demo data, not a release</span>
             </figcaption>
           </figure>
-          <figure class="preview-item target-thumb">
-            <a href="{{ASSET}}/target/map-sample-desktop.svg" target="_blank" rel="noopener noreferrer">
-              <img src="{{ASSET}}/target/map-sample-desktop.svg" alt="Mock-up of the Map with a made-up outline of land. Five sample receivers are turquoise dots, and one shows a violet pulse for recent activity. No lines or transmitter positions are drawn. A legend explains the dot and the pulse." loading="lazy" width="1040" height="640" />
-            </a>
-            <figcaption>
-              <strong>A sample map.</strong> Every position is made up. It shows receivers and
-              activity, never an invented transmitter position or path. Opens full size.
-              <span class="target-tag">Target interface — illustrative demo data, not a release</span>
-            </figcaption>
-          </figure>
         </div>
+        </details>
       </section>
 
       <section class="wide-section architecture-section" aria-labelledby="architecture-heading">
@@ -393,7 +362,8 @@
           The radio network comes first and works on its own. A MECON <strong>Backend</strong> is
           an optional service that gathers authorized observations, stores the history you are
           permitted to keep, and coordinates the management of your radios. The Reader can also
-          talk to your Companion directly over Bluetooth, and so is the phone app meant to.
+          talk to your Companion directly over Bluetooth, and the phone app already does, for ordinary
+          MeshCore messaging.
         </p>
         <svg
           class="architecture-diagram architecture-diagram-wide"
@@ -405,7 +375,7 @@
           <desc id="architecture-diagram-desc">
             Four steps from left to right. The radio network connects Companions and Repeaters.
             They report to an optional MECON Backend, shown inside a dashed boundary. The Backend
-            serves the web Reader and fleet tools, and the phone app, which is a target. A second path below connects a Companion directly to
+            serves the web Reader and fleet tools, and the phone app, in restricted TestFlight. A second path below connects a Companion directly to
             the Reader over Bluetooth. The radio network and its radios keep working on their own.
           </desc>
           <defs>
@@ -434,7 +404,7 @@
           <rect x="742" y="90" width="172" height="100" rx="10" class="diagram-box" />
           <text x="828" y="128" class="box-title" text-anchor="middle">Reader and</text>
           <text x="828" y="146" class="box-title" text-anchor="middle">fleet tools</text>
-          <text x="828" y="166" class="box-line" text-anchor="middle">web · phone app (target)</text>
+          <text x="828" y="166" class="box-line" text-anchor="middle">web · phone app (TestFlight)</text>
 
           <line x1="190" y1="140" x2="246" y2="140" class="diagram-arrow" marker-start="url(#arrow)" marker-end="url(#arrow)" />
           <line x1="430" y1="140" x2="486" y2="140" class="diagram-arrow" marker-end="url(#arrow)" />
@@ -459,7 +429,7 @@
           <desc id="architecture-narrow-desc">
             Four steps from top to bottom. The radio network connects Companions and Repeaters.
             They report to an optional MECON Backend, shown inside a dashed boundary. The Backend
-            serves the web Reader and fleet tools, and the phone app, which is a target. A second path at the side connects a Companion
+            serves the web Reader and fleet tools, and the phone app, in restricted TestFlight. A second path at the side connects a Companion
             directly to the Reader over Bluetooth. The radio network and its radios keep working
             on their own.
           </desc>
@@ -487,7 +457,7 @@
 
           <rect x="70" y="390" width="220" height="70" rx="10" class="diagram-box" />
           <text x="180" y="420" class="box-title" text-anchor="middle">Reader and fleet tools</text>
-          <text x="180" y="442" class="box-line" text-anchor="middle">web · phone app (target)</text>
+          <text x="180" y="442" class="box-line" text-anchor="middle">web · phone app (TestFlight)</text>
 
           <line x1="180" y1="90" x2="180" y2="126" class="diagram-arrow" marker-start="url(#arrow-narrow)" marker-end="url(#arrow-narrow)" />
           <line x1="180" y1="200" x2="180" y2="248" class="diagram-arrow" marker-end="url(#arrow-narrow)" />
@@ -527,7 +497,8 @@
         </details>
       </section>
 
-      <section class="wide-section trust-section" aria-label="About MECON">
+      <section class="wide-section trust-section" aria-labelledby="about-heading">
+        <h2 id="about-heading">About the project</h2>
         <p>
           MECON is an independent, non-profit project with no revenue objective. It is built to
           share what works, openly, so that others can use it, run it and build on it. It is not
@@ -536,7 +507,11 @@
       </section>
 
       <section class="wide-section entry-section" aria-labelledby="entry-heading">
-        <h2 id="entry-heading">Documentation and open projects</h2>
+        <h2 id="entry-heading">Try it, follow along, or build on it</h2>
+        <p class="section-lede">
+          Code and documentation are mirrored on GitHub. Development, Issues and downloads are on the
+          project's forge, <a href="https://git.deimos.dk/hoejriis" target="_blank" rel="noopener noreferrer">git.deimos.dk</a>.
+        </p>
         <div class="benefit-grid entry-grid">
           <article class="benefit-card">
             <h3>New to radio messaging?</h3>
@@ -563,12 +538,15 @@
           </article>
           <article class="benefit-card">
             <h3>Want to try it?</h3>
+            <ul class="try-list">
+              <li>Invited already? <a href="/sign-in" data-sign-in>Sign in</a>.</li>
+              <li>Have a supported radio? <a href="https://git.deimos.dk/hoejriis/mecon-firmware/releases" target="_blank" rel="noopener noreferrer">Download the open firmware</a>.</li>
+              <li>Want beta access? <a href="https://github.com/hoejriis/MeshContinuum/issues/new?template=beta-interest.yml" target="_blank" rel="noopener noreferrer">Express interest</a> (needs a GitHub account; no date or place is promised).</li>
+              <li>iPhone app: restricted TestFlight; there is no public join link.</li>
+            </ul>
             <p>
-              Check
-              <a href="https://github.com/hoejriis/MeshContinuum/blob/main/docs/CAPABILITIES.md" target="_blank" rel="noopener noreferrer">availability</a>
-              and
-              <a href="https://github.com/hoejriis/MeshContinuum/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener noreferrer">getting started</a>.
-              Invited to the beta? <a href="/sign-in" data-sign-in>Sign in</a>.
+              See <a href="https://github.com/hoejriis/MeshContinuum/blob/main/docs/CAPABILITIES.md" target="_blank" rel="noopener noreferrer">availability</a>
+              and <a href="https://github.com/hoejriis/MeshContinuum/blob/main/docs/GETTING_STARTED.md" target="_blank" rel="noopener noreferrer">getting started</a>.
             </p>
           </article>
         </div>
@@ -584,10 +562,14 @@
             <li><a href="https://github.com/hoejriis/MeshContinuum/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Roadmap</a></li>
             <li><a href="https://github.com/hoejriis/MeshContinuum/blob/main/docs/TRUST_AND_PRIVACY.md" target="_blank" rel="noopener noreferrer">Trust and privacy</a></li>
             <li><a href="https://github.com/hoejriis/MeshContinuum/blob/main/docs/TRUST_AND_PRIVACY.md#the-public-map" target="_blank" rel="noopener noreferrer">Map privacy</a></li>
-            <li><a href="https://github.com/hoejriis/MeshContinuum" target="_blank" rel="noopener noreferrer">MeshContinuum</a></li>
+            <li><a href="https://github.com/hoejriis/MeshContinuum" target="_blank" rel="noopener noreferrer">Source and docs</a></li>
             <li><a href="https://github.com/hoejriis/mecon-firmware" target="_blank" rel="noopener noreferrer">mecon-firmware</a></li>
             <li><a href="https://github.com/hoejriis/mecon-backend" target="_blank" rel="noopener noreferrer">mecon-backend</a></li>
             <li><a href="https://github.com/hoejriis/mecon-app" target="_blank" rel="noopener noreferrer">mecon-app</a></li>
+            <li><a href="https://git.deimos.dk/hoejriis/mecon-firmware/releases" target="_blank" rel="noopener noreferrer">Firmware releases</a></li>
+            <li><a href="https://git.deimos.dk/hoejriis/mecon-backend/releases" target="_blank" rel="noopener noreferrer">Reader releases</a></li>
+            <li><a href="https://github.com/hoejriis/MeshContinuum/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a></li>
+            <li><a href="https://github.com/hoejriis/MeshContinuum/issues" target="_blank" rel="noopener noreferrer">Report a problem</a></li>
           </ul>
         </nav>
         <p>

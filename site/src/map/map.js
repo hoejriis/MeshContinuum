@@ -319,9 +319,9 @@ async function main() {
   }
   if (findForm) findForm.addEventListener("submit", onFind);
 
-  // A tap that lands on a dot or in hit circles opens the radio whose dot is
-  // nearest to it, not the one drawn last. Leaflet gives a small circle's
-  // centre as event.latlng, so the real point is read from the DOM event.
+  // A tap that lands in one or more hit circles opens the radio whose dot is
+  // nearest to it, not the circle drawn last. The point is read from the DOM
+  // event where it has one.
   function openNearest(event) {
     const dom = event.originalEvent;
     const at =
@@ -448,9 +448,10 @@ async function main() {
         } else continue;
       }
       const entry = { node, marker: null, hit: null };
+      const open = () => openNode(entry.node.public_node_id);
       entry.marker = L.circleMarker(latlng, { radius: 4.5, className: "map-node" })
         .bindTooltip(() => tooltipContent(entry.node), { direction: "top", offset: [0, -4] })
-        .on("click", openNearest)
+        .on("click", open)
         .addTo(map);
       if (coarsePointer) {
         // A finger needs a bigger target than a 9 px dot: an invisible circle

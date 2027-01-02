@@ -29,6 +29,8 @@ No MeshCore experience is required. Start with [MeshCore in brief](MESHCORE.md) 
 
 ## 4. Public repositories and full application design
 
+The GitHub repositories linked here are mirrors of the code and documentation. Issues, pull requests, CI and releases are on the project's forge, [git.deimos.dk](https://git.deimos.dk/hoejriis); download releases there, since the releases shown on the mirrors may lag behind.
+
 - [MeshContinuum](../README.md): the product story, public documentation, visual identity and presentation site (this repository).
 - [mecon-backend](https://github.com/hoejriis/mecon-backend): the new Reader's source, and the complete target for Reader, Backend, roles, deployments, components and privacy. Includes the Reader experience and the full application architecture.
 - [mecon-firmware](https://github.com/hoejriis/mecon-firmware): independent device firmware and public contracts.

@@ -34,7 +34,7 @@ Keys you enrol and the history they unlock live with the Backend you choose, whi
 The map on the [mecon.cloud](https://mecon.cloud) front page shows network activity heard by participating receivers. It follows these rules:
 
 - **Activity, not content.** The map shows that radios are active, never what their messages say.
-- **Only what has been heard.** A radio that no participating receiver has heard does not appear, so the map is never the whole mesh. A radio that was heard stays on the map for as long as the hosted Backend keeps its record, which today has no time limit, so a dot can be days or weeks old; its page shows when it was last heard.
+- **Only what has been heard.** A radio that no participating receiver has heard does not appear, so the map is never the whole mesh. A radio that was heard stays on the map for as long as the hosted Backend keeps its record, which for most radios has no time limit today, so a dot can be days or weeks old; its page shows when it was last heard.
 - **No private positions.** A radio is placed only where it advertises its own position publicly. Where it was heard from is not where it is, and no position is inferred.
 - **No receiver details.** The lines carry no receiver identity, signal strength or packet identifier; their references are short-lived.
 - **Coverage is partial.** Some areas look quiet only because nobody is listening there.

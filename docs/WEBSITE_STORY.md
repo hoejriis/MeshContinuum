@@ -81,7 +81,7 @@ Keep **one short, visibly linked notice**, in the hero: the hosted service is an
 
 ## Public map presentation
 
-The map may show only the approved **anonymous public projection** from the versioned public-map contract, which the live feed serves. A build without the feed (a development build, or a deployment with the feed off) uses clearly marked **synthetic demonstration data** or a static explanatory preview. Never render raw packets, private node IDs, precise private coordinates, source credentials, or unapproved observation feeds. Provide a useful empty/error state.
+The map may show only the approved **anonymous public projection** from the versioned public-map contract, which the live feed serves. Synthetic fixtures are for local work only and are never released; a build without `--map` has no map, and an unreachable feed shows as offline. Never render raw packets, private node IDs, precise private coordinates, source credentials, or unapproved observation feeds. Provide a useful empty/error state.
 
 ## Presentation and accessibility
 

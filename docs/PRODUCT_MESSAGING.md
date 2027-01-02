@@ -76,7 +76,7 @@ Do not imply:
 - downloads that do not exist;
 - guaranteed reception or delivery;
 - support for every board or browser;
-- that the native app is on the App Store or publicly downloadable (it is in a restricted TestFlight), or that a feature the app does not yet have is built (a coverage map; push registration is built, but no push has been received), or that coverage has been uploaded;
+- that the native app is on the App Store or publicly downloadable (it is in a restricted TestFlight), or that a feature the app does not yet have is built (a coverage map, or a working push: registration is built, but none has been received), or that coverage has been uploaded;
 - that every message reaches the history: only what a source heard and the reader may see;
 - a Reader that works without a Backend;
 - operator-blind hosted decryption;
@@ -84,6 +84,6 @@ Do not imply:
 - autonomous outage forwarding or the earlier beta firmware's sync channel as planned work (both are retired);
 - a commercial offer, subscription or sales funnel.
 
-"Free and open source" is the release intent. The firmware's source is public, and so are the web Reader's and the native app's. A packaged Backend is not yet released.
+"Free and open source" describes the public sources: the firmware's source is public, and so are the web Reader's and the native app's. A packaged Backend is not yet released.
 
 The site and the docs must stay usable on phones and iPads.

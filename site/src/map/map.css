@@ -417,3 +417,62 @@
     border-left: 1px solid var(--border);
   }
 }
+
+/* Find a radio by name: the keyboard's way to a node's page. Shown once the catalogue has loaded. */
+.map-find {
+  margin: 0 0 1rem;
+}
+
+.map-find[hidden] {
+  display: none;
+}
+
+.map-find label {
+  display: block;
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+}
+
+.map-find-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.map-find input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.7rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.map-find button {
+  min-height: 44px;
+  padding: 0 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--accent-strong);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.map-find input:focus-visible,
+.map-find button:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.map-find-status {
+  margin: 0.35rem 0 0;
+  color: var(--text-muted);
+}
+
+.map-find-status:empty {
+  display: none;
+}

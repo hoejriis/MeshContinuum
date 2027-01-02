@@ -750,3 +750,27 @@ html {
   color: var(--text-muted);
   font-size: 0.85rem;
 }
+
+.benefit-card .try-list {
+  margin: 0 0 0.6rem;
+  padding-left: 1.1rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.benefit-card .try-list li {
+  margin: 0 0 0.35rem;
+}
+
+.more-targets summary {
+  cursor: pointer;
+}
+
+.more-targets summary h3 {
+  display: inline;
+}
+
+.more-targets summary:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
